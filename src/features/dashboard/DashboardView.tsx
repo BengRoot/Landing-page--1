@@ -14,17 +14,20 @@ export function DashboardView() {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.18, ease: 'easeOut' }}
-      className="space-y-6"
+      className="relative isolate"
     >
-      <WelcomeHeader />
-      <KpiGrid />
+      <div className="dashboard-ambient" aria-hidden="true" />
+      <div className="relative z-10 space-y-6">
+        <WelcomeHeader />
+        <KpiGrid />
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <PendingTasksCard />
-        <RecentActivityCard />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <PendingTasksCard />
+          <RecentActivityCard />
+        </div>
+
+        <AssistantEntryCard />
       </div>
-
-      <AssistantEntryCard />
     </motion.div>
   );
 }

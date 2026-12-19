@@ -24,28 +24,28 @@ export function ModulePlaceholder({ route }: { route: Exclude<NavRoute, 'dashboa
     <Card padding="lg" className="max-w-2xl mx-auto mt-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-lg bg-[#7C5CFF]/15 border border-[#7C5CFF]/30 flex items-center justify-center text-[#B4A2FF]">
+          <div className="h-10 w-10 rounded-lg bg-[#6366F1]/15 border border-[#6366F1]/30 flex items-center justify-center text-[#A5B4FC]">
             <Layers className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-base font-semibold text-[#F4F5F8] font-display">
+            <h2 className="text-base font-semibold text-[#F8FAFC] font-display">
               {nav?.label ?? route}
             </h2>
-            <p className="text-xs text-[#9CA3B8] mt-0.5">{nav?.description}</p>
+            <p className="text-xs text-[#94A3B8] mt-0.5">{nav?.description}</p>
           </div>
         </div>
         <Badge variant="violet">{phaseMap[route]}</Badge>
       </div>
 
       {route === 'assistant' && pendingAssistantPrompt && (
-        <div className="mt-4 p-3 rounded-lg bg-[#090A0F] border border-[#22D3EE]/30 text-xs text-[#9CA3B8]">
+        <div className="mt-4 p-3 rounded-lg bg-[#090A0F] border border-[#22D3EE]/30 text-xs text-[#94A3B8]">
           <span className="font-mono text-[#67E8F9] block mb-1">Queued prompt:</span>
           “{pendingAssistantPrompt}”
         </div>
       )}
 
-      <p className="text-sm text-[#9CA3B8] mt-4 leading-relaxed">
-        This module is scheduled for <strong className="text-[#F4F5F8]">{phaseMap[route]}</strong>{' '}
+      <p className="text-sm text-[#94A3B8] mt-4 leading-relaxed">
+        This module is scheduled for <strong className="text-[#F8FAFC]">{phaseMap[route]}</strong>{' '}
         of the build roadmap. Rather than faking functionality, it is clearly marked as upcoming
         until its full interface and state are implemented.
       </p>

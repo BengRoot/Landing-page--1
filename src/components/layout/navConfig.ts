@@ -7,7 +7,46 @@ import {
   PenLine,
   type LucideIcon,
 } from 'lucide-react';
-import type { NavRoute } from '@/app/workspaceTypes';
+import type {
+  ActivityItem,
+  NavRoute,
+  WorkspaceStats,
+  WorkspaceTask,
+} from '@/app/workspaceTypes';
+
+export interface NavCounter {
+  value: number;
+  label: string;
+}
+
+export type NavCounters = Record<NavRoute, NavCounter>;
+
+function makeCounter(value: number, singular: string): NavCounter {
+  return {
+    value,
+    label: value === 1 ? singular : `${singular}s`,
+  };
+}
+
+export function getNavCounters(
+  tasks: WorkspaceTask[],
+  stats: WorkspaceStats,
+  activities: ActivityItem[],
+): NavCounters {
+  const openTasks = tasks.filter((task) => task.status !== 'done').length;
+  const savedThreads = activities.filter(
+    (activity) => activity.module === 'assistant',
+  ).length;
+
+  return {
+    dashboard: makeCounter(openTasks, 'open task'),
+    writer: makeCounter(stats.draftsCount, 'saved draft'),
+    documents: makeCounter(stats.docsAnalyzed, 'document'),
+    tasks: makeCounter(openTasks, 'open task'),
+    analytics: makeCounter(activities.length, 'recent event'),
+    assistant: makeCounter(savedThreads, 'saved thread'),
+  };
+}
 
 export interface NavItemConfig {
   id: NavRoute;

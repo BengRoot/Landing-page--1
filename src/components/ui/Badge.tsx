@@ -15,13 +15,13 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const badgeClasses: Record<BadgeVariant, string> = {
-  default: 'bg-white/[0.06] text-[#9CA3B8] border-white/[0.08]',
-  violet: 'bg-[#7C5CFF]/15 text-[#B4A2FF] border-[#7C5CFF]/30',
-  cyan: 'bg-[#22D3EE]/12 text-[#67E8F9] border-[#22D3EE]/25',
-  success: 'bg-[#10B981]/14 text-[#6EE7B7] border-[#10B981]/25',
-  warning: 'bg-[#F59E0B]/14 text-[#FCD34D] border-[#F59E0B]/25',
-  danger: 'bg-[#EF4444]/14 text-[#FCA5A5] border-[#EF4444]/25',
-  demo: 'bg-[#22D3EE]/10 text-[#67E8F9] border-[#22D3EE]/25 font-mono uppercase tracking-wider',
+  default: 'bg-[#29231D] text-[#B9AC98] border-[#E6CFA8]/[0.12]',
+  violet: 'bg-[#E6CFA8]/[0.12] text-[#E6CFA8] border-[#E6CFA8]/[0.24]',
+  cyan: 'bg-[#D97706]/[0.12] text-[#E7A64F] border-[#D97706]/[0.25]',
+  success: 'bg-[#10B981]/14 text-[#10B981] border-[#10B981]/25',
+  warning: 'bg-[#F59E0B]/14 text-[#F59E0B] border-[#F59E0B]/25',
+  danger: 'bg-[#F43F5E]/14 text-[#F43F5E] border-[#F43F5E]/25',
+  demo: 'bg-[#E6CFA8]/[0.1] text-[#E6CFA8] border-[#E6CFA8]/[0.24] font-mono uppercase tracking-wider',
 };
 
 /**

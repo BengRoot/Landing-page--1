@@ -19,13 +19,15 @@ export interface WorkspaceContextValue {
   toggleTaskDone: (taskId: string) => void;
   activities: ActivityItem[];
   recordWriterGeneration: (wordCount: number, title: string) => void;
-  recordAssistantInteraction: (summary: string) => void;
+  recordAssistantInteraction: (summary: string, mode?: 'demo' | 'live') => void;
   recordDocumentAnalyzed: (fileName: string, insightsCount: number) => void;
   notifications: WorkspaceNotification[];
   unreadCount: number;
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
   stats: WorkspaceStats;
+  quickAddTaskOpen: boolean;
+  setQuickAddTaskOpen: (open: boolean) => void;
   pendingAssistantPrompt: string | null;
   launchAssistantWithPrompt: (prompt: string) => void;
   clearPendingAssistantPrompt: () => void;

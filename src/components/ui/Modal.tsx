@@ -64,7 +64,7 @@ export function Modal({
             exit={{ opacity: 0, scale: 0.98, y: 6 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className={cn(
-              'relative z-10 w-full bg-[#11131C] border border-white/[0.12] rounded-xl p-6 shadow-2xl',
+              'relative z-10 w-full bg-[#10131C] border border-[#2E374D] rounded-xl p-6 shadow-2xl',
               widthClasses[maxWidth],
             )}
           >
@@ -72,19 +72,19 @@ export function Modal({
               <div>
                 <h2
                   id="vellum-modal-title"
-                  className="text-base font-semibold text-[#F4F5F8] font-display"
+                  className="text-base font-semibold text-[#F8FAFC] font-display"
                 >
                   {title}
                 </h2>
                 {description && (
-                  <p className="text-xs text-[#9CA3B8] mt-1">{description}</p>
+                  <p className="text-xs text-[#94A3B8] mt-1">{description}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="p-1.5 rounded-lg text-[#9CA3B8] hover:text-[#F4F5F8] hover:bg-white/[0.06] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#151926] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

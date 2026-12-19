@@ -5,6 +5,7 @@ import {
   INITIAL_STATS,
   INITIAL_TASKS,
 } from './demoSeed';
+import { createId } from '@/lib/createId';
 import { WorkspaceContext } from './useWorkspace';
 import type {
   ActivityItem,
@@ -78,6 +79,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   );
   const [stats, setStats] = useState<WorkspaceStats>(initial.stats);
   const [compactDensity, setCompactDensity] = useState<boolean>(initial.compactDensity);
+  const [quickAddTaskOpen, setQuickAddTaskOpen] = useState(false);
   const [pendingAssistantPrompt, setPendingAssistantPrompt] = useState<string | null>(null);
 
   useEffect(() => {
@@ -99,13 +101,13 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     (newTask: Omit<WorkspaceTask, 'id' | 'createdAt'>) => {
       const created: WorkspaceTask = {
         ...newTask,
-        id: `tsk-${Date.now().toString().slice(-4)}`,
+        id: createId('tsk'),
         createdAt: new Date().toISOString(),
       };
       setTasks((prev) => [created, ...prev]);
       setActivities((acts) => [
         {
-          id: `act-${Date.now()}`,
+          id: createId('act'),
           module: 'tasks',
           action: 'Task created',
           detail: created.title,
@@ -119,36 +121,65 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
 
   const updateTask = useCallback(
     (taskId: string, patch: Partial<Omit<WorkspaceTask, 'id' | 'createdAt'>>) => {
+      const task = tasks.find((item) => item.id === taskId);
+      if (!task) return;
       setTasks((prev) =>
         prev.map((task) => (task.id === taskId ? { ...task, ...patch } : task)),
       );
+      setActivities((acts) => [
+        {
+          id: createId('act'),
+          module: 'tasks',
+          action: 'Task updated',
+          detail: task.title,
+          timestamp: 'Just now',
+        },
+        ...acts.slice(0, 11),
+      ]);
     },
-    [],
+    [tasks],
   );
 
-  const deleteTask = useCallback((taskId: string) => {
-    setTasks((prev) => prev.filter((task) => task.id !== taskId));
-  }, []);
+  const deleteTask = useCallback(
+    (taskId: string) => {
+      const task = tasks.find((item) => item.id === taskId);
+      if (!task) return;
+      setTasks((prev) => prev.filter((item) => item.id !== taskId));
+      setActivities((acts) => [
+        {
+          id: createId('act'),
+          module: 'tasks',
+          action: 'Task deleted',
+          detail: task.title,
+          timestamp: 'Just now',
+        },
+        ...acts.slice(0, 11),
+      ]);
+    },
+    [tasks],
+  );
 
-  const toggleTaskDone = useCallback((taskId: string) => {
-    setTasks((prev) =>
-      prev.map((task) => {
-        if (task.id !== taskId) return task;
-        const nextStatus = task.status === 'done' ? 'in_progress' : 'done';
-        setActivities((acts) => [
-          {
-            id: `act-${Date.now()}`,
-            module: 'tasks',
-            action: nextStatus === 'done' ? 'Task completed' : 'Task reopened',
-            detail: task.title,
-            timestamp: 'Just now',
-          },
-          ...acts.slice(0, 11),
-        ]);
-        return { ...task, status: nextStatus };
-      }),
-    );
-  }, []);
+  const toggleTaskDone = useCallback(
+    (taskId: string) => {
+      const task = tasks.find((item) => item.id === taskId);
+      if (!task) return;
+      const nextStatus = task.status === 'done' ? 'in_progress' : 'done';
+      setTasks((prev) =>
+        prev.map((item) => (item.id === taskId ? { ...item, status: nextStatus } : item)),
+      );
+      setActivities((acts) => [
+        {
+          id: createId('act'),
+          module: 'tasks',
+          action: nextStatus === 'done' ? 'Task completed' : 'Task reopened',
+          detail: task.title,
+          timestamp: 'Just now',
+        },
+        ...acts.slice(0, 11),
+      ]);
+    },
+    [tasks],
+  );
 
   const recordWriterGeneration = useCallback((wordCount: number, title: string) => {
     setStats((prev) => ({
@@ -158,7 +189,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     }));
     setActivities((acts) => [
       {
-        id: `act-${Date.now()}`,
+        id: createId('act'),
         module: 'writer',
         action: 'Draft generated (Demo)',
         detail: `${title} (${wordCount} words)`,
@@ -168,18 +199,21 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     ]);
   }, []);
 
-  const recordAssistantInteraction = useCallback((summary: string) => {
-    setActivities((acts) => [
-      {
-        id: `act-${Date.now()}`,
-        module: 'assistant',
-        action: 'Assistant response (Demo)',
-        detail: summary,
-        timestamp: 'Just now',
-      },
-      ...acts.slice(0, 11),
-    ]);
-  }, []);
+  const recordAssistantInteraction = useCallback(
+    (summary: string, mode: 'demo' | 'live' = 'demo') => {
+      setActivities((acts) => [
+        {
+          id: createId('act'),
+          module: 'assistant',
+          action: `Assistant response (${mode === 'live' ? 'Live' : 'Demo'})`,
+          detail: summary,
+          timestamp: 'Just now',
+        },
+        ...acts.slice(0, 11),
+      ]);
+    },
+    [],
+  );
 
   const recordDocumentAnalyzed = useCallback(
     (fileName: string, insightsCount: number) => {
@@ -189,7 +223,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
       }));
       setActivities((acts) => [
         {
-          id: `act-${Date.now()}`,
+          id: createId('act'),
           module: 'documents',
           action: 'Document summarized (Demo)',
           detail: `${fileName} — ${insightsCount} key insights extracted`,
@@ -255,6 +289,8 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         markNotificationRead,
         markAllNotificationsRead,
         stats,
+        quickAddTaskOpen,
+        setQuickAddTaskOpen,
         pendingAssistantPrompt,
         launchAssistantWithPrompt,
         clearPendingAssistantPrompt,

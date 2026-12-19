@@ -82,7 +82,7 @@ export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps
           <div className="space-y-1.5">
             <label
               htmlFor="task-priority"
-              className="block text-xs font-medium text-[#9CA3B8]"
+              className="block text-xs font-medium text-[#94A3B8]"
             >
               Priority
             </label>
@@ -90,10 +90,10 @@ export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps
               id="task-priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value as TaskPriority)}
-              className="w-full bg-[#0D0F16] border border-white/[0.1] rounded-lg px-3 py-2 text-sm text-[#F4F5F8] focus:outline-none focus:border-[#7C5CFF]"
+              className="w-full bg-[#151926] border border-[#1E2433] rounded-lg px-3 py-2 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#6366F1]"
             >
               {PRIORITIES.map((p) => (
-                <option key={p} value={p} className="bg-[#11131C]">
+                <option key={p} value={p} className="bg-[#10131C]">
                   {p.charAt(0).toUpperCase() + p.slice(1)}
                 </option>
               ))}
@@ -101,17 +101,17 @@ export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="task-status" className="block text-xs font-medium text-[#9CA3B8]">
+            <label htmlFor="task-status" className="block text-xs font-medium text-[#94A3B8]">
               Status
             </label>
             <select
               id="task-status"
               value={status}
               onChange={(e) => setStatus(e.target.value as TaskStatus)}
-              className="w-full bg-[#0D0F16] border border-white/[0.1] rounded-lg px-3 py-2 text-sm text-[#F4F5F8] focus:outline-none focus:border-[#7C5CFF]"
+              className="w-full bg-[#151926] border border-[#1E2433] rounded-lg px-3 py-2 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#6366F1]"
             >
               {STATUSES.map((s) => (
-                <option key={s.id} value={s.id} className="bg-[#11131C]">
+                <option key={s.id} value={s.id} className="bg-[#10131C]">
                   {s.label}
                 </option>
               ))}

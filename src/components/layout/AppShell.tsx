@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#090A0F] text-[#F4F5F8] flex">
+    <div className="app-canvas flex min-h-screen text-[#F8FAFC]">
       <Sidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}

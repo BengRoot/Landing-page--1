@@ -1,133 +1,208 @@
-import { motion } from 'framer-motion';
-import { ExternalLink, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { createPortal } from 'react-dom';
+import { ArrowUpRight, ExternalLink, PanelLeftClose, PanelLeftOpen, Sparkles } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import { Badge, VellumLogo } from '@/components/ui';
 import { cn } from '@/lib/cn';
-import { NAV_ITEMS } from './navConfig';
+import {
+  getNavCounters,
+  NAV_ITEMS,
+  type NavCounter,
+  type NavItemConfig,
+} from './navConfig';
+import { WorkspaceNavGrid } from './WorkspaceNavGrid';
 
 interface SidebarProps {
   collapsed: boolean;
   onToggleCollapse: () => void;
 }
 
+interface NavPeek {
+  item: NavItemConfig;
+  counter: NavCounter;
+  left: number;
+  top: number;
+}
+
 /**
- * Collapsible desktop navigation rail with active route indicator.
+ * Floating bento workspace dock with live route counters and contextual hover previews.
  */
 export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
-  const { activeRoute, setActiveRoute, setSurface } = useWorkspace();
+  const { activeRoute, activities, setActiveRoute, setSurface, stats, tasks } = useWorkspace();
+  const [peek, setPeek] = useState<NavPeek | null>(null);
+  const counters = getNavCounters(tasks, stats, activities);
+  const PeekIcon = peek?.item.icon;
+
+  const showPeek = (
+    element: HTMLButtonElement,
+    item: NavItemConfig,
+    counter: NavCounter,
+  ) => {
+    const tile = element.getBoundingClientRect();
+    const dock = element.closest('aside')?.getBoundingClientRect();
+    const width = 248;
+    const maxLeft = window.innerWidth - width - 16;
+    setPeek({
+      item,
+      counter,
+      left: Math.max(12, Math.min((dock?.right ?? tile.right) + 12, maxLeft)),
+      top: Math.max(12, Math.min(tile.top - 8, window.innerHeight - 152)),
+    });
+  };
 
   return (
     <aside
       aria-label="Primary navigation"
       className={cn(
-        'hidden lg:flex flex-col shrink-0 h-screen sticky top-0 bg-[#08090D] border-r border-white/[0.085] transition-[width] duration-200 ease-out',
-        collapsed ? 'w-[68px]' : 'w-[244px]',
+        'sticky top-4 my-4 ml-4 hidden h-[calc(100vh-2rem)] shrink-0 flex-col overflow-visible rounded-[20px] border border-[#E6CFA8]/[0.14] bg-[#241E17]/[0.82] shadow-[inset_0_1px_0_rgba(230,207,168,0.12),0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-[width] duration-200 ease-out lg:flex',
+        collapsed ? 'w-[72px]' : 'w-[280px]',
       )}
     >
       <div
         className={cn(
-          'h-14 flex items-center border-b border-white/[0.08] px-3.5',
-          collapsed ? 'justify-center' : 'justify-between',
+          'relative flex h-14 shrink-0 items-center border-b border-[#E6CFA8]/[0.12]',
+          collapsed ? 'justify-between px-1' : 'justify-between px-3',
         )}
       >
         <VellumLogo showWordmark={!collapsed} size="sm" />
-        {!collapsed && (
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            aria-label="Collapse sidebar"
-            className="p-1.5 rounded-md text-[#5E6478] hover:text-[#F4F5F8] hover:bg-white/[0.06] transition-colors cursor-pointer"
-          >
-            <PanelLeftClose className="h-4 w-4" />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => {
+            setPeek(null);
+            onToggleCollapse();
+          }}
+          aria-label={collapsed ? 'Expand navigation dock' : 'Compact navigation dock'}
+          title={collapsed ? 'Expand navigation dock' : 'Compact navigation dock'}
+          className={cn(
+            'z-20 cursor-pointer rounded-lg border border-transparent p-1.5 text-[#B9AC98] transition-colors hover:border-[#E6CFA8]/[0.16] hover:bg-[#E6CFA8]/[0.06] hover:text-[#F4ECE0]',
+            collapsed && 'p-1',
+          )}
+        >
+          {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
+        </button>
       </div>
 
-      <nav className="flex-1 px-2.5 py-4 space-y-1 overflow-y-auto">
+      <div className={cn('flex-1 overflow-y-auto', collapsed ? 'px-1.5 py-3' : 'px-3 py-4')}>
         {!collapsed && (
-          <p className="px-2.5 pb-1.5 text-[10px] font-mono uppercase tracking-widest text-[#5E6478]">
-            Workspace
-          </p>
+          <div className="mb-3 flex items-center justify-between px-1">
+            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#948777]">
+              Workspace
+            </p>
+            <span className="font-mono text-[8px] uppercase tracking-wider text-[#746958]">
+              {NAV_ITEMS.length} modules
+            </span>
+          </div>
         )}
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const isActive = activeRoute === item.id;
+        <WorkspaceNavGrid
+          activeRoute={activeRoute}
+          counters={counters}
+          compact={collapsed}
+          peekedItemId={peek?.item.id}
+          onSelect={setActiveRoute}
+          onPeek={showPeek}
+          onPeekClose={() => setPeek(null)}
+        />
+      </div>
 
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setActiveRoute(item.id)}
-              title={collapsed ? item.label : undefined}
-              aria-current={isActive ? 'page' : undefined}
-              className={cn(
-                'relative w-full flex items-center gap-3 px-2.5 py-2 rounded text-xs font-medium transition-colors duration-150 cursor-pointer group',
-                collapsed && 'justify-center px-0',
-                isActive
-                  ? 'text-[#F6F5F1]'
-                  : 'text-[#9EA3AE] hover:text-[#F6F5F1] hover:bg-white/[0.04]',
-              )}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="vellum-sidebar-active"
-                  transition={{ type: 'spring', stiffness: 460, damping: 36 }}
-                  className="absolute inset-0 rounded bg-[#14171E] border border-white/[0.1] before:absolute before:left-0 before:top-1.5 before:bottom-1.5 before:w-0.5 before:bg-[#7C5CFF] before:rounded-full"
-                  aria-hidden="true"
-                />
-              )}
-              <Icon
-                className={cn(
-                  'relative z-10 h-4 w-4 shrink-0 transition-colors',
-                  isActive ? 'text-[#9E87FF]' : 'text-[#9CA3B8] group-hover:text-[#F4F5F8]',
-                )}
-                aria-hidden="true"
-              />
-              {!collapsed && (
-                <span className="relative z-10 flex-1 text-left truncate">{item.label}</span>
-              )}
-              {!collapsed && !item.phaseReady && (
-                <span className="relative z-10 font-mono text-[10px] text-[#5E6478]">
-                  Next
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </nav>
+      <div
+        className={cn(
+          'grid shrink-0 border-t border-[#E6CFA8]/[0.12]',
+          collapsed ? 'grid-cols-2 gap-1 p-1.5' : 'grid-cols-2 gap-2 p-2.5',
+        )}
+      >
+        <button
+          type="button"
+          onClick={() => setSurface('marketing')}
+          aria-label="Open Marketing Site"
+          title="Marketing Site"
+          className={cn(
+            'flex cursor-pointer items-center rounded-xl border border-[#E6CFA8]/[0.12] bg-[#211C17]/80 text-[#C8BDAA] transition-all hover:border-[#E6CFA8]/[0.24] hover:bg-[#29231D] hover:text-[#F4ECE0]',
+            collapsed
+              ? 'justify-center p-1.5'
+              : 'min-h-[72px] flex-col items-start justify-between p-2.5 text-left',
+          )}
+        >
+          {collapsed ? (
+            <ExternalLink className="h-4 w-4" />
+          ) : (
+            <>
+              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#E6CFA8]/[0.08] text-[#D8C39D]">
+                <ExternalLink className="h-3.5 w-3.5" />
+              </span>
+              <span className="flex w-full items-center justify-between gap-1 text-[9px] font-semibold">
+                Marketing Site
+                <ArrowUpRight className="h-3 w-3 shrink-0 text-[#948777]" />
+              </span>
+            </>
+          )}
+        </button>
 
-      <div className="p-2.5 border-t border-white/[0.08] space-y-2">
-        {collapsed ? (
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            aria-label="Expand sidebar"
-            className="w-full flex items-center justify-center p-2 rounded-lg text-[#5E6478] hover:text-[#F4F5F8] hover:bg-white/[0.06] transition-colors cursor-pointer"
-          >
-            <PanelLeftOpen className="h-4 w-4" />
-          </button>
-        ) : (
-          <>
-            <button
-              type="button"
-              onClick={() => setSurface('marketing')}
-              className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium text-[#9CA3B8] hover:text-[#F4F5F8] hover:bg-white/[0.05] border border-white/[0.08] transition-colors cursor-pointer"
-            >
-              <span>Marketing Site</span>
-              <ExternalLink className="h-3.5 w-3.5" />
-            </button>
-            <div className="rounded-lg bg-[#11131C] border border-white/[0.08] p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-[#F4F5F8]">Studio Sandbox</span>
-                <Badge variant="demo">Demo</Badge>
+        <div
+          aria-label="Studio Sandbox Demo"
+          title="Studio Sandbox - Demo"
+          className={cn(
+            'flex rounded-xl border border-[#E6CFA8]/[0.12] bg-[#E6CFA8]/[0.045] text-[#D8C39D]',
+            collapsed ? 'items-center justify-center p-1.5' : 'min-h-[72px] flex-col justify-between p-2.5',
+          )}
+        >
+          {collapsed ? (
+            <Sparkles className="h-4 w-4" />
+          ) : (
+            <>
+              <div className="flex w-full items-center justify-between gap-1">
+                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D6B678]" />
+                <Badge variant="demo" className="px-1.5 text-[8px]">
+                  Demo
+                </Badge>
               </div>
-              <p className="text-[11px] text-[#9CA3B8] mt-1.5 leading-relaxed">
-                Local simulated workspace. No external AI keys required yet.
-              </p>
-            </div>
-          </>
-        )}
+              <div>
+                <p className="text-[9px] font-semibold leading-4 text-[#F4ECE0]">Studio Sandbox</p>
+                <p className="text-[8px] leading-3 text-[#948777]">Local workspace</p>
+              </div>
+            </>
+          )}
+        </div>
       </div>
+
+      {createPortal(
+        <AnimatePresence>
+          {peek && PeekIcon && (
+            <motion.aside
+              id={`workspace-nav-peek-${peek.item.id}`}
+              role="tooltip"
+              initial={{ opacity: 0, x: -6, scale: 0.98 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: -4, scale: 0.98 }}
+              transition={{ duration: 0.14, ease: 'easeOut' }}
+              className="pointer-events-none fixed z-[80] w-[248px] rounded-2xl border border-[#E6CFA8]/[0.16] bg-[#241E17]/[0.97] p-3.5 text-[#F4ECE0] shadow-[0_20px_56px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(230,207,168,0.08)] backdrop-blur-xl"
+              style={{ left: peek.left, top: peek.top }}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E6CFA8]/[0.14] bg-[#E6CFA8]/[0.07] text-[#D8C39D]">
+                    <PeekIcon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-semibold">{peek.item.label}</p>
+                    <p className="mt-0.5 truncate font-mono text-[8px] uppercase tracking-wider text-[#948777]">
+                      {peek.counter.value} {peek.counter.label}
+                    </p>
+                  </div>
+                </div>
+                <kbd className="shrink-0 rounded-md border border-[#E6CFA8]/[0.12] bg-[#161210] px-1.5 py-1 font-mono text-[8px] text-[#C8BDAA]">
+                  {peek.item.shortcut}
+                </kbd>
+              </div>
+              <p className="mt-3 text-[10px] leading-4 text-[#B9AC98]">{peek.item.description}</p>
+              <div className="mt-3 border-t border-[#E6CFA8]/[0.1] pt-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#8F826F]">
+                Workspace module
+              </div>
+            </motion.aside>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
     </aside>
   );
 }

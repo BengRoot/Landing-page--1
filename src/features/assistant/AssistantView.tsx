@@ -13,6 +13,7 @@ import {
 import { useWorkspace } from '@/app/useWorkspace';
 import { Badge, Button, Card, Skeleton, useToast } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { createId } from '@/lib/createId';
 import { generateAssistantReply } from '@/services/aiClient';
 import type { AssistantThread, ChatMessage } from './types';
 
@@ -27,7 +28,7 @@ const SUGGESTED_PROMPTS = [
 
 function createEmptyThread(): AssistantThread {
   return {
-    id: `thr-${Date.now()}`,
+    id: createId('thr'),
     title: 'New conversation',
     updatedAt: 'Just now',
     messages: [],
@@ -38,8 +39,18 @@ function loadThreads(): AssistantThread[] {
   try {
     const raw = window.localStorage.getItem(THREADS_KEY);
     if (!raw) return [createEmptyThread()];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length > 0 ? parsed : [createEmptyThread()];
+    const parsed = JSON.parse(raw) as AssistantThread[];
+    if (!Array.isArray(parsed) || parsed.length === 0) return [createEmptyThread()];
+
+    const seenIds = new Set<string>();
+    return parsed.map((thread) => {
+      const id =
+        typeof thread.id === 'string' && !seenIds.has(thread.id)
+          ? thread.id
+          : createId('thr');
+      seenIds.add(id);
+      return { ...thread, id };
+    });
   } catch {
     return [createEmptyThread()];
   }
@@ -96,7 +107,7 @@ export function AssistantView() {
       if (trimmed.length < 2) return;
 
       const userMsg: ChatMessage = {
-        id: `msg-${Date.now()}-u`,
+        id: createId('msg'),
         role: 'user',
         content: trimmed,
         timestamp: new Date().toLocaleTimeString([], {
@@ -131,7 +142,7 @@ export function AssistantView() {
         });
 
         const assistantMsg: ChatMessage = {
-          id: `msg-${Date.now()}-a`,
+          id: createId('msg'),
           role: 'assistant',
           content: reply.content,
           mode: reply.mode,
@@ -152,7 +163,7 @@ export function AssistantView() {
               : thr,
           ),
         );
-        recordAssistantInteraction(trimmed.slice(0, 50));
+        recordAssistantInteraction(trimmed.slice(0, 50), reply.mode);
       } catch {
         pushToast({
           title: 'Assistant unavailable',
@@ -228,15 +239,15 @@ export function AssistantView() {
       transition={{ duration: 0.18, ease: 'easeOut' }}
       className="space-y-5"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#1E2433]">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xl font-semibold text-[#F4F5F8] font-display">
+            <h2 className="text-xl font-semibold text-[#F8FAFC] font-display">
               AI Assistant
             </h2>
             <Badge variant="demo">Demo Simulation</Badge>
           </div>
-          <p className="text-xs text-[#9CA3B8] mt-1">
+          <p className="text-xs text-[#94A3B8] mt-1">
             Context-aware studio assistant connected to your local task queue.
           </p>
         </div>
@@ -264,7 +275,7 @@ export function AssistantView() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         {/* Conversation History Sidebar */}
         <Card padding="sm" className="lg:col-span-3 flex flex-col max-h-[600px]">
-          <p className="px-2 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#5E6478]">
+          <p className="px-2 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
             Threads ({threads.length})
           </p>
           <div className="flex-1 overflow-y-auto space-y-1 mt-1">
@@ -278,12 +289,12 @@ export function AssistantView() {
                   className={cn(
                     'w-full text-left px-3 py-2 rounded-lg border transition-colors cursor-pointer',
                     isSelected
-                      ? 'bg-[#7C5CFF]/14 border-[#7C5CFF]/35 text-[#F4F5F8]'
-                      : 'bg-transparent border-transparent text-[#9CA3B8] hover:bg-white/[0.04] hover:text-[#F4F5F8]',
+                      ? 'bg-white border-white text-[#090A0F]'
+                      : 'bg-transparent border-transparent text-[#94A3B8] hover:bg-[#151926] hover:text-[#F8FAFC]',
                   )}
                 >
                   <p className="text-xs font-medium truncate">{thread.title}</p>
-                  <p className="text-[10px] font-mono text-[#5E6478] mt-0.5">
+                  <p className="text-[10px] font-mono text-[#64748B] mt-0.5">
                     {thread.messages.length} msgs · {thread.updatedAt}
                   </p>
                 </button>
@@ -297,13 +308,13 @@ export function AssistantView() {
           <div ref={scrollRef} className="flex-1 overflow-y-auto p-5 space-y-4">
             {activeThread.messages.length === 0 && !isReplying ? (
               <div className="h-full flex flex-col items-center justify-center text-center max-w-lg mx-auto py-8">
-                <div className="h-11 w-11 rounded-xl bg-[#7C5CFF]/15 border border-[#7C5CFF]/30 flex items-center justify-center text-[#B4A2FF] mb-4">
+                <div className="h-11 w-11 rounded-xl bg-[#6366F1]/15 border border-[#6366F1]/30 flex items-center justify-center text-[#A5B4FC] mb-4">
                   <Sparkles className="h-5 w-5" />
                 </div>
-                <h3 className="text-base font-semibold text-[#F4F5F8] font-display">
+                <h3 className="text-base font-semibold text-[#F8FAFC] font-display">
                   How can Nexa help today?
                 </h3>
-                <p className="text-xs text-[#9CA3B8] mt-1.5 leading-relaxed">
+                <p className="text-xs text-[#94A3B8] mt-1.5 leading-relaxed">
                   Ask about your active tasks, draft agendas, or structure next steps.
                   Responses in this preview are simulated locally.
                 </p>
@@ -314,7 +325,7 @@ export function AssistantView() {
                       key={prompt}
                       type="button"
                       onClick={() => void sendMessage(prompt, activeThread.id)}
-                      className="text-left p-3 rounded-lg bg-[#0D0F16] border border-white/[0.08] hover:border-[#7C5CFF]/40 hover:bg-[#151824] text-xs text-[#9CA3B8] hover:text-[#F4F5F8] transition-colors cursor-pointer"
+                      className="text-left p-3 rounded-lg bg-[#151926] border border-[#1E2433] hover:border-[#2E374D] hover:bg-[#151926] text-xs text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
                     >
                       {prompt}
                     </button>
@@ -331,7 +342,7 @@ export function AssistantView() {
                       className={cn('flex gap-3', isUser ? 'justify-end' : 'justify-start')}
                     >
                       {!isUser && (
-                        <div className="h-7 w-7 rounded-lg bg-[#7C5CFF]/15 border border-[#7C5CFF]/30 flex items-center justify-center text-[#B4A2FF] shrink-0 mt-0.5">
+                        <div className="h-7 w-7 rounded-lg bg-[#6366F1]/15 border border-[#6366F1]/30 flex items-center justify-center text-[#A5B4FC] shrink-0 mt-0.5">
                           <Bot className="h-3.5 w-3.5" />
                         </div>
                       )}
@@ -339,15 +350,15 @@ export function AssistantView() {
                         className={cn(
                           'max-w-[82%] rounded-xl px-4 py-3 text-sm leading-relaxed',
                           isUser
-                            ? 'bg-[#7C5CFF]/20 border border-[#7C5CFF]/35 text-[#F4F5F8]'
-                            : 'bg-[#0D0F16] border border-white/[0.08] text-[#E5E7EB]',
+                            ? 'bg-[#6366F1]/20 border border-[#6366F1]/35 text-[#F8FAFC]'
+                            : 'bg-[#151926] border border-[#1E2433] text-[#CBD5E1]',
                         )}
                       >
                         <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
                           {msg.content}
                         </pre>
-                        <div className="flex items-center justify-between gap-4 mt-2 pt-1.5 border-t border-white/[0.06]">
-                          <span className="font-mono text-[10px] text-[#5E6478]">
+                        <div className="flex items-center justify-between gap-4 mt-2 pt-1.5 border-t border-[#1E2433]">
+                          <span className="font-mono text-[10px] text-[#64748B]">
                             {msg.timestamp}
                             {msg.mode === 'demo' && ' · Demo'}
                           </span>
@@ -355,7 +366,7 @@ export function AssistantView() {
                             <button
                               type="button"
                               onClick={() => void handleCopyMessage(msg)}
-                              className="inline-flex items-center gap-1 text-[11px] text-[#9CA3B8] hover:text-[#F4F5F8] cursor-pointer"
+                              className="inline-flex items-center gap-1 text-[11px] text-[#94A3B8] hover:text-[#F8FAFC] cursor-pointer"
                             >
                               {copiedId === msg.id ? (
                                 <>
@@ -373,7 +384,7 @@ export function AssistantView() {
                         </div>
                       </div>
                       {isUser && (
-                        <div className="h-7 w-7 rounded-lg bg-white/[0.08] border border-white/[0.12] flex items-center justify-center text-[#F4F5F8] shrink-0 mt-0.5">
+                        <div className="h-7 w-7 rounded-lg bg-[#151926] border border-[#2E374D] flex items-center justify-center text-[#F8FAFC] shrink-0 mt-0.5">
                           <User className="h-3.5 w-3.5" />
                         </div>
                       )}
@@ -383,10 +394,10 @@ export function AssistantView() {
 
                 {isReplying && (
                   <div className="flex gap-3">
-                    <div className="h-7 w-7 rounded-lg bg-[#7C5CFF]/15 border border-[#7C5CFF]/30 flex items-center justify-center text-[#B4A2FF] shrink-0">
+                    <div className="h-7 w-7 rounded-lg bg-[#6366F1]/15 border border-[#6366F1]/30 flex items-center justify-center text-[#A5B4FC] shrink-0">
                       <Bot className="h-3.5 w-3.5" />
                     </div>
-                    <div className="w-64 rounded-xl px-4 py-3 bg-[#0D0F16] border border-white/[0.08] space-y-2">
+                    <div className="w-64 rounded-xl px-4 py-3 bg-[#151926] border border-[#1E2433] space-y-2">
                       <Skeleton className="h-3 w-4/5" />
                       <Skeleton className="h-3 w-3/5" />
                     </div>
@@ -398,7 +409,7 @@ export function AssistantView() {
 
           <form
             onSubmit={handleSubmit}
-            className="p-3.5 border-t border-white/[0.08] bg-[#0D0F16]"
+            className="p-3.5 border-t border-[#1E2433] bg-[#10131C]"
           >
             <div className="flex items-center gap-2">
               <input
@@ -410,7 +421,7 @@ export function AssistantView() {
                 }}
                 placeholder="Ask Nexa Assistant..."
                 aria-label="Message Nexa Assistant"
-                className="flex-1 bg-[#11131C] border border-white/[0.1] rounded-lg px-3.5 py-2 text-sm text-[#F4F5F8] placeholder:text-[#5E6478] focus:outline-none focus:border-[#7C5CFF]"
+                className="flex-1 bg-[#090A0F] border border-[#1E2433] rounded-lg px-3.5 py-2 text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#6366F1]"
               />
               <Button
                 type="submit"
@@ -420,7 +431,7 @@ export function AssistantView() {
                 Send
               </Button>
             </div>
-            {inputError && <p className="text-xs text-[#FCA5A5] mt-1.5">{inputError}</p>}
+            {inputError && <p className="text-xs text-[#FDA4AF] mt-1.5">{inputError}</p>}
           </form>
         </Card>
       </div>

@@ -26,9 +26,9 @@ export function Card({
   return (
     <div
       className={cn(
-        'bg-[#0F1116] border border-white/[0.085] rounded-md shadow-[inset_0_1px_0_0_rgba(255,255,255,0.04)]',
+        'rounded-xl border border-[#E6CFA8]/[0.12] bg-[#211C17] shadow-[inset_0_1px_0_rgba(255,255,255,0.035)]',
         interactive &&
-          'transition-all duration-200 hover:bg-[#14171E] hover:border-white/[0.16]',
+          'transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E6CFA8]/[0.24] hover:bg-[#29231D] hover:shadow-[0_14px_38px_rgba(0,0,0,0.2)]',
         paddingClasses[padding],
         className,
       )}
@@ -59,7 +59,7 @@ export function CardTitle({
   children: ReactNode;
 }) {
   return (
-    <h3 className={cn('text-sm font-semibold text-[#F6F5F1] tracking-tight', className)}>
+    <h3 className={cn('text-sm font-semibold text-[#F4ECE0] tracking-tight', className)}>
       {children}
     </h3>
   );
@@ -72,5 +72,5 @@ export function CardDescription({
   className?: string;
   children: ReactNode;
 }) {
-  return <p className={cn('text-xs text-[#9EA3AE] mt-0.5', className)}>{children}</p>;
+  return <p className={cn('text-xs text-[#C8BDAA] mt-0.5', className)}>{children}</p>;
 }

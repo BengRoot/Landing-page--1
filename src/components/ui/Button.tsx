@@ -15,19 +15,19 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#F6F5F1] text-[#07080A] hover:bg-white border border-white/20 shadow-[0_1px_0_0_rgba(255,255,255,0.4)_inset]',
+    'bg-[#E6CFA8] text-[#161210] hover:bg-[#F0DDB9] border border-[#E6CFA8] shadow-[0_1px_0_0_rgba(255,255,255,0.32)_inset,0_4px_18px_rgba(230,207,168,0.12)]',
   secondary:
-    'bg-[#14171E] text-[#F6F5F1] hover:bg-[#1B1F2A] border border-white/[0.12] hover:border-white/[0.24]',
+    'bg-[#29231D] text-[#F4ECE0] hover:bg-[#332B23] border border-[#E6CFA8]/[0.12] hover:border-[#E6CFA8]/[0.24]',
   ghost:
-    'bg-transparent text-[#9EA3AE] hover:text-[#F6F5F1] hover:bg-white/[0.06] border border-transparent',
+    'bg-transparent text-[#B9AC98] hover:text-[#F4ECE0] hover:bg-[#E6CFA8]/[0.06] border border-transparent',
   danger:
-    'bg-[#EF4444]/15 text-[#FCA5A5] hover:bg-[#EF4444]/25 border border-[#EF4444]/30',
+    'bg-[#F43F5E]/15 text-[#FDA4AF] hover:bg-[#F43F5E]/25 border border-[#F43F5E]/30',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded',
-  md: 'h-9 px-4 text-sm gap-2 rounded',
-  lg: 'h-11 px-6 text-sm gap-2 rounded',
+  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg',
+  md: 'h-9 px-4 text-sm gap-2 rounded-lg',
+  lg: 'h-11 px-6 text-sm gap-2 rounded-xl',
 };
 
 /**
@@ -50,7 +50,7 @@ export function Button({
       type={type}
       disabled={disabled || isLoading}
       className={cn(
-        'inline-flex items-center justify-center font-medium transition-all duration-150 active:scale-[0.985] select-none cursor-pointer disabled:opacity-50 disabled:pointer-events-none',
+        'inline-flex select-none cursor-pointer items-center justify-center font-medium transition-all duration-150 active:scale-[0.985] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6CFA8] disabled:pointer-events-none disabled:opacity-50',
         variantClasses[variant],
         sizeClasses[size],
         className,
