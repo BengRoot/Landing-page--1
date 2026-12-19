@@ -48,8 +48,11 @@ function countWords(text: string): number {
 
 const LIVE_AI_ENABLED = import.meta.env.VITE_ENABLE_LIVE_AI === 'true';
 
-async function tryLiveProxy(payload: Record<string, unknown>): Promise<string | null> {
-  if (!LIVE_AI_ENABLED) return null;
+async function tryLiveProxy(
+  payload: Record<string, unknown>,
+  enabled = LIVE_AI_ENABLED,
+): Promise<string | null> {
+  if (!enabled) return null;
   try {
     const response = await fetch('/api/ai', {
       method: 'POST',
@@ -150,11 +153,12 @@ export async function generateWriterDraft(
 export async function generateAssistantReply(
   prompt: string,
   context: { pendingTaskCount: number; urgentTaskTitles: string[] },
+  options: { useLive?: boolean } = {},
 ): Promise<AssistantReplyResult> {
   const liveContent = await tryLiveProxy({
     action: 'assistant',
     prompt: `${prompt.trim()}\n\nWorkspace context: ${context.pendingTaskCount} pending tasks.`,
-  });
+  }, options.useLive ?? LIVE_AI_ENABLED);
 
   if (liveContent) {
     return {

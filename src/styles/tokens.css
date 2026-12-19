@@ -1,35 +1,36 @@
 :root {
-  /* Surfaces — Deep Obsidian & Rich Graphite */
-  --bg-canvas: #07080A;
-  --bg-surface: #0F1116;
-  --bg-surface-elevated: #14171E;
-  --bg-surface-hover: #191D26;
-  --bg-glass: rgba(11, 13, 18, 0.82);
+  /* Deep espresso surfaces */
+  --bg-canvas: #161210;
+  --bg-surface: #211C17;
+  --bg-surface-elevated: #29231D;
+  --bg-surface-hover: #332B23;
+  --bg-glass: rgba(36, 30, 23, 0.86);
 
-  /* Metallic Hairlines */
-  --border-subtle: rgba(255, 255, 255, 0.085);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --border-accent: rgba(124, 92, 255, 0.5);
+  /* Warm structural hairlines */
+  --border-subtle: rgba(230, 207, 168, 0.12);
+  --border-strong: rgba(230, 207, 168, 0.22);
+  --border-accent: rgba(230, 207, 168, 0.52);
 
-  /* Ink — Warm Premium White & Muted Silver */
-  --text-primary: #F6F5F1;
-  --text-secondary: #9EA3AE;
-  --text-muted: #5C626E;
+  /* High-contrast warm type */
+  --text-primary: #F4ECE0;
+  --text-secondary: #C8BDAA;
+  --text-muted: #948777;
 
-  /* Signature Performance Accent */
-  --accent-primary: #7C5CFF;
-  --accent-primary-hover: #8D71FF;
-  --accent-primary-muted: rgba(124, 92, 255, 0.14);
-  --accent-secondary: #38BDF8;
-  --accent-secondary-muted: rgba(56, 189, 248, 0.12);
+  /* Warm champagne and muted amber accents */
+  --accent-primary: #E6CFA8;
+  --accent-primary-hover: #F0DDB9;
+  --accent-primary-muted: rgba(230, 207, 168, 0.14);
+  --accent-secondary: #D97706;
+  --accent-secondary-muted: rgba(217, 119, 6, 0.12);
 
   /* Semantic Status */
   --status-success: #10B981;
   --status-warning: #F59E0B;
-  --status-danger: #EF4444;
+  --status-danger: #F43F5E;
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }

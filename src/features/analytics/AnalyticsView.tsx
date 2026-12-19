@@ -44,9 +44,9 @@ const STREAM_FILTERS: { id: StreamFilter; label: string }[] = [
 ];
 
 const PRIORITY_COLORS: Record<string, string> = {
-  Urgent: '#EF4444',
+  Urgent: '#F43F5E',
   High: '#F59E0B',
-  Medium: '#7C5CFF',
+  Medium: '#818CF8',
   Low: '#22D3EE',
 };
 
@@ -97,19 +97,19 @@ export function AnalyticsView() {
       className="space-y-6"
     >
       {/* Header & Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/[0.08]">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1E2433]">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xl font-semibold text-[#F4F5F8] font-display">Analytics</h2>
+            <h2 className="text-xl font-semibold text-[#F8FAFC] font-display">Analytics</h2>
             <Badge variant="demo">Demo Telemetry</Badge>
           </div>
-          <p className="text-xs text-[#9CA3B8] mt-1">
+          <p className="text-xs text-[#94A3B8] mt-1">
             Workspace velocity, content generation trends, and live task completion stats.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-[#11131C] border border-white/[0.08] rounded-lg p-1">
+          <div className="flex items-center gap-1 bg-[#10131C] border border-[#1E2433] rounded-lg p-1">
             {DATE_RANGES.map((item) => (
               <button
                 key={item.id}
@@ -121,8 +121,8 @@ export function AnalyticsView() {
                 className={cn(
                   'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
                   range === item.id && !simulateEmpty
-                    ? 'bg-[#7C5CFF]/20 text-[#F4F5F8]'
-                    : 'text-[#9CA3B8] hover:text-[#F4F5F8]',
+                    ? 'bg-white text-[#090A0F]'
+                    : 'text-[#94A3B8] hover:text-[#F8FAFC]',
                 )}
               >
                 {item.label}
@@ -137,10 +137,10 @@ export function AnalyticsView() {
               setStream(e.target.value as StreamFilter);
               setSimulateEmpty(false);
             }}
-            className="bg-[#11131C] border border-white/[0.08] rounded-lg px-2.5 py-1.5 text-xs text-[#F4F5F8] focus:outline-none focus:border-[#7C5CFF]"
+            className="bg-[#10131C] border border-[#1E2433] rounded-lg px-2.5 py-1.5 text-xs text-[#F8FAFC] focus:outline-none focus:border-[#6366F1]"
           >
             {STREAM_FILTERS.map((f) => (
-              <option key={f.id} value={f.id} className="bg-[#11131C]">
+              <option key={f.id} value={f.id} className="bg-[#10131C]">
                 {f.label}
               </option>
             ))}
@@ -160,39 +160,39 @@ export function AnalyticsView() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#9CA3B8]">Task Completion Rate (Live)</span>
+            <span className="text-xs text-[#94A3B8]">Task Completion Rate (Live)</span>
             <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
           </div>
-          <p className="text-2xl font-semibold text-[#F4F5F8] font-display tabular-nums mt-2">
+          <p className="text-2xl font-semibold text-[#F8FAFC] font-display tabular-nums mt-2">
             {taskStatusSummary.rate}%
           </p>
-          <p className="text-[11px] text-[#5E6478] mt-1 tabular-nums">
+          <p className="text-[11px] text-[#64748B] mt-1 tabular-nums">
             {taskStatusSummary.done} of {taskStatusSummary.total} tasks completed
           </p>
         </Card>
 
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#9CA3B8]">Total Drafts (Demo)</span>
-            <PenLine className="h-4 w-4 text-[#9E87FF]" />
+            <span className="text-xs text-[#94A3B8]">Total Drafts (Demo)</span>
+            <PenLine className="h-4 w-4 text-[#818CF8]" />
           </div>
-          <p className="text-2xl font-semibold text-[#F4F5F8] font-display tabular-nums mt-2">
+          <p className="text-2xl font-semibold text-[#F8FAFC] font-display tabular-nums mt-2">
             {stats.draftsCount}
           </p>
-          <p className="text-[11px] text-[#5E6478] mt-1 tabular-nums">
+          <p className="text-[11px] text-[#64748B] mt-1 tabular-nums">
             {stats.wordsGenerated.toLocaleString()} words generated
           </p>
         </Card>
 
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#9CA3B8]">Docs Processed (Demo)</span>
+            <span className="text-xs text-[#94A3B8]">Docs Processed (Demo)</span>
             <FileText className="h-4 w-4 text-[#22D3EE]" />
           </div>
-          <p className="text-2xl font-semibold text-[#F4F5F8] font-display tabular-nums mt-2">
+          <p className="text-2xl font-semibold text-[#F8FAFC] font-display tabular-nums mt-2">
             {stats.docsAnalyzed}
           </p>
-          <p className="text-[11px] text-[#5E6478] mt-1">
+          <p className="text-[11px] text-[#64748B] mt-1">
             Summaries & action items extracted
           </p>
         </Card>
@@ -233,8 +233,8 @@ export function AnalyticsView() {
                 <AreaChart data={series} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="vellumViolet" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#7C5CFF" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#7C5CFF" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#6366F1" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#6366F1" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="vellumCyan" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#22D3EE" stopOpacity={0.28} />
@@ -244,24 +244,24 @@ export function AnalyticsView() {
                   <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    stroke="#5E6478"
+                    stroke="#64748B"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
-                    stroke="#5E6478"
+                    stroke="#64748B"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#11131C',
-                      border: '1px solid rgba(255,255,255,0.12)',
+                      backgroundColor: '#10131C',
+                      border: '1px solid #2E374D',
                       borderRadius: '8px',
                       fontSize: '12px',
-                      color: '#F4F5F8',
+                      color: '#F8FAFC',
                     }}
                   />
                   {(stream === 'all' || stream === 'writer') && (
@@ -269,7 +269,7 @@ export function AnalyticsView() {
                       type="monotone"
                       dataKey="drafts"
                       name="AI Drafts"
-                      stroke="#7C5CFF"
+                      stroke="#6366F1"
                       strokeWidth={2}
                       fillOpacity={1}
                       fill="url(#vellumViolet)"
@@ -322,13 +322,13 @@ export function AnalyticsView() {
                   <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
                   <XAxis
                     dataKey="name"
-                    stroke="#5E6478"
+                    stroke="#64748B"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
-                    stroke="#5E6478"
+                    stroke="#64748B"
                     fontSize={11}
                     allowDecimals={false}
                     tickLine={false}
@@ -337,18 +337,18 @@ export function AnalyticsView() {
                   <Tooltip
                     cursor={{ fill: 'rgba(255,255,255,0.04)' }}
                     contentStyle={{
-                      backgroundColor: '#11131C',
-                      border: '1px solid rgba(255,255,255,0.12)',
+                      backgroundColor: '#10131C',
+                      border: '1px solid #2E374D',
                       borderRadius: '8px',
                       fontSize: '12px',
-                      color: '#F4F5F8',
+                      color: '#F8FAFC',
                     }}
                   />
                   <Bar dataKey="count" name="Tasks" radius={[6, 6, 0, 0]}>
                     {priorityData.map((entry) => (
                       <Cell
                         key={entry.name}
-                        fill={PRIORITY_COLORS[entry.name] ?? '#7C5CFF'}
+                        fill={PRIORITY_COLORS[entry.name] ?? '#6366F1'}
                       />
                     ))}
                   </Bar>

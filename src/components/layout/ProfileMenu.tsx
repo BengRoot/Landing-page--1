@@ -39,12 +39,12 @@ export function ProfileMenu() {
           onClick={() => setOpen((v) => !v)}
           aria-label="Workspace profile menu"
           aria-expanded={open}
-          className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg border border-white/[0.08] bg-[#11131C] hover:bg-[#151824] hover:border-white/[0.15] transition-colors cursor-pointer"
+          className="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-lg border border-[#1E2433] bg-[#10131C] hover:bg-[#151926] hover:border-[#2E374D] transition-colors cursor-pointer"
         >
-          <span className="h-6 w-6 rounded-md bg-[#7C5CFF]/20 border border-[#7C5CFF]/40 text-[#B4A2FF] text-xs font-semibold flex items-center justify-center">
+          <span className="h-6 w-6 rounded-md bg-[#6366F1]/20 border border-[#6366F1]/40 text-[#A5B4FC] text-xs font-semibold flex items-center justify-center">
             AS
           </span>
-          <span className="hidden sm:inline text-xs font-medium text-[#F4F5F8]">
+          <span className="hidden sm:inline text-xs font-medium text-[#F8FAFC]">
             Alex Studio
           </span>
         </button>
@@ -52,14 +52,14 @@ export function ProfileMenu() {
         {open && (
           <div
             role="menu"
-            className="absolute right-0 mt-2 w-64 bg-[#11131C] border border-white/[0.12] rounded-xl shadow-2xl z-40 overflow-hidden"
+            className="absolute right-0 mt-2 w-64 bg-[#10131C] border border-[#2E374D] rounded-xl shadow-2xl z-40 overflow-hidden"
           >
-            <div className="px-4 py-3 border-b border-white/[0.08]">
+            <div className="px-4 py-3 border-b border-[#1E2433]">
               <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-semibold text-[#F4F5F8]">Alex Studio</p>
+                <p className="text-xs font-semibold text-[#F8FAFC]">Alex Studio</p>
                 <Badge variant="demo">Demo</Badge>
               </div>
-              <p className="text-[11px] text-[#9CA3B8] mt-0.5">Local Portfolio Workspace</p>
+              <p className="text-[11px] text-[#94A3B8] mt-0.5">Local Portfolio Workspace</p>
             </div>
 
             <div className="p-1.5 space-y-0.5">
@@ -74,13 +74,13 @@ export function ProfileMenu() {
                   });
                   setOpen(false);
                 }}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#9CA3B8] hover:text-[#F4F5F8] hover:bg-white/[0.05] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#151926] transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2">
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   Compact layout
                 </span>
-                <span className="font-mono text-[10px] text-[#9E87FF]">
+                <span className="font-mono text-[10px] text-[#818CF8]">
                   {compactDensity ? 'ON' : 'OFF'}
                 </span>
               </button>
@@ -92,16 +92,16 @@ export function ProfileMenu() {
                   setOpen(false);
                   setShortcutsOpen(true);
                 }}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#9CA3B8] hover:text-[#F4F5F8] hover:bg-white/[0.05] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#151926] transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2">
                   <Keyboard className="h-3.5 w-3.5" />
                   Keyboard shortcuts
                 </span>
-                <kbd className="font-mono text-[10px] text-[#5E6478]">Ctrl K</kbd>
+                <kbd className="font-mono text-[10px] text-[#64748B]">Ctrl K</kbd>
               </button>
 
-              <div className="my-1 border-t border-white/[0.06]" />
+              <div className="my-1 border-t border-[#1E2433]" />
 
               <button
                 type="button"
@@ -115,7 +115,7 @@ export function ProfileMenu() {
                     tone: 'success',
                   });
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#FCA5A5] hover:bg-[#EF4444]/10 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#FDA4AF] hover:bg-[#F43F5E]/10 transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset demo data
@@ -140,10 +140,10 @@ export function ProfileMenu() {
           ].map((item) => (
             <div
               key={item.label}
-              className="flex items-center justify-between py-2 px-3 rounded-lg bg-[#0D0F16] border border-white/[0.06]"
+              className="flex items-center justify-between py-2 px-3 rounded-lg bg-[#151926] border border-[#1E2433]"
             >
-              <span className="text-[#9CA3B8]">{item.label}</span>
-              <kbd className="font-mono text-[11px] text-[#F4F5F8] bg-white/[0.06] px-2 py-0.5 rounded">
+              <span className="text-[#94A3B8]">{item.label}</span>
+              <kbd className="font-mono text-[11px] text-[#F8FAFC] bg-[#10131C] px-2 py-0.5 rounded">
                 {item.keys}
               </kbd>
             </div>
