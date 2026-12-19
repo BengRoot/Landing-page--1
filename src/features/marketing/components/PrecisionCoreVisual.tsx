@@ -1,98 +1,88 @@
-import { motion } from 'framer-motion';
-
-/**
- * Custom architectural vector sculpture representing calibrated AI operations.
- */
 export function PrecisionCoreVisual() {
+  const steps = [
+    {
+      badge: "01",
+      title: "Client Brief",
+      detail: "4 action items extracted",
+      status: "Ready",
+    },
+    {
+      badge: "02",
+      title: "AI Writer",
+      detail: "Proposal draft generated",
+      status: "Draft",
+    },
+    {
+      badge: "03",
+      title: "Smart Tasks",
+      detail: "3 high-priority items queued",
+      status: "Synced",
+    },
+  ];
+
   return (
-    <div
-      aria-hidden="true"
-      className="relative w-full max-w-[420px] aspect-square mx-auto flex items-center justify-center select-none"
-    >
-      {/* Subtle architectural crosshair grid */}
-      <div className="absolute inset-0 border border-[#1E2433] rounded-sm" />
-      <div className="absolute inset-y-0 left-1/2 w-px bg-[#1E2433]" />
-      <div className="absolute inset-x-0 top-1/2 h-px bg-[#1E2433]" />
+    <div className="relative flex w-full items-center justify-center py-4">
+      {/* Subtle ambient glow behind the card */}
+      <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-[#7C5CFF]/15 blur-3xl" />
 
-      {/* Outer calibrated ring */}
-      <motion.svg
-        viewBox="0 0 360 360"
-        className="w-[88%] h-[88%]"
-        animate={{ rotate: 360 }}
-        transition={{ duration: 64, repeat: Infinity, ease: 'linear' }}
-      >
-        <circle
-          cx="180"
-          cy="180"
-          r="164"
-          fill="none"
-          stroke="#2E374D"
-          strokeWidth="1"
-          strokeDasharray="3 9"
-        />
-        <circle
-          cx="180"
-          cy="180"
-          r="140"
-          fill="none"
-          stroke="#1E2433"
-          strokeWidth="1"
-        />
-        <path
-          d="M180 16 A164 164 0 0 1 322 98"
-          fill="none"
-          stroke="#6366F1"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M180 344 A164 164 0 0 1 38 262"
-          fill="none"
-          stroke="#22D3EE"
-          strokeWidth="1.2"
-          strokeOpacity="0.7"
-        />
-      </motion.svg>
+      {/* Main frosted workspace card */}
+      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#111318]/90 p-5 shadow-2xl backdrop-blur-xl">
+        {/* Top bar */}
+        <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+          <div className="flex items-center gap-2">
+            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+            <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
+              Nexa Workspace
+            </span>
+          </div>
+          <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7C5CFF]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#7C5CFF]" />
+            Live Sync
+          </span>
+        </div>
 
-      {/* Counter-rotating inner precision ring */}
-      <motion.svg
-        viewBox="0 0 260 260"
-        className="absolute w-[62%] h-[62%]"
-        animate={{ rotate: -360 }}
-        transition={{ duration: 42, repeat: Infinity, ease: 'linear' }}
-      >
-        <circle
-          cx="130"
-          cy="130"
-          r="112"
-          fill="none"
-          stroke="#2E374D"
-          strokeWidth="1"
-          strokeDasharray="24 12 4 12"
-        />
-        <polygon
-          points="130,36 211,177 49,177"
-          fill="rgba(99,102,241,0.04)"
-          stroke="#2E374D"
-          strokeWidth="1"
-        />
-      </motion.svg>
+        {/* Mock keyboard-first command bar */}
+        <div className="mb-4 flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2">
+          <span className="text-xs text-[#9EA3AE]">
+            Search briefs, drafts, or tasks…
+          </span>
+          <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-[#F6F5F1]">
+            ⌘K
+          </kbd>
+        </div>
 
-      {/* Center Core Node */}
-      <div className="relative z-10 h-20 w-20 rounded-full bg-[#10131C] border border-[#2E374D] shadow-[0_0_40px_rgba(99,102,241,0.18)] flex flex-col items-center justify-center">
-        <span className="font-mono text-[9px] tracking-[0.22em] text-[#94A3B8] uppercase">
-          Core
-        </span>
-        <span className="font-display text-sm font-semibold text-[#F8FAFC] mt-0.5">
-          V-01
-        </span>
-      </div>
+        {/* 3-step live workflow rows */}
+        <div className="space-y-2.5">
+          {steps.map((step) => (
+            <div
+              key={step.badge}
+              className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-3 transition-colors hover:border-[#7C5CFF]/40 hover:bg-white/[0.05]"
+            >
+              <div className="flex items-center gap-3">
+                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#7C5CFF]/15 font-mono text-[10px] font-medium text-[#A996FF]">
+                  {step.badge}
+                </span>
+                <div>
+                  <p className="text-sm font-medium text-[#F6F5F1]">
+                    {step.title}
+                  </p>
+                  <p className="text-xs text-[#9EA3AE]">{step.detail}</p>
+                </div>
+              </div>
+              <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-[#C8CBD2]">
+                {step.status}
+              </span>
+            </div>
+          ))}
+        </div>
 
-      {/* Corner Telemetry Readouts */}
-      <div className="absolute top-3 left-3 font-mono text-[10px] tracking-[0.16em] text-[#64748B] uppercase">
-        SYS // OPS
-      </div>
-      <div className="absolute bottom-3 right-3 font-mono text-[10px] tracking-[0.16em] text-[#22D3EE]/80 uppercase">
-        SYNC READY
+        {/* Subtle bottom footer */}
+        <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[10px] tracking-[0.12em] text-[#9EA3AE]">
+          <span>3 MODULES CONNECTED</span>
+          <span>DEMO MODE</span>
+        </div>
       </div>
     </div>
   );
