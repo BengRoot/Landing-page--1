@@ -5,7 +5,6 @@ import {
   ArrowUpRight,
   ExternalLink,
   PanelLeftClose,
-  PanelLeftOpen,
   Settings,
 } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
@@ -13,6 +12,7 @@ import { VellumLogo } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import {
   getNavCounters,
+  SIDEBAR_NAV_ITEMS,
   type NavCounter,
   type NavItemConfig,
 } from './navConfig';
@@ -71,19 +71,46 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
           collapsed ? 'justify-center px-2' : 'justify-between px-4',
         )}
       >
-        {!collapsed && <VellumLogo showWordmark size="sm" />}
-        <button
-          type="button"
-          onClick={() => {
-            setPeek(null);
-            onToggleCollapse();
-          }}
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="cursor-pointer rounded-lg border border-transparent p-1.5 text-[#A5A7AC] transition-colors hover:border-[#747982]/30 hover:bg-[#202329] hover:text-[#F5F5F2]"
-        >
-          {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
-        </button>
+        {collapsed ? (
+          <button
+            type="button"
+            onClick={() => {
+              setPeek(null);
+              onToggleCollapse();
+            }}
+            aria-label="Expand Nexa OS navigation drawer"
+            aria-expanded={false}
+            title="V. Nexa OS · Expand navigation drawer"
+            className="flex cursor-pointer flex-col items-center gap-0.5 rounded-lg border border-transparent p-1.5 transition-colors hover:border-[#747982]/30 hover:bg-[#202329]"
+          >
+            <VellumLogo showWordmark={false} size="sm" />
+            <span className="font-mono text-[7px] font-semibold uppercase leading-[8px] tracking-[0.08em] text-[#A5A7AC]">
+              Nexa OS
+            </span>
+          </button>
+        ) : (
+          <>
+            <div className="flex min-w-0 items-center gap-2.5">
+              <VellumLogo showWordmark={false} size="sm" />
+              <span className="truncate font-display text-xs font-bold uppercase tracking-[0.12em] text-[#F5F5F2]">
+                Nexa OS
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setPeek(null);
+                onToggleCollapse();
+              }}
+              aria-label="Collapse navigation drawer"
+              aria-expanded={true}
+              title="Collapse navigation drawer"
+              className="cursor-pointer rounded-lg border border-transparent p-1.5 text-[#A5A7AC] transition-colors hover:border-[#747982]/30 hover:bg-[#202329] hover:text-[#F5F5F2]"
+            >
+              <PanelLeftClose className="h-4 w-4" />
+            </button>
+          </>
+        )}
       </div>
 
       {/* Navigation Modules */}
@@ -91,36 +118,46 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
         <WorkspaceNavGrid
           activeRoute={activeRoute}
           counters={counters}
+          items={SIDEBAR_NAV_ITEMS}
           compact={collapsed}
           peekedItemId={peek?.item.id}
           onSelect={setActiveRoute}
-          onPeek={showPeek}
+          onPeek={collapsed ? showPeek : undefined}
           onPeekClose={() => setPeek(null)}
         />
       </div>
 
       {/* Telemetry Status & Account Footer */}
       <div className="shrink-0 border-t border-[#747982]/20 p-3 space-y-2">
-        {!collapsed && (
-          <div className="carbon-weave flex items-center justify-between rounded-lg border border-[#747982]/25 bg-[#17191E] px-3 py-2">
-            <div className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#78B89A] opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#78B89A]" />
-              </span>
+        <div
+          role="status"
+          aria-label="Core Online, 12 milliseconds"
+          title="CORE ONLINE · 12ms"
+          className={cn(
+            'carbon-weave flex items-center rounded-lg border border-[#747982]/25 bg-[#17191E]',
+            collapsed ? 'h-8 justify-center gap-1.5 px-1' : 'justify-between px-3 py-2',
+          )}
+        >
+          <div className="flex items-center gap-2">
+            <span className="relative flex h-2 w-2">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#78B89A] opacity-60" />
+              <span className="relative inline-flex h-2 w-2 rounded-full bg-[#78B89A]" />
+            </span>
+            {!collapsed && (
               <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-[#D8CCB9]">
                 Core Online
               </span>
-            </div>
-            <span className="font-mono text-[10px] text-[#86B9D5]">12ms</span>
+            )}
           </div>
-        )}
+          <span className="font-mono text-[10px] text-[#86B9D5]">12ms</span>
+        </div>
 
         <div className={cn('flex items-center gap-2', collapsed ? 'flex-col' : 'justify-between')}>
           <button
             type="button"
             onClick={() => setActiveRoute('settings')}
-            title="Account & Workspace Settings"
+            aria-label="Alex Studio account and workspace settings"
+            title="Alex Studio · Account & Workspace Settings"
             className={cn(
               'flex flex-1 cursor-pointer items-center gap-2.5 rounded-lg border border-[#747982]/20 bg-[#17191E] p-2 text-left transition-colors hover:border-[#747982]/45 hover:bg-[#202329]',
               collapsed && 'w-full justify-center',

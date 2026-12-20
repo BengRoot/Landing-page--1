@@ -145,3 +145,5 @@ export const NAV_ITEMS: NavItemConfig[] = [
     phaseReady: true,
   },
 ];
+
+export const SIDEBAR_NAV_ITEMS = NAV_ITEMS.filter((item) => item.id !== 'settings');

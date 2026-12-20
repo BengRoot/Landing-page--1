@@ -11,7 +11,7 @@ import { Topbar } from './Topbar';
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const { compactDensity } = useWorkspace();
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
 

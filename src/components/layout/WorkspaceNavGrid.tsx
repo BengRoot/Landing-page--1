@@ -6,6 +6,7 @@ import { NAV_ITEMS, type NavCounter, type NavCounters, type NavItemConfig } from
 interface WorkspaceNavGridProps {
   activeRoute: NavRoute;
   counters: NavCounters;
+  items?: NavItemConfig[];
   compact?: boolean;
   peekedItemId?: NavRoute | null;
   onSelect: (route: NavRoute) => void;
@@ -25,6 +26,7 @@ const GROUPS: Array<{ id: NavItemConfig['group']; label: string }> = [
 export function WorkspaceNavGrid({
   activeRoute,
   counters,
+  items = NAV_ITEMS,
   compact = false,
   peekedItemId,
   onSelect,
@@ -34,46 +36,69 @@ export function WorkspaceNavGrid({
   if (compact) {
     return (
       <nav aria-label="Workspace navigation" className="flex flex-col gap-1.5">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const counter = counters[item.id];
-          const isActive = activeRoute === item.id;
-
+        {GROUPS.map((group) => {
+          const groupItems = items.filter((item) => item.group === group.id);
+          if (groupItems.length === 0) return null;
           return (
-            <button
-              key={item.id}
-              id={`workspace-nav-${item.id}`}
-              type="button"
-              onClick={() => onSelect(item.id)}
-              onMouseEnter={(event) => onPeek?.(event.currentTarget, item, counter)}
-              onMouseLeave={onPeekClose}
-              onFocus={(event) => onPeek?.(event.currentTarget, item, counter)}
-              onBlur={onPeekClose}
-              aria-current={isActive ? 'page' : undefined}
-              aria-label={`${item.label}: ${counter.value} ${counter.label}`}
-              aria-describedby={peekedItemId === item.id ? `workspace-nav-peek-${item.id}` : undefined}
-              title={`${item.label} · ${item.shortcut}`}
-              className={cn(
-                'group relative flex h-11 w-full cursor-pointer items-center justify-center rounded-lg border transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5B9A5]',
-                isActive
-                  ? 'border-[#C5B9A5]/55 bg-[#202329] text-[#F5F5F2] shadow-[0_0_20px_rgba(255,59,48,0.16)]'
-                  : 'border-transparent bg-transparent text-[#A5A7AC] hover:border-[#747982]/25 hover:bg-[#17191E] hover:text-[#F5F5F2]',
-              )}
+            <div
+              key={group.id}
+              className="space-y-0.5 border-t border-[#747982]/20 pt-1.5 first:border-t-0 first:pt-0"
             >
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#C5B9A5] shadow-[0_0_10px_#C5B9A5]"
-                />
-              )}
-              <Icon
-                className={cn(
-                  'h-4 w-4 shrink-0 transition-colors',
-                  isActive ? 'text-[#C5B9A5]' : 'text-[#A5A7AC] group-hover:text-[#F5F5F2]',
-                )}
-                aria-hidden="true"
-              />
-            </button>
+              {groupItems.map((item) => {
+                const Icon = item.icon;
+                const counter = counters[item.id];
+                const isActive = activeRoute === item.id;
+
+                return (
+                  <button
+                    key={item.id}
+                    id={`workspace-nav-${item.id}`}
+                    type="button"
+                    onClick={() => onSelect(item.id)}
+                    onMouseEnter={(event) => onPeek?.(event.currentTarget, item, counter)}
+                    onMouseLeave={onPeekClose}
+                    onFocus={(event) => onPeek?.(event.currentTarget, item, counter)}
+                    onBlur={onPeekClose}
+                    aria-current={isActive ? 'page' : undefined}
+                    aria-label={`${item.label}: ${counter.value} ${counter.label}`}
+                    aria-describedby={
+                      peekedItemId === item.id ? `workspace-nav-peek-${item.id}` : undefined
+                    }
+                    title={`${item.label} · ${item.shortcut}`}
+                    className={cn(
+                      'group relative flex h-9 w-full cursor-pointer items-center justify-between gap-1 rounded-lg border px-1.5 text-left transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5B9A5]',
+                      isActive
+                        ? 'border-[#C5B9A5]/55 bg-[#202329] text-[#F5F5F2] shadow-[0_0_20px_rgba(255,59,48,0.16)]'
+                        : 'border-transparent bg-transparent text-[#A5A7AC] hover:border-[#747982]/25 hover:bg-[#17191E] hover:text-[#F5F5F2]',
+                    )}
+                  >
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#C5B9A5] shadow-[0_0_10px_#C5B9A5]"
+                      />
+                    )}
+                    <Icon
+                      className={cn(
+                        'h-4 w-4 shrink-0 transition-colors',
+                        isActive ? 'text-[#C5B9A5]' : 'text-[#A5A7AC] group-hover:text-[#F5F5F2]',
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className={cn(
+                        'min-w-[14px] shrink-0 rounded px-0.5 text-right font-mono text-[9px] leading-4 tabular-nums',
+                        isActive
+                          ? 'bg-[#292D34] text-[#F5F5F2]'
+                          : 'text-[#747982] group-hover:text-[#A5A7AC]',
+                      )}
+                    >
+                      {counter.value}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
           );
         })}
       </nav>
@@ -83,14 +108,15 @@ export function WorkspaceNavGrid({
   return (
     <nav aria-label="Workspace navigation" className="space-y-4">
       {GROUPS.map((group) => {
-        const items = NAV_ITEMS.filter((item) => item.group === group.id);
+        const groupItems = items.filter((item) => item.group === group.id);
+        if (groupItems.length === 0) return null;
         return (
           <div key={group.id} className="space-y-1">
             <p className="px-2.5 pb-1 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#747982]">
               {group.label}
             </p>
             <div className="space-y-0.5">
-              {items.map((item) => {
+              {groupItems.map((item) => {
                 const Icon = item.icon;
                 const counter = counters[item.id];
                 const isActive = activeRoute === item.id;
