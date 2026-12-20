@@ -110,14 +110,14 @@ function ActivityPreviewDrawer({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="absolute inset-0 cursor-default bg-[#101114]/75 backdrop-blur-[2px]"
+            className="absolute inset-0 cursor-default bg-[#0A0A0A]/75 backdrop-blur-[2px]"
           />
           <motion.aside
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 360, damping: 36 }}
-            className="absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-[#747982]/30 bg-[#17191E] shadow-2xl"
+            className="absolute inset-y-0 right-0 flex w-full max-w-[440px] flex-col border-l border-[#747982]/30 bg-[#0A0A0A] shadow-2xl"
           >
             <header className="flex items-start justify-between gap-4 border-b border-[#747982]/20 px-5 py-5">
               <div className="min-w-0">
@@ -132,14 +132,14 @@ function ActivityPreviewDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label="Close preview"
-                className="rounded-lg border border-[#747982]/30 p-2 text-[#A5A7AC] transition-colors hover:bg-[#202329] hover:text-[#F5F5F2]"
+                className="rounded-lg border border-[#747982]/30 p-2 text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
               >
                 <X className="h-4 w-4" />
               </button>
             </header>
 
             <div className="flex-1 space-y-5 overflow-y-auto p-5">
-              <div className="rounded-xl border border-[#747982]/25 bg-[#202329] p-4">
+              <div className="rounded-xl border border-[#747982]/25 bg-[#0E0E0E] p-4">
                 <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5A7AC]">
                   Telemetry Record
                 </p>
@@ -155,9 +155,9 @@ function ActivityPreviewDrawer({
                   {bullets.map((bullet) => (
                     <li
                       key={bullet}
-                      className="flex gap-2.5 rounded-lg border border-[#747982]/20 bg-[#202329]/60 p-3 text-xs leading-5 text-[#D8CCB9]"
+                      className="flex gap-2.5 rounded-lg border border-[#747982]/20 bg-[#0E0E0E]/60 p-3 text-xs leading-5 text-[#D8CCB9]"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C5B9A5]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#E8DFC8]" />
                       {bullet}
                     </li>
                   ))}
@@ -169,7 +169,7 @@ function ActivityPreviewDrawer({
               <button
                 type="button"
                 onClick={() => onOpenModule(item.module)}
-                className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#C5B9A5] text-xs font-semibold text-[#F5F5F2] transition-colors hover:bg-[#B69A72]"
+                className="flex h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#E8DFC8] text-xs font-semibold text-[#F5F5F2] transition-colors hover:bg-[#E8DFC8]"
               >
                 Open {routeLabel[item.module]}
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -226,8 +226,8 @@ export function RecentActivityCard() {
               onClick={() => setFilter(item.id)}
               className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                 filter === item.id
-                  ? 'border-[#C5B9A5] bg-[#C5B9A5] text-[#F5F5F2]'
-                  : 'border-[#747982]/25 bg-[#202329] text-[#A5A7AC] hover:border-[#747982]/45 hover:text-[#F5F5F2]'
+                  ? 'border-[#E8DFC8] bg-[#E8DFC8] text-[#F5F5F2]'
+                  : 'border-[#747982]/25 bg-[#0E0E0E] text-[#A5A7AC] hover:border-[#747982]/45 hover:text-[#F5F5F2]'
               }`}
             >
               {item.label}
@@ -253,9 +253,9 @@ export function RecentActivityCard() {
                     type="button"
                     onClick={() => setSelectedItem(item)}
                     aria-label={`Preview ${item.action}: ${item.detail}`}
-                    className="group flex w-full cursor-pointer items-start gap-3 rounded-xl border border-transparent p-2.5 text-left transition-all hover:border-[#747982]/30 hover:bg-[#202329]"
+                    className="group flex w-full cursor-pointer items-start gap-3 rounded-xl border border-transparent p-2.5 text-left transition-all hover:border-[#747982]/30 hover:bg-[#0E0E0E]"
                   >
-                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#747982]/25 bg-[#202329] text-[#86B9D5] transition-colors group-hover:border-[#86B9D5]/40">
+                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#747982]/25 bg-[#0E0E0E] text-[#86B9D5] transition-colors group-hover:border-[#86B9D5]/40">
                       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                     </div>
                     <div className="min-w-0 flex-1">

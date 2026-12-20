@@ -33,7 +33,7 @@ const PRIORITY_BADGE: Record<TaskPriority, BadgeVariant> = {
 const STATUS_COLUMNS: { id: TaskStatus; label: string; accent: string }[] = [
   { id: 'backlog', label: 'Backlog', accent: '#747982' },
   { id: 'in_progress', label: 'In Progress', accent: '#86B9D5' },
-  { id: 'in_review', label: 'In Review', accent: '#C5B9A5' },
+  { id: 'in_review', label: 'In Review', accent: '#E8DFC8' },
   { id: 'done', label: 'Done', accent: '#78B89A' },
 ];
 
@@ -104,7 +104,7 @@ export function TasksView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#747982]/22">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#C5B9A5]" />
+            <span className="h-2 w-2 rounded-full bg-[#E8DFC8]" />
             <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
               Execution System
             </h2>
@@ -115,11 +115,11 @@ export function TasksView() {
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2.5 bg-[#17191E] border border-[#747982]/30 rounded-lg px-3 py-1.5">
+          <div className="hidden sm:flex items-center gap-2.5 bg-[#0A0A0A] border border-[#747982]/30 rounded-lg px-3 py-1.5">
             <span className="font-mono text-xs text-[#D8CCB9] tabular-nums">
               {completedCount}/{tasks.length} ({completionPct}%)
             </span>
-            <div className="w-20 h-1.5 rounded-full bg-[#202329] overflow-hidden">
+            <div className="w-20 h-1.5 rounded-full bg-[#0E0E0E] overflow-hidden">
               <div
                 className="h-full bg-[#78B89A] transition-all duration-300"
                 style={{ width: `${completionPct}%` }}
@@ -148,7 +148,7 @@ export function TasksView() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search tasks or tags..."
               aria-label="Search tasks"
-              className="w-full bg-[#101114] border border-[#747982]/25 rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none focus:border-[#C5B9A5]"
+              className="w-full bg-[#0A0A0A] border border-[#747982]/25 rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none focus:border-[#E8DFC8]"
             />
           </div>
 
@@ -156,7 +156,7 @@ export function TasksView() {
             aria-label="Filter by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | TaskStatus)}
-            className="bg-[#101114] border border-[#747982]/25 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
+            className="bg-[#0A0A0A] border border-[#747982]/25 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#E8DFC8]"
           >
             <option value="all">All Statuses</option>
             {STATUS_COLUMNS.map((s) => (
@@ -172,7 +172,7 @@ export function TasksView() {
             onChange={(e) =>
               setPriorityFilter(e.target.value as 'all' | TaskPriority)
             }
-            className="bg-[#101114] border border-[#747982]/25 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
+            className="bg-[#0A0A0A] border border-[#747982]/25 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#E8DFC8]"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -182,14 +182,14 @@ export function TasksView() {
           </select>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#101114] border border-[#747982]/25 rounded-lg p-1 self-start lg:self-auto">
+        <div className="flex items-center gap-1 bg-[#0A0A0A] border border-[#747982]/25 rounded-lg p-1 self-start lg:self-auto">
           <button
             type="button"
             onClick={() => setViewMode('list')}
             className={cn(
               'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
               viewMode === 'list'
-                ? 'bg-[#C5B9A5] text-[#F5F5F2]'
+                ? 'bg-[#E8DFC8] text-[#F5F5F2]'
                 : 'text-[#A5A7AC] hover:text-[#F5F5F2]',
             )}
           >
@@ -202,7 +202,7 @@ export function TasksView() {
             className={cn(
               'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
               viewMode === 'board'
-                ? 'bg-[#C5B9A5] text-[#F5F5F2]'
+                ? 'bg-[#E8DFC8] text-[#F5F5F2]'
                 : 'text-[#A5A7AC] hover:text-[#F5F5F2]',
             )}
           >
@@ -245,7 +245,7 @@ export function TasksView() {
               return (
                 <div
                   key={task.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 hover:bg-[#202329]/70 transition-colors"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 hover:bg-[#0E0E0E]/70 transition-colors"
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <button
@@ -299,10 +299,10 @@ export function TasksView() {
                         updateTask(task.id, { status: e.target.value as TaskStatus });
                         pushToast({ title: 'Status updated', tone: 'info' });
                       }}
-                      className="bg-[#202329] border border-[#747982]/30 rounded-md px-2 py-1 text-[11px] text-[#D8CCB9] focus:outline-none focus:border-[#C5B9A5]"
+                      className="bg-[#0E0E0E] border border-[#747982]/30 rounded-md px-2 py-1 text-[11px] text-[#D8CCB9] focus:outline-none focus:border-[#E8DFC8]"
                     >
                       {STATUS_COLUMNS.map((s) => (
-                        <option key={s.id} value={s.id} className="bg-[#17191E]">
+                        <option key={s.id} value={s.id} className="bg-[#0A0A0A]">
                           {s.label}
                         </option>
                       ))}
@@ -312,7 +312,7 @@ export function TasksView() {
                       type="button"
                       onClick={() => openEdit(task)}
                       aria-label={`Edit ${task.title}`}
-                      className="p-1.5 rounded-md text-[#A5A7AC] hover:text-[#F5F5F2] hover:bg-[#292D34] cursor-pointer"
+                      className="p-1.5 rounded-md text-[#A5A7AC] hover:text-[#F5F5F2] hover:bg-[#191D26] cursor-pointer"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -323,7 +323,7 @@ export function TasksView() {
                         pushToast({ title: 'Task deleted', tone: 'info' });
                       }}
                       aria-label={`Delete ${task.title}`}
-                      className="p-1.5 rounded-md text-[#A5A7AC] hover:text-[#D77C78] hover:bg-[#C5B9A5]/12 cursor-pointer"
+                      className="p-1.5 rounded-md text-[#A5A7AC] hover:text-[#D77C78] hover:bg-[#E8DFC8]/12 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -338,7 +338,7 @@ export function TasksView() {
           {STATUS_COLUMNS.map((col) => {
             const colTasks = filteredTasks.filter((t) => t.status === col.id);
             return (
-              <Card key={col.id} padding="sm" className="bg-[#17191E] space-y-2.5">
+              <Card key={col.id} padding="sm" className="bg-[#0A0A0A] space-y-2.5">
                 <div className="flex items-center justify-between px-1 py-1 border-b border-[#747982]/20 pb-2">
                   <div className="flex items-center gap-2">
                     <span
@@ -363,7 +363,7 @@ export function TasksView() {
                     {colTasks.map((task) => (
                       <div
                         key={task.id}
-                        className="p-3 rounded-lg bg-[#202329] border border-[#747982]/25 hover:border-[#747982]/45 transition-colors space-y-2.5"
+                        className="p-3 rounded-lg bg-[#0E0E0E] border border-[#747982]/25 hover:border-[#747982]/45 transition-colors space-y-2.5"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <p

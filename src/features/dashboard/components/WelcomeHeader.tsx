@@ -38,11 +38,11 @@ export function WelcomeHeader() {
     >
       <div className="relative z-10 py-1 sm:py-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="h-0.5 w-7 bg-[#C5B9A5]" />
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C5B9A5]">
+          <span className="h-0.5 w-7 bg-[#E8DFC8]" />
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#E8DFC8]">
             Performance Control Center
           </span>
-          <span className="rounded-md border border-[#747982]/30 bg-[#17191E] px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#D8CCB9]">
+          <span className="rounded-md border border-[#747982]/30 bg-[#0A0A0A] px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#D8CCB9]">
             {dateLabel} · {timeLabel}
           </span>
         </div>
@@ -90,7 +90,7 @@ export function WelcomeHeader() {
             onClick={() => setQuickAddTaskOpen(true)}
             className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-[#A5A7AC] transition-colors hover:text-[#F5F5F2]"
           >
-            <CheckSquare className="h-3.5 w-3.5 text-[#C5B9A5]" aria-hidden="true" />
+            <CheckSquare className="h-3.5 w-3.5 text-[#E8DFC8]" aria-hidden="true" />
             Queue task
           </button>
           <span className="h-3 w-px bg-[#747982]/30" aria-hidden="true" />
@@ -110,7 +110,7 @@ export function WelcomeHeader() {
             Systems nominal
           </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A5A7AC]">
-            {pendingCount} active · <span className="text-[#C5B9A5]">{urgentCount} urgent</span>
+            {pendingCount} active · <span className="text-[#E8DFC8]">{urgentCount} urgent</span>
           </span>
           <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#747982]">
             GT3-SPEC · Local

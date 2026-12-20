@@ -6,7 +6,7 @@ import { ToastContext, type ToastItem, type ToastTone } from './useToast';
 
 const toneIcon: Record<ToastTone, ReactNode> = {
   success: <CheckCircle2 className="h-4 w-4 text-[#78B89A] shrink-0" />,
-  error: <AlertCircle className="h-4 w-4 text-[#C5B9A5] shrink-0" />,
+  error: <AlertCircle className="h-4 w-4 text-[#E8DFC8] shrink-0" />,
   info: <Info className="h-4 w-4 text-[#86B9D5] shrink-0" />,
 };
 
@@ -42,7 +42,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               exit={{ opacity: 0, y: 8, scale: 0.97 }}
               transition={{ duration: 0.16, ease: 'easeOut' }}
               className={cn(
-                'pointer-events-auto flex items-start gap-3 bg-[#17191E] border border-[#747982]/40 rounded-xl px-4 py-3 shadow-[0_16px_40px_rgba(0,0,0,0.65)]',
+                'pointer-events-auto flex items-start gap-3 bg-[#0A0A0A] border border-[#747982]/40 rounded-xl px-4 py-3 shadow-[0_16px_40px_rgba(0,0,0,0.65)]',
               )}
             >
               <div className="mt-0.5">{toneIcon[toast.tone]}</div>

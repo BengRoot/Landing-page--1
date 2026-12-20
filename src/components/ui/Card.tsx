@@ -28,10 +28,10 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-xl border border-[#747982]/25 bg-[#17191E] shadow-[inset_0_1px_0_rgba(240,242,244,0.04),0_12px_32px_rgba(0,0,0,0.35)]',
+        'rounded-xl border border-[#747982]/25 bg-[#0A0A0A] shadow-[inset_0_1px_0_rgba(240,242,244,0.04),0_12px_32px_rgba(0,0,0,0.35)]',
         carbon && 'carbon-weave',
         interactive &&
-          'transition-all duration-200 hover:-translate-y-0.5 hover:border-[#747982]/50 hover:bg-[#202329] hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)]',
+          'transition-all duration-200 hover:-translate-y-0.5 hover:border-[#747982]/50 hover:bg-[#0E0E0E] hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)]',
         paddingClasses[padding],
         className,
       )}

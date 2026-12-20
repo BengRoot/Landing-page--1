@@ -19,7 +19,7 @@ export function HeroPreview({ onLaunchModule }: HeroPreviewProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="relative mt-14 border border-[#687482]/35 bg-[#10141A] shadow-[0_30px_90px_rgba(0,0,0,0.75)] rounded-xl overflow-hidden">
+    <div className="relative mt-14 border border-[#687482]/35 bg-[#0A0A0A] shadow-[0_30px_90px_rgba(0,0,0,0.75)] rounded-xl overflow-hidden">
       {/* Horizontal telemetry sweep across top bezel */}
       {!shouldReduceMotion && (
         <motion.div
@@ -32,20 +32,20 @@ export function HeroPreview({ onLaunchModule }: HeroPreviewProps) {
             repeatDelay: 3.5,
             ease: [0.22, 1, 0.36, 1],
           }}
-          className="pointer-events-none absolute top-0 left-0 z-10 h-px w-1/3 bg-gradient-to-r from-transparent via-[#53C8FF] to-[#FF3B30]"
+          className="pointer-events-none absolute top-0 left-0 z-10 h-px w-1/3 bg-gradient-to-r from-transparent via-[#53C8FF] to-[#E8DFC8]"
         />
       )}
 
       {/* Brushed Graphite Instrument Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#191F27] border-b border-[#687482]/25">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#0E0E0E] border-b border-[#687482]/25">
         <div className="flex items-center gap-3">
-          <span className="h-2 w-2 rounded-full bg-[#FF3B30]" />
+          <span className="h-2 w-2 rounded-full bg-[#E8DFC8]" />
           <span className="font-mono text-[11px] tracking-[0.14em] uppercase text-[#B8C0CA]">
             nexa.work // live-preview
           </span>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#090B0F] border border-[#687482]/30 rounded-lg p-1">
+        <div className="flex items-center gap-1 bg-[#0A0A0A] border border-[#687482]/30 rounded-lg p-1">
           {[
             { id: 'dashboard' as const, label: 'Overview', icon: LayoutDashboard },
             { id: 'writer' as const, label: 'AI Writer', icon: PenLine },
@@ -67,10 +67,10 @@ export function HeroPreview({ onLaunchModule }: HeroPreviewProps) {
                   <motion.span
                     layoutId="hero-preview-tab"
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                    className="absolute inset-0 rounded-md bg-[#252D37] border border-[#687482]/40"
+                    className="absolute inset-0 rounded-md bg-[#0E0E0E] border border-[#687482]/40"
                   />
                 )}
-                <Icon className={cn('relative z-10 h-3.5 w-3.5', active && 'text-[#FF3B30]')} />
+                <Icon className={cn('relative z-10 h-3.5 w-3.5', active && 'text-[#E8DFC8]')} />
                 <span className="relative z-10">{item.label}</span>
               </button>
             );
@@ -88,7 +88,7 @@ export function HeroPreview({ onLaunchModule }: HeroPreviewProps) {
       </div>
 
       {/* Animated Preview Surface */}
-      <div className="bg-[#090B0F] min-h-[156px]">
+      <div className="bg-[#0A0A0A] min-h-[156px]">
         <AnimatePresence mode="wait">
           {tab === 'dashboard' && (
             <motion.div
@@ -106,13 +106,13 @@ export function HeroPreview({ onLaunchModule }: HeroPreviewProps) {
                 <p className="text-3xl font-bold text-[#F0F2F4] font-display tabular-nums mt-3">
                   04 Active
                 </p>
-                <p className="text-xs text-[#FF3B30] mt-1.5 font-mono">1 urgent deliverable due</p>
-                <div className="mt-3 h-1 w-full rounded-full bg-[#191F27] overflow-hidden">
+                <p className="text-xs text-[#E8DFC8] mt-1.5 font-mono">1 urgent deliverable due</p>
+                <div className="mt-3 h-1 w-full rounded-full bg-[#0E0E0E] overflow-hidden">
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
                     transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                    className="h-full w-3/4 origin-left rounded-full bg-[#FF3B30]"
+                    className="h-full w-3/4 origin-left rounded-full bg-[#E8DFC8]"
                   />
                 </div>
               </div>
@@ -124,7 +124,7 @@ export function HeroPreview({ onLaunchModule }: HeroPreviewProps) {
                   12 Briefs
                 </p>
                 <p className="text-xs text-[#53C8FF] mt-1.5 font-mono">Live telemetry active</p>
-                <div className="mt-3 h-1 w-full rounded-full bg-[#191F27] overflow-hidden">
+                <div className="mt-3 h-1 w-full rounded-full bg-[#0E0E0E] overflow-hidden">
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}
@@ -141,7 +141,7 @@ export function HeroPreview({ onLaunchModule }: HeroPreviewProps) {
                   80%
                 </p>
                 <p className="text-xs text-[#B7FF36] mt-1.5 font-mono">Synced with Smart Tasks</p>
-                <div className="mt-3 h-1 w-full rounded-full bg-[#191F27] overflow-hidden">
+                <div className="mt-3 h-1 w-full rounded-full bg-[#0E0E0E] overflow-hidden">
                   <motion.div
                     initial={{ scaleX: 0 }}
                     animate={{ scaleX: 1 }}

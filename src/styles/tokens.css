@@ -1,22 +1,22 @@
 :root {
   /* CARBON VELOCITY — Primary Dark Surfaces */
-  --bg-obsidian: #101114;
-  --bg-carbon: #17191E;
-  --bg-graphite: #202329;
-  --bg-slate: #292D34;
+  --bg-obsidian: #0A0A0A;
+  --bg-carbon: #0A0A0A;
+  --bg-graphite: #0E0E0E;
+  --bg-slate: #191D26;
   --titanium-grey: #747982;
 
   /* Semantic Surface Aliases */
-  --bg-canvas: #101114;
-  --bg-surface: #17191E;
-  --bg-surface-elevated: #202329;
-  --bg-surface-hover: #292D34;
-  --bg-glass: rgba(23, 25, 30, 0.92);
+  --bg-canvas: #0A0A0A;
+  --bg-surface: #0A0A0A;
+  --bg-surface-elevated: #0E0E0E;
+  --bg-surface-hover: #191D26;
+  --bg-glass: rgba(10, 10, 10, 0.92);
 
   /* Precision Titanium Borders */
   --border-subtle: rgba(165, 167, 172, 0.18);
-  --border-strong: rgba(197, 185, 165, 0.34);
-  --border-accent: rgba(197, 185, 165, 0.58);
+  --border-strong: rgba(232, 223, 200, 0.34);
+  --border-accent: rgba(232, 223, 200, 0.58);
 
   /* Light & Text Colors */
   --text-primary: #F5F5F2;
@@ -25,15 +25,15 @@
   --text-subtle: #747982;
 
   /* Signature Accents */
-  --accent-racing: #C5B9A5;
-  --accent-racing-deep: #B69A72;
+  --accent-racing: #E8DFC8;
+  --accent-racing-deep: #D5BD96;
   --accent-acid: #78B89A;
   --accent-telemetry: #86B9D5;
 
   /* Compatibility Aliases */
-  --accent-primary: #C5B9A5;
-  --accent-primary-hover: #B69A72;
-  --accent-primary-muted: rgba(197, 185, 165, 0.14);
+  --accent-primary: #E8DFC8;
+  --accent-primary-hover: #D5BD96;
+  --accent-primary-muted: rgba(232, 223, 200, 0.14);
   --accent-secondary: #86B9D5;
   --accent-secondary-muted: rgba(134, 185, 213, 0.12);
 

@@ -55,7 +55,7 @@ export function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#101114]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0A0A0A]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
           <motion.div
@@ -64,7 +64,7 @@ export function Modal({
             exit={{ opacity: 0, scale: 0.98, y: 6 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className={cn(
-              'relative z-10 w-full bg-[#17191E] border border-[#747982]/35 rounded-xl p-6 shadow-[0_24px_64px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.06)]',
+              'relative z-10 w-full bg-[#0A0A0A] border border-[#747982]/35 rounded-xl p-6 shadow-[0_24px_64px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.06)]',
               widthClasses[maxWidth],
             )}
           >
@@ -84,7 +84,7 @@ export function Modal({
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="p-1.5 rounded-lg text-[#A5A7AC] hover:text-[#F5F5F2] hover:bg-[#292D34] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#A5A7AC] hover:text-[#F5F5F2] hover:bg-[#191D26] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

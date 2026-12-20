@@ -15,13 +15,13 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const badgeClasses: Record<BadgeVariant, string> = {
-  default: 'bg-[#202329] text-[#D8CCB9] border-[#747982]/30',
+  default: 'bg-[#0E0E0E] text-[#D8CCB9] border-[#747982]/30',
   violet: 'bg-[#86B9D5]/12 text-[#86B9D5] border-[#86B9D5]/30',
   cyan: 'bg-[#86B9D5]/12 text-[#86B9D5] border-[#86B9D5]/30',
   success: 'bg-[#78B89A]/12 text-[#78B89A] border-[#78B89A]/30',
   warning: 'bg-[#D9A96C]/14 text-[#D9A96C] border-[#D9A96C]/30',
-  danger: 'bg-[#C5B9A5]/14 text-[#D77C78] border-[#C5B9A5]/35',
-  demo: 'bg-[#202329] text-[#78B89A] border-[#78B89A]/30 font-mono uppercase tracking-wider',
+  danger: 'bg-[#E8DFC8]/14 text-[#D77C78] border-[#E8DFC8]/35',
+  demo: 'bg-[#0E0E0E] text-[#78B89A] border-[#78B89A]/30 font-mono uppercase tracking-wider',
 };
 
 /**

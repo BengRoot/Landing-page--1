@@ -7,21 +7,21 @@ const STEPS = [
     title: 'Client Brief',
     detail: '4 action items extracted',
     status: 'Ready',
-    accent: '#FF3B30',
+    accent: '#E8DFC8',
   },
   {
     badge: '02',
     title: 'AI Writer',
     detail: 'Proposal draft generated',
     status: 'Draft',
-    accent: '#53C8FF',
+    accent: '#E8DFC8',
   },
   {
     badge: '03',
     title: 'Smart Tasks',
     detail: '3 high-priority items queued',
     status: 'Synced',
-    accent: '#B7FF36',
+    accent: '#E8DFC8',
   },
 ];
 
@@ -66,7 +66,7 @@ export function PrecisionCoreVisual() {
             : { opacity: [0.45, 0.75, 0.45], scale: [0.98, 1.02, 0.98] }
         }
         transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_30%_30%,rgba(255,59,48,0.16),transparent_55%),radial-gradient(circle_at_75%_70%,rgba(83,200,255,0.14),transparent_55%)] blur-2xl"
+        className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_30%_30%,rgba(232,223,200,0.16),transparent_55%),radial-gradient(circle_at_75%_70%,rgba(232,223,200,0.14),transparent_55%)] blur-2xl"
       />
 
       {/* Main Carbon Velocity 3D card */}
@@ -81,7 +81,7 @@ export function PrecisionCoreVisual() {
             ? undefined
             : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
         }
-        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[#687482]/35 bg-[#10141A]/95 p-5 shadow-[0_28px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.08)]"
+        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[#E8DFC8]/25 bg-[#0E0E0E]/90 p-5 shadow-[0_28px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.08)]"
       >
         {/* Signature Luminous Line Sweep across top edge */}
         {!shouldReduceMotion && (
@@ -95,37 +95,37 @@ export function PrecisionCoreVisual() {
               repeatDelay: 2.4,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="pointer-events-none absolute top-0 left-0 h-[1.5px] w-1/2 bg-gradient-to-r from-transparent via-[#FF3B30] to-[#53C8FF]"
+            className="pointer-events-none absolute top-0 left-0 h-[1.5px] w-1/2 bg-gradient-to-r from-transparent via-[#E8DFC8] to-[#E8DFC8]"
           />
         )}
 
         {/* Top bar */}
         <div className="mb-4 flex items-center justify-between border-b border-[#687482]/25 pb-3">
           <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#FF3B30]/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#E8DFC8]/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#687482]/45" />
             <span className="h-2.5 w-2.5 rounded-full bg-[#687482]/45" />
             <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#818C99]">
               Nexa Workspace
             </span>
           </div>
-          <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#B7FF36]">
+          <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#E8DFC8]">
             <span className="relative flex h-1.5 w-1.5">
               {!shouldReduceMotion && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B7FF36] opacity-75" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#E8DFC8] opacity-75" />
               )}
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#B7FF36]" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#E8DFC8]" />
             </span>
             Live Sync
           </span>
         </div>
 
         {/* Mock keyboard-first command bar */}
-        <div className="mb-4 flex items-center justify-between rounded-lg border border-[#687482]/25 bg-[#191F27]/80 px-3 py-2">
+        <div className="mb-4 flex items-center justify-between rounded-lg border border-[#687482]/25 bg-[#0E0E0E]/80 px-3 py-2">
           <span className="text-xs text-[#818C99]">
             Search briefs, drafts, or tasks…
           </span>
-          <kbd className="rounded border border-[#687482]/35 bg-[#090B0F] px-1.5 py-0.5 font-mono text-[10px] text-[#F0F2F4]">
+          <kbd className="rounded border border-[#687482]/35 bg-[#0A0A0A] px-1.5 py-0.5 font-mono text-[10px] text-[#F0F2F4]">
             ⌘K
           </kbd>
         </div>
@@ -143,7 +143,7 @@ export function PrecisionCoreVisual() {
                 ease: [0.22, 1, 0.36, 1],
               }}
               whileHover={shouldReduceMotion ? undefined : { x: 3 }}
-              className="group relative flex items-center justify-between rounded-xl border border-[#687482]/22 bg-[#191F27]/65 px-3.5 py-3 transition-colors hover:border-[#687482]/50 hover:bg-[#191F27]"
+              className="group relative flex items-center justify-between rounded-xl border border-[#687482]/22 bg-[#0E0E0E]/65 px-3.5 py-3 transition-colors hover:border-[#687482]/50 hover:bg-[#0E0E0E]"
             >
               <div className="flex items-center gap-3">
                 <span
@@ -163,7 +163,7 @@ export function PrecisionCoreVisual() {
                   <p className="text-xs text-[#818C99]">{step.detail}</p>
                 </div>
               </div>
-              <span className="rounded-full border border-[#687482]/30 bg-[#090B0F] px-2.5 py-0.5 font-mono text-[10px] text-[#B8C0CA]">
+              <span className="rounded-full border border-[#687482]/30 bg-[#0A0A0A] px-2.5 py-0.5 font-mono text-[10px] text-[#B8C0CA]">
                 {step.status}
               </span>
             </motion.div>
@@ -173,7 +173,7 @@ export function PrecisionCoreVisual() {
         {/* Subtle bottom footer */}
         <div className="mt-4 flex items-center justify-between border-t border-[#687482]/25 pt-3 font-mono text-[10px] tracking-[0.12em] text-[#818C99]">
           <span>3 MODULES CONNECTED</span>
-          <span className="text-[#53C8FF]">GT3-SPEC · DEMO</span>
+          <span className="text-[#E8DFC8]">GT3-SPEC · DEMO</span>
         </div>
       </motion.div>
     </div>

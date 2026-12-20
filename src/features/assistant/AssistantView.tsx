@@ -311,12 +311,12 @@ export function AssistantView() {
                   className={cn(
                     'relative w-full text-left px-3 py-2.5 rounded-lg border transition-colors cursor-pointer',
                     isSelected
-                      ? 'bg-[#202329] border-[#C5B9A5]/50 text-[#F5F5F2]'
-                      : 'bg-transparent border-transparent text-[#A5A7AC] hover:bg-[#202329]/60 hover:text-[#F5F5F2]',
+                      ? 'bg-[#0E0E0E] border-[#E8DFC8]/50 text-[#F5F5F2]'
+                      : 'bg-transparent border-transparent text-[#A5A7AC] hover:bg-[#0E0E0E]/60 hover:text-[#F5F5F2]',
                   )}
                 >
                   {isSelected && (
-                    <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-[#C5B9A5]" />
+                    <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-[#E8DFC8]" />
                   )}
                   <p className="text-xs font-medium truncate">{thread.title}</p>
                   <p className="text-[10px] font-mono text-[#747982] mt-0.5">
@@ -349,7 +349,7 @@ export function AssistantView() {
                       key={prompt}
                       type="button"
                       onClick={() => void sendMessage(prompt, activeThread.id)}
-                      className="text-left p-3.5 rounded-xl bg-[#202329] border border-[#747982]/25 hover:border-[#86B9D5]/50 text-xs text-[#D8CCB9] hover:text-[#F5F5F2] transition-colors cursor-pointer"
+                      className="text-left p-3.5 rounded-xl bg-[#0E0E0E] border border-[#747982]/25 hover:border-[#86B9D5]/50 text-xs text-[#D8CCB9] hover:text-[#F5F5F2] transition-colors cursor-pointer"
                     >
                       {prompt}
                     </button>
@@ -376,8 +376,8 @@ export function AssistantView() {
                         className={cn(
                           'max-w-[82%] rounded-xl px-4 py-3 text-sm leading-relaxed',
                           isUser
-                            ? 'bg-[#C5B9A5]/12 border border-[#C5B9A5]/35 text-[#F5F5F2]'
-                            : 'bg-[#202329] border border-[#747982]/25 text-[#D8CCB9]',
+                            ? 'bg-[#E8DFC8]/12 border border-[#E8DFC8]/35 text-[#F5F5F2]'
+                            : 'bg-[#0E0E0E] border border-[#747982]/25 text-[#D8CCB9]',
                         )}
                       >
                         <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
@@ -423,7 +423,7 @@ export function AssistantView() {
                         </div>
                       </div>
                       {isUser && (
-                        <div className="h-7 w-7 rounded-lg bg-[#202329] border border-[#747982]/35 flex items-center justify-center text-[#F5F5F2] shrink-0 mt-0.5">
+                        <div className="h-7 w-7 rounded-lg bg-[#0E0E0E] border border-[#747982]/35 flex items-center justify-center text-[#F5F5F2] shrink-0 mt-0.5">
                           <User className="h-3.5 w-3.5" />
                         </div>
                       )}
@@ -436,7 +436,7 @@ export function AssistantView() {
                     <div className="h-7 w-7 rounded-lg bg-[#86B9D5]/15 border border-[#86B9D5]/40 flex items-center justify-center text-[#86B9D5] shrink-0">
                       <Bot className="h-3.5 w-3.5 animate-pulse" />
                     </div>
-                    <div className="w-72 rounded-xl px-4 py-3 bg-[#202329] border border-[#86B9D5]/30 space-y-2">
+                    <div className="w-72 rounded-xl px-4 py-3 bg-[#0E0E0E] border border-[#86B9D5]/30 space-y-2">
                       <div className="flex items-center gap-2 font-mono text-[10px] text-[#86B9D5]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[#86B9D5] animate-ping" />
                         Synthesizing telemetry...
@@ -453,7 +453,7 @@ export function AssistantView() {
           {/* Prompt Composer */}
           <form
             onSubmit={handleSubmit}
-            className="p-3.5 border-t border-[#747982]/22 bg-[#101114]"
+            className="p-3.5 border-t border-[#747982]/22 bg-[#0A0A0A]"
           >
             {attachedName && (
               <div className="mb-2 inline-flex items-center gap-2 rounded-md border border-[#86B9D5]/35 bg-[#86B9D5]/10 px-2.5 py-1 font-mono text-[11px] text-[#86B9D5]">
@@ -486,7 +486,7 @@ export function AssistantView() {
                 onClick={() => fileInputRef.current?.click()}
                 title="Attach file context"
                 aria-label="Attach file"
-                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#747982]/30 bg-[#17191E] text-[#A5A7AC] transition-colors hover:border-[#86B9D5]/50 hover:text-[#F5F5F2]"
+                className="flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#747982]/30 bg-[#0A0A0A] text-[#A5A7AC] transition-colors hover:border-[#86B9D5]/50 hover:text-[#F5F5F2]"
               >
                 <Paperclip className="h-4 w-4" />
               </button>
@@ -499,7 +499,7 @@ export function AssistantView() {
                 }}
                 placeholder="Enter command or query for Nexa Intelligence..."
                 aria-label="Message Nexa Assistant"
-                className="flex-1 h-10 bg-[#17191E] border border-[#747982]/30 rounded-lg px-3.5 text-sm text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none focus:border-[#86B9D5]"
+                className="flex-1 h-10 bg-[#0A0A0A] border border-[#747982]/30 rounded-lg px-3.5 text-sm text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none focus:border-[#86B9D5]"
               />
               <Button
                 type="submit"

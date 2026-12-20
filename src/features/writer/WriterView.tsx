@@ -189,7 +189,7 @@ export function WriterView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#747982]/22">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#C5B9A5]" />
+            <span className="h-2 w-2 rounded-full bg-[#E8DFC8]" />
             <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
               Creative Engine
             </h2>
@@ -223,8 +223,8 @@ export function WriterView() {
                     className={cn(
                       'px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer',
                       contentType === item.id
-                        ? 'bg-[#C5B9A5] text-[#F5F5F2] border-[#C5B9A5]'
-                        : 'bg-[#202329] text-[#D8CCB9] border-[#747982]/25 hover:border-[#747982]/50 hover:text-[#F5F5F2]',
+                        ? 'bg-[#E8DFC8] text-[#F5F5F2] border-[#E8DFC8]'
+                        : 'bg-[#0E0E0E] text-[#D8CCB9] border-[#747982]/25 hover:border-[#747982]/50 hover:text-[#F5F5F2]',
                     )}
                   >
                     {item.label}
@@ -248,7 +248,7 @@ export function WriterView() {
                         'px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer',
                         tone === item.id
                           ? 'bg-[#86B9D5]/18 text-[#86B9D5] border-[#86B9D5]/60'
-                          : 'bg-[#202329] text-[#D8CCB9] border-[#747982]/25 hover:text-[#F5F5F2]',
+                          : 'bg-[#0E0E0E] text-[#D8CCB9] border-[#747982]/25 hover:text-[#F5F5F2]',
                       )}
                     >
                       {item.label}
@@ -271,7 +271,7 @@ export function WriterView() {
                         'px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer',
                         length === item.id
                           ? 'bg-[#86B9D5]/18 text-[#86B9D5] border-[#86B9D5]/60'
-                          : 'bg-[#202329] text-[#D8CCB9] border-[#747982]/25 hover:text-[#F5F5F2]',
+                          : 'bg-[#0E0E0E] text-[#D8CCB9] border-[#747982]/25 hover:text-[#F5F5F2]',
                       )}
                     >
                       {item.label}
@@ -349,8 +349,8 @@ export function WriterView() {
                     className={cn(
                       'w-full text-left px-3 py-2 rounded-lg border transition-colors cursor-pointer',
                       activeDraft?.id === item.id
-                        ? 'bg-[#202329] border-[#C5B9A5]/55'
-                        : 'bg-[#202329]/50 border-[#747982]/20 hover:border-[#747982]/45',
+                        ? 'bg-[#0E0E0E] border-[#E8DFC8]/55'
+                        : 'bg-[#0E0E0E]/50 border-[#747982]/20 hover:border-[#747982]/45',
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -451,7 +451,7 @@ export function WriterView() {
               <Skeleton className="h-24 w-full mt-4" />
             </div>
           ) : activeDraft ? (
-            <div className="flex-1 bg-[#101114] border border-[#747982]/25 rounded-xl p-5 sm:p-6 overflow-y-auto">
+            <div className="flex-1 bg-[#0A0A0A] border border-[#747982]/25 rounded-xl p-5 sm:p-6 overflow-y-auto">
               <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#747982]/20">
                 <span className="font-mono text-[11px] text-[#86B9D5]">
                   {activeDraft.contentType.replace('_', ' ').toUpperCase()} · {activeDraft.tone.toUpperCase()}
@@ -465,7 +465,7 @@ export function WriterView() {
           ) : (
             <EmptyState
               className="flex-1"
-              icon={<PenLine className="h-5 w-5 text-[#C5B9A5]" />}
+              icon={<PenLine className="h-5 w-5 text-[#E8DFC8]" />}
               title="Studio Canvas Standby"
               description="Choose a format, calibrate tone and length, and describe your objective to compile a structured draft."
             />

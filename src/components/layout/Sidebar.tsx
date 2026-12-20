@@ -60,7 +60,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
     <aside
       aria-label="Primary navigation"
       className={cn(
-        'sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#747982]/22 bg-[#101114] transition-[width] duration-200 ease-out lg:flex',
+        'sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#747982]/22 bg-[#0A0A0A] transition-[width] duration-200 ease-out lg:flex',
         collapsed ? 'w-[70px]' : 'w-[256px]',
       )}
     >
@@ -81,7 +81,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
             aria-label="Expand Nexa OS navigation drawer"
             aria-expanded={false}
             title="V. Nexa OS · Expand navigation drawer"
-            className="flex cursor-pointer flex-col items-center gap-0.5 rounded-lg border border-transparent p-1.5 transition-colors hover:border-[#747982]/30 hover:bg-[#202329]"
+            className="flex cursor-pointer flex-col items-center gap-0.5 rounded-lg border border-transparent p-1.5 transition-colors hover:border-[#747982]/30 hover:bg-[#191D26]"
           >
             <VellumLogo showWordmark={false} size="sm" />
             <span className="font-mono text-[7px] font-semibold uppercase leading-[8px] tracking-[0.08em] text-[#A5A7AC]">
@@ -105,7 +105,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
               aria-label="Collapse navigation drawer"
               aria-expanded={true}
               title="Collapse navigation drawer"
-              className="cursor-pointer rounded-lg border border-transparent p-1.5 text-[#A5A7AC] transition-colors hover:border-[#747982]/30 hover:bg-[#202329] hover:text-[#F5F5F2]"
+              className="cursor-pointer rounded-lg border border-transparent p-1.5 text-[#A5A7AC] transition-colors hover:border-[#747982]/30 hover:bg-[#191D26] hover:text-[#F5F5F2]"
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
@@ -134,7 +134,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
           aria-label="Core Online, 12 milliseconds"
           title="CORE ONLINE · 12ms"
           className={cn(
-            'carbon-weave flex items-center rounded-lg border border-[#747982]/25 bg-[#17191E]',
+            'carbon-weave flex items-center rounded-lg border border-[#747982]/25 bg-[#0A0A0A]',
             collapsed ? 'h-8 justify-center gap-1.5 px-1' : 'justify-between px-3 py-2',
           )}
         >
@@ -159,11 +159,11 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
             aria-label="Alex Studio account and workspace settings"
             title="Alex Studio · Account & Workspace Settings"
             className={cn(
-              'flex flex-1 cursor-pointer items-center gap-2.5 rounded-lg border border-[#747982]/20 bg-[#17191E] p-2 text-left transition-colors hover:border-[#747982]/45 hover:bg-[#202329]',
+              'flex flex-1 cursor-pointer items-center gap-2.5 rounded-lg border border-[#747982]/20 bg-[#0A0A0A] p-2 text-left transition-colors hover:border-[#747982]/45 hover:bg-[#0E0E0E]',
               collapsed && 'w-full justify-center',
             )}
           >
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#C5B9A5]/40 bg-[#C5B9A5]/15 font-mono text-[11px] font-bold text-[#F5F5F2]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#E8DFC8]/40 bg-[#E8DFC8]/15 font-mono text-[11px] font-bold text-[#F5F5F2]">
               AS
             </span>
             {!collapsed && (
@@ -180,7 +180,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
             onClick={() => setSurface('marketing')}
             aria-label="Open Marketing Site"
             title="Open Marketing Site"
-            className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#747982]/20 bg-[#17191E] text-[#A5A7AC] transition-colors hover:border-[#747982]/45 hover:bg-[#202329] hover:text-[#F5F5F2]"
+            className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#747982]/20 bg-[#0A0A0A] text-[#A5A7AC] transition-colors hover:border-[#747982]/45 hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
           >
             {collapsed ? <ExternalLink className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
           </button>
@@ -198,12 +198,12 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: -4, scale: 0.98 }}
               transition={{ duration: 0.14, ease: 'easeOut' }}
-              className="pointer-events-none fixed z-[80] w-[256px] rounded-xl border border-[#747982]/35 bg-[#17191E]/98 p-3.5 text-[#F5F5F2] shadow-[0_20px_56px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.06)] backdrop-blur-md"
+              className="pointer-events-none fixed z-[80] w-[256px] rounded-xl border border-[#747982]/35 bg-[#0A0A0A]/98 p-3.5 text-[#F5F5F2] shadow-[0_20px_56px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.06)] backdrop-blur-md"
               style={{ left: peek.left, top: peek.top }}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#C5B9A5]/35 bg-[#C5B9A5]/12 text-[#C5B9A5]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E8DFC8]/35 bg-[#E8DFC8]/12 text-[#E8DFC8]">
                     <PeekIcon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
@@ -213,7 +213,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
                     </p>
                   </div>
                 </div>
-                <kbd className="shrink-0 rounded border border-[#747982]/30 bg-[#202329] px-1.5 py-0.5 font-mono text-[9px] text-[#D8CCB9]">
+                <kbd className="shrink-0 rounded border border-[#747982]/30 bg-[#0E0E0E] px-1.5 py-0.5 font-mono text-[9px] text-[#D8CCB9]">
                   {peek.item.shortcut}
                 </kbd>
               </div>

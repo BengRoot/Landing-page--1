@@ -62,7 +62,7 @@ function NexaRoot() {
 
   if (surface === 'marketing') {
     return (
-      <Suspense fallback={<div className="min-h-screen bg-[#101114]" />}>
+      <Suspense fallback={<div className="min-h-screen bg-[#0A0A0A]" />}>
         <MarketingPage
           onLaunchApp={(route) => {
             if (route) setActiveRoute(route);

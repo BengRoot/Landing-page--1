@@ -18,13 +18,13 @@ export function Topbar({ onOpenMobileNav, onOpenCommandPalette }: TopbarProps) {
   const currentNav = NAV_ITEMS.find((n) => n.id === activeRoute) ?? NAV_ITEMS[0];
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-[#747982]/22 bg-[#101114]/92 px-4 backdrop-blur-xl sm:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-[#747982]/22 bg-[#0A0A0A]/92 px-4 backdrop-blur-xl sm:px-6">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileNav}
           aria-label="Open navigation menu"
-          className="lg:hidden -ml-1 inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-[#747982]/30 bg-[#17191E] px-3 text-[#D8CCB9] transition-colors hover:border-[#747982]/55 hover:bg-[#202329] hover:text-[#F5F5F2]"
+          className="lg:hidden -ml-1 inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-[#747982]/30 bg-[#0A0A0A] px-3 text-[#D8CCB9] transition-colors hover:border-[#747982]/55 hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
         >
           <Menu className="h-4 w-4" />
           <span className="text-xs font-medium">Menu</span>
@@ -51,12 +51,12 @@ export function Topbar({ onOpenMobileNav, onOpenCommandPalette }: TopbarProps) {
         <button
           type="button"
           onClick={onOpenCommandPalette}
-          className="flex h-9 cursor-pointer items-center gap-2.5 rounded-lg border border-[#747982]/30 bg-[#17191E] px-2.5 text-xs text-[#A5A7AC] transition-all hover:border-[#747982]/55 hover:bg-[#202329] hover:text-[#F5F5F2] sm:px-3"
+          className="flex h-9 cursor-pointer items-center gap-2.5 rounded-lg border border-[#747982]/30 bg-[#0A0A0A] px-2.5 text-xs text-[#A5A7AC] transition-all hover:border-[#747982]/55 hover:bg-[#0E0E0E] hover:text-[#F5F5F2] sm:px-3"
           aria-label="Open search and command palette"
         >
           <Search className="h-3.5 w-3.5 text-[#A5A7AC]" />
           <span className="hidden md:inline">Command search...</span>
-          <kbd className="hidden rounded border border-[#747982]/30 bg-[#202329] px-1.5 py-0.5 font-mono text-[9px] text-[#D8CCB9] sm:inline">
+          <kbd className="hidden rounded border border-[#747982]/30 bg-[#0E0E0E] px-1.5 py-0.5 font-mono text-[9px] text-[#D8CCB9] sm:inline">
             Ctrl K
           </kbd>
         </button>
@@ -66,7 +66,7 @@ export function Topbar({ onOpenMobileNav, onOpenCommandPalette }: TopbarProps) {
           onClick={() => setCompactDensity(!compactDensity)}
           title={compactDensity ? 'Switch to standard density' : 'Switch to compact density'}
           aria-label="Toggle workspace density"
-          className="hidden xl:inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#747982]/25 bg-[#17191E] text-[#A5A7AC] transition-colors hover:border-[#747982]/50 hover:bg-[#202329] hover:text-[#F5F5F2]"
+          className="hidden xl:inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#747982]/25 bg-[#0A0A0A] text-[#A5A7AC] transition-colors hover:border-[#747982]/50 hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
         >
           <SlidersHorizontal className="h-3.5 w-3.5" />
         </button>

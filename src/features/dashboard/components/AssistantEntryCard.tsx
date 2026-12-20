@@ -163,7 +163,7 @@ export function AssistantEntryCard() {
             exit={{ opacity: 0, y: 8, scale: 0.985 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
             aria-label="Nexa Assistant thread"
-            className="absolute bottom-[calc(100%+12px)] right-0 z-40 flex max-h-[min(68vh,560px)] w-full flex-col overflow-hidden rounded-2xl border border-[#747982]/40 bg-[#17191E]/98 shadow-[0_24px_90px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:w-[min(560px,calc(100vw-2rem))]"
+            className="absolute bottom-[calc(100%+12px)] right-0 z-40 flex max-h-[min(68vh,560px)] w-full flex-col overflow-hidden rounded-2xl border border-[#747982]/40 bg-[#0A0A0A]/98 shadow-[0_24px_90px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:w-[min(560px,calc(100vw-2rem))]"
           >
             <header className="flex items-center justify-between gap-3 border-b border-[#747982]/25 px-4 py-3.5">
               <div className="flex min-w-0 items-center gap-2.5">
@@ -188,7 +188,7 @@ export function AssistantEntryCard() {
                   onClick={() => launchAssistantWithPrompt(prompt.trim() || latestTurn?.prompt || 'Help me prioritize my workspace')}
                   title="Open full Intelligence Cockpit"
                   aria-label="Open full Assistant module"
-                  className="rounded-lg p-2 text-[#A5A7AC] transition-colors hover:bg-[#202329] hover:text-[#F5F5F2]"
+                  className="rounded-lg p-2 text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
                 >
                   <ArrowUpRight className="h-4 w-4" />
                 </button>
@@ -196,7 +196,7 @@ export function AssistantEntryCard() {
                   type="button"
                   onClick={() => setThreadOpen(false)}
                   aria-label="Close assistant thread"
-                  className="rounded-lg p-2 text-[#A5A7AC] transition-colors hover:bg-[#202329] hover:text-[#F5F5F2]"
+                  className="rounded-lg p-2 text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -217,10 +217,10 @@ export function AssistantEntryCard() {
               )}
               {turns.map((turn) => (
                 <div key={turn.id} className="space-y-2.5">
-                  <p className="ml-auto w-fit max-w-[88%] rounded-xl border border-[#C5B9A5]/35 bg-[#C5B9A5]/12 px-3 py-2 text-xs leading-5 text-[#F5F5F2]">
+                  <p className="ml-auto w-fit max-w-[88%] rounded-xl border border-[#E8DFC8]/35 bg-[#E8DFC8]/12 px-3 py-2 text-xs leading-5 text-[#F5F5F2]">
                     {turn.prompt}
                   </p>
-                  <div className="rounded-xl border border-[#747982]/25 bg-[#202329] px-3.5 py-3">
+                  <div className="rounded-xl border border-[#747982]/25 bg-[#0E0E0E] px-3.5 py-3">
                     <p className="whitespace-pre-wrap text-xs leading-6 text-[#D8CCB9]">
                       {turn.content}
                     </p>
@@ -232,10 +232,10 @@ export function AssistantEntryCard() {
               ))}
               {streamingTurn && (
                 <div className="space-y-2.5">
-                  <p className="ml-auto w-fit max-w-[88%] rounded-xl border border-[#C5B9A5]/35 bg-[#C5B9A5]/12 px-3 py-2 text-xs leading-5 text-[#F5F5F2]">
+                  <p className="ml-auto w-fit max-w-[88%] rounded-xl border border-[#E8DFC8]/35 bg-[#E8DFC8]/12 px-3 py-2 text-xs leading-5 text-[#F5F5F2]">
                     {streamingTurn.prompt}
                   </p>
-                  <div className="rounded-xl border border-[#86B9D5]/30 bg-[#202329] px-3.5 py-3">
+                  <div className="rounded-xl border border-[#86B9D5]/30 bg-[#0E0E0E] px-3.5 py-3">
                     <p className="whitespace-pre-wrap text-xs leading-6 text-[#D8CCB9]">
                       {streamingTurn.content}
                       {isGenerating && (
@@ -262,7 +262,7 @@ export function AssistantEntryCard() {
                   type="button"
                   onClick={() => void handleCopy()}
                   disabled={!latestTurn}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[10px] text-[#A5A7AC] transition-colors hover:bg-[#202329] hover:text-[#F5F5F2] disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[10px] text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2] disabled:opacity-40"
                 >
                   {copied ? <Check className="h-3 w-3 text-[#78B89A]" /> : <Copy className="h-3 w-3" />}
                   {copied ? 'Copied' : 'Copy'}
@@ -271,7 +271,7 @@ export function AssistantEntryCard() {
                   type="button"
                   onClick={handleExport}
                   disabled={turns.length === 0}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[10px] text-[#A5A7AC] transition-colors hover:bg-[#202329] hover:text-[#F5F5F2] disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[10px] text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2] disabled:opacity-40"
                 >
                   <Download className="h-3 w-3" />
                   Export .md
@@ -309,7 +309,7 @@ export function AssistantEntryCard() {
             className={`relative h-5 w-9 cursor-pointer rounded-full border transition-colors ${
               preferLive
                 ? 'border-[#86B9D5] bg-[#86B9D5]/30'
-                : 'border-[#747982]/40 bg-[#202329]'
+                : 'border-[#747982]/40 bg-[#0E0E0E]'
             }`}
           >
             <span
@@ -334,7 +334,7 @@ export function AssistantEntryCard() {
             placeholder="Issue an AI command: priorities, plans, or client updates…"
             aria-label="Prompt for Nexa Assistant"
             aria-invalid={Boolean(error)}
-            className="h-11 min-w-0 flex-1 rounded-xl border border-[#747982]/30 bg-[#101114] px-4 text-sm text-[#F5F5F2] outline-none transition-all placeholder:text-[#747982] hover:border-[#747982]/55 focus:border-[#86B9D5] focus:ring-1 focus:ring-[#86B9D5]/40"
+            className="h-11 min-w-0 flex-1 rounded-xl border border-[#747982]/30 bg-[#0A0A0A] px-4 text-sm text-[#F5F5F2] outline-none transition-all placeholder:text-[#747982] hover:border-[#747982]/55 focus:border-[#86B9D5] focus:ring-1 focus:ring-[#86B9D5]/40"
           />
           <Button
             type="submit"
@@ -371,7 +371,7 @@ export function AssistantEntryCard() {
               setPrompt(item);
               inputRef.current?.focus();
             }}
-            className="cursor-pointer rounded-md border border-[#747982]/25 bg-[#202329] px-2.5 py-1 text-[11px] text-[#D8CCB9] transition-colors hover:border-[#86B9D5]/45 hover:text-[#F5F5F2]"
+            className="cursor-pointer rounded-md border border-[#747982]/25 bg-[#0E0E0E] px-2.5 py-1 text-[11px] text-[#D8CCB9] transition-colors hover:border-[#86B9D5]/45 hover:text-[#F5F5F2]"
           >
             {item}
           </button>

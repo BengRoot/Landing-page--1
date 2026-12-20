@@ -64,7 +64,7 @@ export function SettingsView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#747982]/22">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#C5B9A5]" />
+            <span className="h-2 w-2 rounded-full bg-[#E8DFC8]" />
             <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
               Workspace Configuration
             </h2>
@@ -90,11 +90,11 @@ export function SettingsView() {
                 className={cn(
                   'relative flex w-full cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-xs font-medium transition-colors',
                   active
-                    ? 'bg-[#202329] text-[#F5F5F2] border border-[#C5B9A5]/50'
-                    : 'text-[#A5A7AC] hover:bg-[#202329]/60 hover:text-[#F5F5F2] border border-transparent',
+                    ? 'bg-[#0E0E0E] text-[#F5F5F2] border border-[#E8DFC8]/50'
+                    : 'text-[#A5A7AC] hover:bg-[#0E0E0E]/60 hover:text-[#F5F5F2] border border-transparent',
                 )}
               >
-                <Icon className={cn('h-4 w-4', active ? 'text-[#C5B9A5]' : 'text-[#A5A7AC]')} />
+                <Icon className={cn('h-4 w-4', active ? 'text-[#E8DFC8]' : 'text-[#A5A7AC]')} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -148,7 +148,7 @@ export function SettingsView() {
                 </div>
               </CardHeader>
 
-              <div className="flex items-center justify-between rounded-xl border border-[#747982]/25 bg-[#202329] p-4">
+              <div className="flex items-center justify-between rounded-xl border border-[#747982]/25 bg-[#0E0E0E] p-4">
                 <div>
                   <p className="text-sm font-medium text-[#F5F5F2]">Compact Density Mode</p>
                   <p className="text-xs text-[#A5A7AC] mt-0.5">
@@ -170,7 +170,7 @@ export function SettingsView() {
                 </Button>
               </div>
 
-              <div className="flex items-center justify-between rounded-xl border border-[#C5B9A5]/30 bg-[#C5B9A5]/8 p-4">
+              <div className="flex items-center justify-between rounded-xl border border-[#E8DFC8]/30 bg-[#E8DFC8]/8 p-4">
                 <div>
                   <p className="text-sm font-medium text-[#F5F5F2]">Reset Local Workspace</p>
                   <p className="text-xs text-[#A5A7AC] mt-0.5">
@@ -202,7 +202,7 @@ export function SettingsView() {
                 <Badge variant="success">Protected</Badge>
               </CardHeader>
 
-              <div className="rounded-xl border border-[#747982]/25 bg-[#202329] p-4 flex items-center justify-between gap-4">
+              <div className="rounded-xl border border-[#747982]/25 bg-[#0E0E0E] p-4 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <KeyRound className="h-4 w-4 text-[#86B9D5]" />
                   <div>
@@ -242,7 +242,7 @@ export function SettingsView() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center justify-between rounded-xl border border-[#747982]/25 bg-[#202329] p-4"
+                  className="flex items-center justify-between rounded-xl border border-[#747982]/25 bg-[#0E0E0E] p-4"
                 >
                   <div>
                     <p className="text-sm font-medium text-[#F5F5F2]">{item.label}</p>
@@ -273,7 +273,7 @@ export function SettingsView() {
                 {integrations.map((intg) => (
                   <div
                     key={intg.id}
-                    className="flex items-center justify-between rounded-xl border border-[#747982]/25 bg-[#202329] p-4"
+                    className="flex items-center justify-between rounded-xl border border-[#747982]/25 bg-[#0E0E0E] p-4"
                   >
                     <div>
                       <div className="flex items-center gap-2">

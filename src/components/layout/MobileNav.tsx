@@ -42,7 +42,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#101114]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0A0A0A]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
           <motion.aside
@@ -50,7 +50,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-            className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-[#747982]/30 bg-[#101114] shadow-2xl"
+            className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-[#747982]/30 bg-[#0A0A0A] shadow-2xl"
           >
             <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#747982]/20 px-4">
               <VellumLogo size="sm" />
@@ -58,7 +58,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation"
-                className="cursor-pointer rounded-lg p-1.5 text-[#A5A7AC] transition-colors hover:bg-[#202329] hover:text-[#F5F5F2]"
+                className="cursor-pointer rounded-lg p-1.5 text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -82,7 +82,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                   setSurface('marketing');
                   onClose();
                 }}
-                className="flex cursor-pointer flex-col justify-between rounded-lg border border-[#747982]/25 bg-[#17191E] p-2.5 text-left text-[#D8CCB9] transition-colors hover:border-[#747982]/45 hover:bg-[#202329] hover:text-[#F5F5F2]"
+                className="flex cursor-pointer flex-col justify-between rounded-lg border border-[#747982]/25 bg-[#0A0A0A] p-2.5 text-left text-[#D8CCB9] transition-colors hover:border-[#747982]/45 hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
               >
                 <ExternalLink className="h-3.5 w-3.5 text-[#A5A7AC]" />
                 <span className="mt-2 flex items-center justify-between text-[11px] font-semibold">
@@ -90,7 +90,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
                   <ArrowUpRight className="h-3 w-3 text-[#747982]" />
                 </span>
               </button>
-              <div className="flex flex-col justify-between rounded-lg border border-[#747982]/25 bg-[#17191E] p-2.5">
+              <div className="flex flex-col justify-between rounded-lg border border-[#747982]/25 bg-[#0A0A0A] p-2.5">
                 <Badge variant="demo" className="w-fit text-[9px]">
                   GT3 Spec
                 </Badge>

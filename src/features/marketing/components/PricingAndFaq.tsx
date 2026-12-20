@@ -39,7 +39,7 @@ export function PricingAndFaq({ onLaunchApp }: PricingAndFaqProps) {
             </p>
           </motion.div>
 
-          <div className="inline-flex items-center gap-1 bg-[#10141A] border border-[#687482]/30 rounded-lg p-1 self-start">
+          <div className="inline-flex items-center gap-1 bg-[#0A0A0A] border border-[#687482]/30 rounded-lg p-1 self-start">
             <button
               type="button"
               onClick={() => setAnnual(false)}
@@ -52,7 +52,7 @@ export function PricingAndFaq({ onLaunchApp }: PricingAndFaqProps) {
                 <motion.span
                   layoutId="pricing-billing-pill"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-md bg-[#FF3B30]"
+                  className="absolute inset-0 rounded-md bg-[#E8DFC8]"
                 />
               )}
               <span className="relative z-10">Monthly</span>
@@ -69,7 +69,7 @@ export function PricingAndFaq({ onLaunchApp }: PricingAndFaqProps) {
                 <motion.span
                   layoutId="pricing-billing-pill"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 rounded-md bg-[#FF3B30]"
+                  className="absolute inset-0 rounded-md bg-[#E8DFC8]"
                 />
               )}
               <span className="relative z-10">Annual (-20%)</span>
@@ -77,7 +77,7 @@ export function PricingAndFaq({ onLaunchApp }: PricingAndFaqProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 border border-[#687482]/30 divide-y md:divide-y-0 md:divide-x divide-[#687482]/25 bg-[#10141A] rounded-xl overflow-hidden">
+        <div className="grid grid-cols-1 md:grid-cols-3 border border-[#687482]/30 divide-y md:divide-y-0 md:divide-x divide-[#687482]/25 bg-[#0A0A0A] rounded-xl overflow-hidden">
           {PRICING_TIERS.map((tier, idx) => (
             <motion.div
               key={tier.id}
@@ -92,12 +92,12 @@ export function PricingAndFaq({ onLaunchApp }: PricingAndFaqProps) {
               className={cn(
                 'p-7 flex flex-col justify-between transition-colors relative',
                 tier.highlighted
-                  ? 'bg-[#191F27] text-[#F0F2F4]'
-                  : 'bg-[#10141A] hover:bg-[#191F27]/45',
+                  ? 'bg-[#0E0E0E] text-[#F0F2F4]'
+                  : 'bg-[#0A0A0A] hover:bg-[#0E0E0E]/45',
               )}
             >
               {tier.highlighted && (
-                <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FF3B30] via-[#53C8FF] to-[#FF3B30]" />
+                <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#E8DFC8] via-[#53C8FF] to-[#E8DFC8]" />
               )}
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -195,13 +195,13 @@ export function PricingAndFaq({ onLaunchApp }: PricingAndFaqProps) {
                     onClick={() => setOpenFaq(isOpen ? null : idx)}
                     className="w-full flex items-center justify-between gap-4 py-5 text-left cursor-pointer group"
                   >
-                    <span className="text-sm font-medium text-[#F0F2F4] group-hover:text-[#FF3B30] transition-colors">
+                    <span className="text-sm font-medium text-[#F0F2F4] group-hover:text-[#E8DFC8] transition-colors">
                       {item.question}
                     </span>
                     <ChevronDown
                       className={cn(
                         'h-4 w-4 text-[#818C99] shrink-0 transition-transform duration-200',
-                        isOpen && 'rotate-180 text-[#FF3B30]',
+                        isOpen && 'rotate-180 text-[#E8DFC8]',
                       )}
                     />
                   </button>

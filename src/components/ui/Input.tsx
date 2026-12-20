@@ -11,7 +11,7 @@ type InputProps = BaseFieldProps & InputHTMLAttributes<HTMLInputElement>;
 type TextareaProps = BaseFieldProps & TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 const fieldBaseClass =
-  'w-full bg-[#202329] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] placeholder:text-[#747982] transition-colors duration-150 focus:outline-none focus:border-[#C5B9A5] focus:ring-1 focus:ring-[#C5B9A5]/35 disabled:opacity-50';
+  'w-full bg-[#0E0E0E] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] placeholder:text-[#747982] transition-colors duration-150 focus:outline-none focus:border-[#E8DFC8] focus:ring-1 focus:ring-[#E8DFC8]/35 disabled:opacity-50';
 
 /**
  * Precision input field with titanium border and racing-red focus state.
@@ -33,7 +33,7 @@ export function Input({ label, error, hint, id, className, ...props }: InputProp
         aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
         className={cn(
           fieldBaseClass,
-          error && 'border-[#C5B9A5]/70 focus:border-[#C5B9A5] focus:ring-[#C5B9A5]/35',
+          error && 'border-[#E8DFC8]/70 focus:border-[#E8DFC8] focus:ring-[#E8DFC8]/35',
           className,
         )}
         {...props}
@@ -73,7 +73,7 @@ export function Textarea({ label, error, hint, id, className, ...props }: Textar
         className={cn(
           fieldBaseClass,
           'resize-y min-h-[96px]',
-          error && 'border-[#C5B9A5]/70 focus:border-[#C5B9A5] focus:ring-[#C5B9A5]/35',
+          error && 'border-[#E8DFC8]/70 focus:border-[#E8DFC8] focus:ring-[#E8DFC8]/35',
           className,
         )}
         {...props}

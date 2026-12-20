@@ -52,7 +52,7 @@ const STREAM_FILTERS: { id: StreamFilter; label: string }[] = [
 ];
 
 const PRIORITY_COLORS: Record<string, string> = {
-  Urgent: '#C5B9A5',
+  Urgent: '#E8DFC8',
   High: '#D9A96C',
   Medium: '#86B9D5',
   Low: '#78B89A',
@@ -125,7 +125,7 @@ export function AnalyticsView() {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#747982]/22">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#C5B9A5]" />
+            <span className="h-2 w-2 rounded-full bg-[#E8DFC8]" />
             <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
               Racing Telemetry
             </h2>
@@ -137,7 +137,7 @@ export function AnalyticsView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-[#17191E] border border-[#747982]/30 rounded-lg p-1">
+          <div className="flex items-center gap-1 bg-[#0A0A0A] border border-[#747982]/30 rounded-lg p-1">
             {DATE_RANGES.map((item) => (
               <button
                 key={item.id}
@@ -149,7 +149,7 @@ export function AnalyticsView() {
                 className={cn(
                   'px-2.5 py-1 rounded-md font-mono text-xs font-medium transition-colors cursor-pointer',
                   range === item.id && !simulateEmpty
-                    ? 'bg-[#C5B9A5] text-[#F5F5F2]'
+                    ? 'bg-[#E8DFC8] text-[#F5F5F2]'
                     : 'text-[#A5A7AC] hover:text-[#F5F5F2]',
                 )}
               >
@@ -165,10 +165,10 @@ export function AnalyticsView() {
               setStream(e.target.value as StreamFilter);
               setSimulateEmpty(false);
             }}
-            className="bg-[#17191E] border border-[#747982]/30 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
+            className="bg-[#0A0A0A] border border-[#747982]/30 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#E8DFC8]"
           >
             {STREAM_FILTERS.map((f) => (
-              <option key={f.id} value={f.id} className="bg-[#17191E]">
+              <option key={f.id} value={f.id} className="bg-[#0A0A0A]">
                 {f.label}
               </option>
             ))}
@@ -216,7 +216,7 @@ export function AnalyticsView() {
             <span className="font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
               AI Drafts Compiled
             </span>
-            <PenLine className="h-4 w-4 text-[#C5B9A5]" />
+            <PenLine className="h-4 w-4 text-[#E8DFC8]" />
           </div>
           <p className="text-3xl font-bold text-[#F5F5F2] font-display tabular-nums mt-2">
             {stats.draftsCount}
@@ -244,7 +244,7 @@ export function AnalyticsView() {
 
       {series.length === 0 ? (
         <EmptyState
-          icon={<BarChart3 className="h-5 w-5 text-[#C5B9A5]" />}
+          icon={<BarChart3 className="h-5 w-5 text-[#E8DFC8]" />}
           title="No telemetry for this filter"
           description="No workspace events matched your selected date range or stream filter."
           action={
@@ -277,8 +277,8 @@ export function AnalyticsView() {
                 <AreaChart data={series} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="cvRacingRed" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#C5B9A5" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#C5B9A5" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#E8DFC8" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#E8DFC8" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="cvTelemetryBlue" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#86B9D5" stopOpacity={0.3} />
@@ -301,7 +301,7 @@ export function AnalyticsView() {
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#17191E',
+                      backgroundColor: '#0A0A0A',
                       border: '1px solid rgba(104,116,130,0.4)',
                       borderRadius: '8px',
                       fontSize: '12px',
@@ -313,7 +313,7 @@ export function AnalyticsView() {
                       type="monotone"
                       dataKey="drafts"
                       name="AI Drafts"
-                      stroke="#C5B9A5"
+                      stroke="#E8DFC8"
                       strokeWidth={2}
                       fillOpacity={1}
                       fill="url(#cvRacingRed)"
@@ -381,7 +381,7 @@ export function AnalyticsView() {
                   <Tooltip
                     cursor={{ fill: 'rgba(104,116,130,0.08)' }}
                     contentStyle={{
-                      backgroundColor: '#17191E',
+                      backgroundColor: '#0A0A0A',
                       border: '1px solid rgba(104,116,130,0.4)',
                       borderRadius: '8px',
                       fontSize: '12px',

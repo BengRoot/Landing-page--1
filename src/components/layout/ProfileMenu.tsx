@@ -39,9 +39,9 @@ export function ProfileMenu() {
           onClick={() => setOpen((v) => !v)}
           aria-label="Workspace profile menu"
           aria-expanded={open}
-          className="flex h-9 items-center gap-2 pl-1.5 pr-2.5 rounded-lg border border-[#747982]/30 bg-[#17191E] hover:bg-[#202329] hover:border-[#747982]/55 transition-colors cursor-pointer"
+          className="flex h-9 items-center gap-2 pl-1.5 pr-2.5 rounded-lg border border-[#747982]/30 bg-[#0A0A0A] hover:bg-[#0E0E0E] hover:border-[#747982]/55 transition-colors cursor-pointer"
         >
-          <span className="h-6 w-6 rounded-md bg-[#C5B9A5]/15 border border-[#C5B9A5]/40 text-[#F5F5F2] font-mono text-[11px] font-bold flex items-center justify-center">
+          <span className="h-6 w-6 rounded-md bg-[#E8DFC8]/15 border border-[#E8DFC8]/40 text-[#F5F5F2] font-mono text-[11px] font-bold flex items-center justify-center">
             AS
           </span>
           <span className="hidden sm:inline text-xs font-medium text-[#F5F5F2]">
@@ -52,7 +52,7 @@ export function ProfileMenu() {
         {open && (
           <div
             role="menu"
-            className="absolute right-0 mt-2 w-64 bg-[#17191E] border border-[#747982]/35 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.75)] z-40 overflow-hidden"
+            className="absolute right-0 mt-2 w-64 bg-[#0A0A0A] border border-[#747982]/35 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.75)] z-40 overflow-hidden"
           >
             <div className="px-4 py-3 border-b border-[#747982]/20">
               <div className="flex items-center justify-between gap-2">
@@ -70,7 +70,7 @@ export function ProfileMenu() {
                   setActiveRoute('settings');
                   setOpen(false);
                 }}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#D8CCB9] hover:text-[#F5F5F2] hover:bg-[#202329] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#D8CCB9] hover:text-[#F5F5F2] hover:bg-[#0E0E0E] transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2">
                   <Settings className="h-3.5 w-3.5" />
@@ -90,7 +90,7 @@ export function ProfileMenu() {
                   });
                   setOpen(false);
                 }}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#D8CCB9] hover:text-[#F5F5F2] hover:bg-[#202329] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#D8CCB9] hover:text-[#F5F5F2] hover:bg-[#0E0E0E] transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2">
                   <SlidersHorizontal className="h-3.5 w-3.5" />
@@ -108,7 +108,7 @@ export function ProfileMenu() {
                   setOpen(false);
                   setShortcutsOpen(true);
                 }}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#D8CCB9] hover:text-[#F5F5F2] hover:bg-[#202329] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[#D8CCB9] hover:text-[#F5F5F2] hover:bg-[#0E0E0E] transition-colors cursor-pointer"
               >
                 <span className="flex items-center gap-2">
                   <Keyboard className="h-3.5 w-3.5" />
@@ -131,7 +131,7 @@ export function ProfileMenu() {
                     tone: 'success',
                   });
                 }}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#D77C78] hover:bg-[#C5B9A5]/12 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs text-[#D77C78] hover:bg-[#E8DFC8]/12 transition-colors cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 Reset demo data
@@ -156,10 +156,10 @@ export function ProfileMenu() {
           ].map((item) => (
             <div
               key={item.label}
-              className="flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#202329] border border-[#747982]/25"
+              className="flex items-center justify-between py-2.5 px-3 rounded-lg bg-[#0E0E0E] border border-[#747982]/25"
             >
               <span className="text-[#D8CCB9]">{item.label}</span>
-              <kbd className="font-mono text-[11px] text-[#F5F5F2] bg-[#101114] border border-[#747982]/30 px-2 py-0.5 rounded">
+              <kbd className="font-mono text-[11px] text-[#F5F5F2] bg-[#0A0A0A] border border-[#747982]/30 px-2 py-0.5 rounded">
                 {item.keys}
               </kbd>
             </div>

@@ -204,7 +204,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-[#101114]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#0A0A0A]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -213,10 +213,10 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -8 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="relative z-10 w-full max-w-xl bg-[#17191E] border border-[#747982]/40 rounded-xl shadow-[0_24px_70px_rgba(0,0,0,0.8)] overflow-hidden"
+            className="relative z-10 w-full max-w-xl bg-[#0A0A0A] border border-[#747982]/40 rounded-xl shadow-[0_24px_70px_rgba(0,0,0,0.8)] overflow-hidden"
           >
             <div className="flex items-center gap-3 px-4 py-3 border-b border-[#747982]/25">
-              <Search className="h-4 w-4 text-[#C5B9A5] shrink-0" />
+              <Search className="h-4 w-4 text-[#E8DFC8] shrink-0" />
               <input
                 type="text"
                 autoFocus
@@ -226,7 +226,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                 placeholder="Search modules, tasks, or ask Nexa AI..."
                 className="w-full bg-transparent text-sm text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none"
               />
-              <kbd className="font-mono text-[10px] text-[#A5A7AC] bg-[#202329] border border-[#747982]/30 px-1.5 py-0.5 rounded">
+              <kbd className="font-mono text-[10px] text-[#A5A7AC] bg-[#0E0E0E] border border-[#747982]/30 px-1.5 py-0.5 rounded">
                 ESC
               </kbd>
             </div>
@@ -280,12 +280,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           aria-selected={selected}
                           className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
                             selected
-                              ? 'bg-[#202329] border border-[#C5B9A5]/45'
-                              : 'border border-transparent hover:bg-[#202329]'
+                              ? 'bg-[#0E0E0E] border border-[#E8DFC8]/45'
+                              : 'border border-transparent hover:bg-[#0E0E0E]'
                           }`}
                         >
                           <span className="flex min-w-0 items-center gap-2.5">
-                            <Icon className="h-4 w-4 shrink-0 text-[#C5B9A5]" />
+                            <Icon className="h-4 w-4 shrink-0 text-[#E8DFC8]" />
                             <span className="text-xs font-medium text-[#F5F5F2]">
                               {action.label}
                             </span>
@@ -325,8 +325,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           aria-selected={selected}
                           className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
                             selected
-                              ? 'bg-[#202329] border border-[#C5B9A5]/45'
-                              : 'border border-transparent hover:bg-[#202329]'
+                              ? 'bg-[#0E0E0E] border border-[#E8DFC8]/45'
+                              : 'border border-transparent hover:bg-[#0E0E0E]'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
@@ -377,8 +377,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                           aria-selected={selected}
                           className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
                             selected
-                              ? 'bg-[#202329] border border-[#C5B9A5]/45'
-                              : 'border border-transparent hover:bg-[#202329]'
+                              ? 'bg-[#0E0E0E] border border-[#E8DFC8]/45'
+                              : 'border border-transparent hover:bg-[#0E0E0E]'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
