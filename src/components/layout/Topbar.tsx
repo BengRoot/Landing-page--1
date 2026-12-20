@@ -1,4 +1,4 @@
-import { ChevronRight, Menu, Search, SlidersHorizontal } from 'lucide-react';
+import { Menu, Search, SlidersHorizontal } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import { Badge } from '@/components/ui';
 import { NAV_ITEMS } from './navConfig';
@@ -19,7 +19,41 @@ export function Topbar({ onOpenMobileNav, onOpenCommandPalette }: TopbarProps) {
 
   return (
     <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-[#747982]/22 bg-[#0A0A0A]/92 px-4 backdrop-blur-xl sm:px-6">
-      <div className="flex items-center gap-3 min-w-0">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-4 inset-y-1 z-0">
+        <svg
+          focusable="false"
+          className="h-full w-full"
+          viewBox="0 0 1000 48"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M12 0H988L1000 12V36L988 48H12L0 36V12L12 0Z"
+            fill="none"
+            stroke="#747982"
+            strokeOpacity="0.65"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M15 2H985L998 15V33L985 46H15L2 33V15L15 2Z"
+            fill="none"
+            stroke="#747982"
+            strokeOpacity="0.3"
+            strokeWidth="0.75"
+            vectorEffect="non-scaling-stroke"
+          />
+          <path
+            d="M4 17L13 8M987 8L996 17M4 31L13 40M987 40L996 31"
+            fill="none"
+            stroke="#747982"
+            strokeOpacity="0.55"
+            strokeWidth="1.25"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      </div>
+
+      <div className="relative z-10 flex min-w-0 items-center gap-3">
         <button
           type="button"
           onClick={onOpenMobileNav}
@@ -35,19 +69,17 @@ export function Topbar({ onOpenMobileNav, onOpenCommandPalette }: TopbarProps) {
           <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.2em] text-[#747982]">
             NEXA
           </span>
-          <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-[#747982]" />
-          <span className="hidden md:inline font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5A7AC]">
-            {currentNav.group}
+          <span className="hidden sm:inline font-mono text-[10px] tracking-[0.16em] text-[#747982]">
+            //
           </span>
-          <ChevronRight className="hidden md:inline h-3.5 w-3.5 text-[#747982]" />
           <h1 className="text-sm font-bold text-[#F5F5F2] truncate font-display tracking-tight">
-            {currentNav.label}
+            {activeRoute === 'dashboard' ? 'Dashboard' : currentNav.label}
           </h1>
         </div>
       </div>
 
       {/* Right Control Cluster */}
-      <div className="flex items-center gap-2 sm:gap-2.5">
+      <div className="relative z-10 flex items-center gap-2 sm:gap-2.5">
         <button
           type="button"
           onClick={onOpenCommandPalette}
@@ -55,9 +87,9 @@ export function Topbar({ onOpenMobileNav, onOpenCommandPalette }: TopbarProps) {
           aria-label="Open search and command palette"
         >
           <Search className="h-3.5 w-3.5 text-[#A5A7AC]" />
-          <span className="hidden md:inline">Command search...</span>
+          <span className="hidden md:inline">Search workspace...</span>
           <kbd className="hidden rounded border border-[#747982]/30 bg-[#0E0E0E] px-1.5 py-0.5 font-mono text-[9px] text-[#D8CCB9] sm:inline">
-            Ctrl K
+            Ctrl + K
           </kbd>
         </button>
 
@@ -77,7 +109,7 @@ export function Topbar({ onOpenMobileNav, onOpenCommandPalette }: TopbarProps) {
           className="hidden sm:inline-flex"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#78B89A]" />
-          Live Telemetry
+          DEMO MODE
         </Badge>
 
         <NotificationPopover />
