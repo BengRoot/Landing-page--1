@@ -26,14 +26,14 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#090B0F] text-[#F0F2F4]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#0A0A0A] text-[#F0F2F4]">
       {/* Controlled ambient telemetry light */}
       {!shouldReduceMotion && (
         <motion.div
           aria-hidden="true"
           animate={{ opacity: [0.55, 0.85, 0.55], y: [0, 12, 0] }}
           transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none fixed inset-x-0 top-0 h-[540px] bg-[radial-gradient(ellipse_65%_50%_at_22%_0%,rgba(255,59,48,0.09),transparent_65%),radial-gradient(ellipse_55%_45%_at_80%_5%,rgba(83,200,255,0.07),transparent_60%)]"
+          className="pointer-events-none fixed inset-x-0 top-0 h-[540px] bg-[radial-gradient(ellipse_65%_50%_at_22%_0%,rgba(232,223,200,0.09),transparent_65%),radial-gradient(ellipse_55%_45%_at_80%_5%,rgba(83,200,255,0.07),transparent_60%)]"
         />
       )}
 
@@ -49,7 +49,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-[2px] w-8 origin-left bg-[#FF3B30]"
+                  className="h-[2px] w-8 origin-left bg-[#E8DFC8]"
                 />
                 <motion.span
                   initial={{ opacity: 0, x: -8 }}
@@ -136,7 +136,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
                   whileHover={shouldReduceMotion ? undefined : { y: -2 }}
                   whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
                   transition={{ type: 'spring', stiffness: 450, damping: 28 }}
-                  className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium rounded-xl bg-[#10141A] text-[#F0F2F4] hover:bg-[#191F27] border border-[#687482]/35 hover:border-[#687482]/60 transition-colors"
+                  className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium rounded-xl bg-[#0A0A0A] text-[#F0F2F4] hover:bg-[#0E0E0E] border border-[#687482]/35 hover:border-[#687482]/60 transition-colors"
                 >
                   System Architecture
                 </motion.a>
@@ -161,7 +161,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
             <div className="relative h-9 w-px overflow-hidden bg-[#687482]/25">
               {!shouldReduceMotion && (
                 <motion.div
-                  className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-[#FF3B30] to-[#53C8FF]"
+                  className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-[#E8DFC8] to-[#53C8FF]"
                   animate={{ y: ['-100%', '225%'] }}
                   transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
                 />
@@ -186,7 +186,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="h-px origin-left bg-gradient-to-r from-[#FF3B30]/60 via-[#687482]/35 to-transparent"
+          className="h-px origin-left bg-gradient-to-r from-[#E8DFC8]/60 via-[#687482]/35 to-transparent"
         />
 
         {/* Architecture / Features Matrix */}
@@ -199,7 +199,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5"
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF3B30]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#E8DFC8]">
                 01 // System Modules
               </span>
               <h2 className="text-3xl sm:text-4xl font-semibold text-[#F0F2F4] font-display mt-3 leading-tight">
@@ -220,7 +220,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
             </motion.div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#687482]/30 divide-y md:divide-x md:divide-y divide-[#687482]/25 bg-[#10141A] rounded-xl overflow-hidden">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#687482]/30 divide-y md:divide-x md:divide-y divide-[#687482]/25 bg-[#0A0A0A] rounded-xl overflow-hidden">
             {FEATURES_LIST.map((feat, idx) => (
               <motion.div
                 key={feat.title}
@@ -232,11 +232,11 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
                   delay: idx * 0.05,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group relative p-7 hover:bg-[#191F27] transition-colors duration-200 space-y-3"
+                className="group relative p-7 hover:bg-[#0E0E0E] transition-colors duration-200 space-y-3"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 inset-x-0 h-[2px] origin-left scale-x-0 bg-[#FF3B30] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                  className="absolute top-0 inset-x-0 h-[2px] origin-left scale-x-0 bg-[#E8DFC8] transition-transform duration-300 ease-out group-hover:scale-x-100"
                 />
                 <span className="font-mono text-[10px] tracking-[0.2em] text-[#818C99] group-hover:text-[#53C8FF] transition-colors">
                   MOD // 0{idx + 1}
@@ -284,9 +284,9 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
               >
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-0 h-[2px] w-12 bg-[#FF3B30] transition-all duration-300 group-hover:w-full"
+                  className="absolute top-0 left-0 h-[2px] w-12 bg-[#E8DFC8] transition-all duration-300 group-hover:w-full"
                 />
-                <span className="font-mono text-xs text-[#FF3B30]">{item.step}</span>
+                <span className="font-mono text-xs text-[#E8DFC8]">{item.step}</span>
                 <h3 className="text-lg font-semibold text-[#F0F2F4] font-display">
                   {item.title}
                 </h3>
@@ -328,7 +328,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
                   ease: [0.22, 1, 0.36, 1],
                 }}
                 whileHover={shouldReduceMotion ? undefined : { y: -3 }}
-                className="p-6 bg-[#10141A] border border-[#687482]/30 hover:border-[#687482]/55 rounded-xl space-y-3 transition-colors"
+                className="p-6 bg-[#0A0A0A] border border-[#687482]/30 hover:border-[#687482]/55 rounded-xl space-y-3 transition-colors"
               >
                 <h3 className="text-sm font-semibold text-[#F0F2F4] font-display">
                   {uc.audience}
@@ -353,9 +353,9 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="relative overflow-hidden p-8 sm:p-14 bg-[#10141A] border border-[#687482]/35 rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+            className="relative overflow-hidden p-8 sm:p-14 bg-[#0A0A0A] border border-[#687482]/35 rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-8"
           >
-            <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FF3B30] via-[#53C8FF] to-[#B7FF36]" />
+            <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#E8DFC8] via-[#53C8FF] to-[#B7FF36]" />
             <div className="max-w-xl">
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B7FF36]">
                 Interactive Sandbox

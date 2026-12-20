@@ -107,7 +107,7 @@ export function PendingTasksCard() {
           <div>
             <div className="flex items-center gap-2">
               <CardTitle>Execution Queue</CardTitle>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-[#747982]/30 bg-[#202329] px-1.5 font-mono text-[10px] text-[#F5F5F2]">
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-[#747982]/30 bg-[#0E0E0E] px-1.5 font-mono text-[10px] text-[#F5F5F2]">
                 {counts.open}
               </span>
             </div>
@@ -144,8 +144,8 @@ export function PendingTasksCard() {
               onClick={() => setFilter(item.id)}
               className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                 filter === item.id
-                  ? 'border-[#C5B9A5] bg-[#C5B9A5] text-[#F5F5F2]'
-                  : 'border-[#747982]/25 bg-[#202329] text-[#A5A7AC] hover:border-[#747982]/45 hover:text-[#F5F5F2]'
+                  ? 'border-[#E8DFC8] bg-[#E8DFC8] text-[#F5F5F2]'
+                  : 'border-[#747982]/25 bg-[#0E0E0E] text-[#A5A7AC] hover:border-[#747982]/45 hover:text-[#F5F5F2]'
               }`}
             >
               {item.label}
@@ -201,7 +201,7 @@ export function PendingTasksCard() {
               const dueDates = [...new Set([task.dueDate, ...DUE_DATE_OPTIONS])];
               return (
                 <li key={task.id}>
-                  <div className="group rounded-xl border border-[#747982]/22 bg-[#202329]/70 p-3 transition-colors hover:border-[#747982]/45 hover:bg-[#202329]">
+                  <div className="group rounded-xl border border-[#747982]/22 bg-[#0E0E0E]/70 p-3 transition-colors hover:border-[#747982]/45 hover:bg-[#0E0E0E]">
                     <div className="flex min-w-0 items-start gap-3">
                       <input
                         type="checkbox"
@@ -215,7 +215,7 @@ export function PendingTasksCard() {
                           });
                         }}
                         aria-label={isDone ? `Reopen ${task.title}` : `Complete ${task.title}`}
-                        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#C5B9A5]"
+                        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#E8DFC8]"
                       />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-3">
@@ -250,7 +250,7 @@ export function PendingTasksCard() {
                                 tone: 'info',
                               });
                             }}
-                            className="h-7 min-w-0 cursor-pointer rounded border border-[#747982]/30 bg-[#17191E] px-2 text-[10px] text-[#D8CCB9] outline-none transition-colors hover:border-[#747982]/55 focus:border-[#C5B9A5] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-7 min-w-0 cursor-pointer rounded border border-[#747982]/30 bg-[#0A0A0A] px-2 text-[10px] text-[#D8CCB9] outline-none transition-colors hover:border-[#747982]/55 focus:border-[#E8DFC8] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {PRIORITIES.map((priority) => (
                               <option key={priority} value={priority}>
@@ -274,7 +274,7 @@ export function PendingTasksCard() {
                                 tone: 'info',
                               });
                             }}
-                            className="h-7 min-w-0 cursor-pointer rounded border border-[#747982]/30 bg-[#17191E] px-2 font-mono text-[10px] text-[#D8CCB9] outline-none transition-colors hover:border-[#747982]/55 focus:border-[#C5B9A5] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-7 min-w-0 cursor-pointer rounded border border-[#747982]/30 bg-[#0A0A0A] px-2 font-mono text-[10px] text-[#D8CCB9] outline-none transition-colors hover:border-[#747982]/55 focus:border-[#E8DFC8] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {dueDates.map((dueDate) => (
                               <option key={dueDate} value={dueDate}>

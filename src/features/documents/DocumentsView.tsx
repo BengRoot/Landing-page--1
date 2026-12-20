@@ -194,7 +194,7 @@ export function DocumentsView() {
             'border border-dashed rounded-xl p-6 text-center transition-colors',
             isDragging
               ? 'border-[#86B9D5] bg-[#86B9D5]/10'
-              : 'border-[#747982]/35 bg-[#101114]/60 hover:border-[#747982]/60',
+              : 'border-[#747982]/35 bg-[#0A0A0A]/60 hover:border-[#747982]/60',
           )}
         >
           <input
@@ -245,7 +245,7 @@ export function DocumentsView() {
         {stage === 'error' && errorMessage && (
           <div
             role="alert"
-            className="mt-3 flex items-start gap-2.5 p-3 rounded-lg bg-[#C5B9A5]/12 border border-[#C5B9A5]/35 text-xs text-[#D77C78]"
+            className="mt-3 flex items-start gap-2.5 p-3 rounded-lg bg-[#E8DFC8]/12 border border-[#E8DFC8]/35 text-xs text-[#D77C78]"
           >
             <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
             <div className="flex-1">
@@ -290,7 +290,7 @@ export function DocumentsView() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Filter library..."
                 aria-label="Filter documents"
-                className="w-full rounded-lg border border-[#747982]/25 bg-[#101114] pl-8 pr-2.5 py-1.5 text-xs text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none focus:border-[#86B9D5]"
+                className="w-full rounded-lg border border-[#747982]/25 bg-[#0A0A0A] pl-8 pr-2.5 py-1.5 text-xs text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none focus:border-[#86B9D5]"
               />
             </div>
 
@@ -303,8 +303,8 @@ export function DocumentsView() {
                     className={cn(
                       'relative flex items-center gap-2 px-2.5 py-2 rounded-lg border transition-colors',
                       isSelected
-                        ? 'bg-[#202329] border-[#C5B9A5]/55'
-                        : 'bg-transparent border-transparent hover:bg-[#202329]/60',
+                        ? 'bg-[#0E0E0E] border-[#E8DFC8]/55'
+                        : 'bg-transparent border-transparent hover:bg-[#0E0E0E]/60',
                     )}
                   >
                     <button
@@ -345,7 +345,7 @@ export function DocumentsView() {
                 </div>
                 <Badge variant="default">{selectedDoc.extension}</Badge>
               </CardHeader>
-              <pre className="flex-1 overflow-y-auto whitespace-pre-wrap font-mono text-xs text-[#D8CCB9] leading-relaxed bg-[#101114] border border-[#747982]/25 rounded-lg p-3.5">
+              <pre className="flex-1 overflow-y-auto whitespace-pre-wrap font-mono text-xs text-[#D8CCB9] leading-relaxed bg-[#0A0A0A] border border-[#747982]/25 rounded-lg p-3.5">
                 {selectedDoc.rawText}
               </pre>
             </Card>
@@ -368,7 +368,7 @@ export function DocumentsView() {
                 <h4 className="text-[11px] font-semibold text-[#86B9D5] uppercase tracking-wider font-mono mb-2">
                   Executive Summary
                 </h4>
-                <p className="text-sm text-[#D8CCB9] leading-relaxed bg-[#202329] border border-[#747982]/25 rounded-lg p-3.5">
+                <p className="text-sm text-[#D8CCB9] leading-relaxed bg-[#0E0E0E] border border-[#747982]/25 rounded-lg p-3.5">
                   {selectedDoc.analysis.summary}
                 </p>
               </div>
@@ -398,7 +398,7 @@ export function DocumentsView() {
                   {selectedDoc.analysis.actionItems.map((action, idx) => (
                     <div
                       key={`${selectedDoc.id}-act-${idx}`}
-                      className="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-[#202329] border border-[#747982]/25"
+                      className="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-[#0E0E0E] border border-[#747982]/25"
                     >
                       <span className="text-xs text-[#F5F5F2] flex-1">{action}</span>
                       <Button

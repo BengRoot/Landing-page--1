@@ -66,22 +66,22 @@ export function WorkspaceNavGrid({
                     }
                     title={`${item.label} · ${item.shortcut}`}
                     className={cn(
-                      'group relative flex h-9 w-full cursor-pointer items-center justify-between gap-1 rounded-lg border px-1.5 text-left transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5B9A5]',
+                      'group relative flex h-9 w-full cursor-pointer items-center justify-between gap-1 rounded-lg border px-1.5 text-left transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8DFC8]',
                       isActive
-                        ? 'border-[#C5B9A5]/55 bg-[#202329] text-[#F5F5F2] shadow-[0_0_20px_rgba(255,59,48,0.16)]'
-                        : 'border-transparent bg-transparent text-[#A5A7AC] hover:border-[#747982]/25 hover:bg-[#17191E] hover:text-[#F5F5F2]',
+                        ? 'border-[#E8DFC8]/55 bg-[#0E0E0E] text-[#F5F5F2] shadow-[0_0_20px_rgba(232,223,200,0.16)]'
+                        : 'border-transparent bg-transparent text-[#A5A7AC] hover:border-[#747982]/25 hover:bg-[#0A0A0A] hover:text-[#F5F5F2]',
                     )}
                   >
                     {isActive && (
                       <span
                         aria-hidden="true"
-                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#C5B9A5] shadow-[0_0_10px_#C5B9A5]"
+                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#E8DFC8] shadow-[0_0_10px_#E8DFC8]"
                       />
                     )}
                     <Icon
                       className={cn(
                         'h-4 w-4 shrink-0 transition-colors',
-                        isActive ? 'text-[#C5B9A5]' : 'text-[#A5A7AC] group-hover:text-[#F5F5F2]',
+                        isActive ? 'text-[#E8DFC8]' : 'text-[#A5A7AC] group-hover:text-[#F5F5F2]',
                       )}
                       aria-hidden="true"
                     />
@@ -89,7 +89,7 @@ export function WorkspaceNavGrid({
                       className={cn(
                         'min-w-[14px] shrink-0 rounded px-0.5 text-right font-mono text-[9px] leading-4 tabular-nums',
                         isActive
-                          ? 'bg-[#292D34] text-[#F5F5F2]'
+                          ? 'bg-[#191D26] text-[#F5F5F2]'
                           : 'text-[#747982] group-hover:text-[#A5A7AC]',
                       )}
                     >
@@ -137,10 +137,10 @@ export function WorkspaceNavGrid({
                       peekedItemId === item.id ? `workspace-nav-peek-${item.id}` : undefined
                     }
                     className={cn(
-                      'group relative flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5B9A5]',
+                      'group relative flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8DFC8]',
                       isActive
-                        ? 'border-[#747982]/35 bg-[#202329] text-[#F5F5F2] shadow-[inset_0_1px_0_rgba(240,242,244,0.06),0_6px_20px_rgba(0,0,0,0.4)]'
-                        : 'border-transparent bg-transparent text-[#D8CCB9] hover:border-[#747982]/20 hover:bg-[#17191E] hover:text-[#F5F5F2]',
+                        ? 'border-[#747982]/35 bg-[#0E0E0E] text-[#F5F5F2] shadow-[inset_0_1px_0_rgba(240,242,244,0.06),0_6px_20px_rgba(0,0,0,0.4)]'
+                        : 'border-transparent bg-transparent text-[#D8CCB9] hover:border-[#747982]/20 hover:bg-[#0A0A0A] hover:text-[#F5F5F2]',
                     )}
                   >
                     {isActive && (
@@ -148,7 +148,7 @@ export function WorkspaceNavGrid({
                         layoutId="cv-active-nav-rail"
                         transition={{ type: 'spring', stiffness: 450, damping: 35 }}
                         aria-hidden="true"
-                        className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-[#C5B9A5] shadow-[0_0_12px_rgba(255,59,48,0.8)]"
+                        className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-[#E8DFC8] shadow-[0_0_12px_rgba(232,223,200,0.8)]"
                       />
                     )}
 
@@ -157,8 +157,8 @@ export function WorkspaceNavGrid({
                         className={cn(
                           'flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors',
                           isActive
-                            ? 'border-[#C5B9A5]/40 bg-[#C5B9A5]/15 text-[#C5B9A5]'
-                            : 'border-[#747982]/20 bg-[#17191E] text-[#A5A7AC] group-hover:border-[#747982]/40 group-hover:text-[#F5F5F2]',
+                            ? 'border-[#E8DFC8]/40 bg-[#E8DFC8]/15 text-[#E8DFC8]'
+                            : 'border-[#747982]/20 bg-[#0A0A0A] text-[#A5A7AC] group-hover:border-[#747982]/40 group-hover:text-[#F5F5F2]',
                         )}
                       >
                         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -180,7 +180,7 @@ export function WorkspaceNavGrid({
                         className={cn(
                           'rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums',
                           isActive
-                            ? 'bg-[#292D34] text-[#F5F5F2]'
+                            ? 'bg-[#191D26] text-[#F5F5F2]'
                             : 'text-[#747982] group-hover:text-[#A5A7AC]',
                         )}
                       >

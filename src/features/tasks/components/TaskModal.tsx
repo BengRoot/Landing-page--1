@@ -90,10 +90,10 @@ export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps
               id="task-priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value as TaskPriority)}
-              className="w-full bg-[#202329] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
+              className="w-full bg-[#0E0E0E] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] focus:outline-none focus:border-[#E8DFC8]"
             >
               {PRIORITIES.map((p) => (
-                <option key={p} value={p} className="bg-[#17191E]">
+                <option key={p} value={p} className="bg-[#0A0A0A]">
                   {p.charAt(0).toUpperCase() + p.slice(1)}
                 </option>
               ))}
@@ -111,10 +111,10 @@ export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps
               id="task-status"
               value={status}
               onChange={(e) => setStatus(e.target.value as TaskStatus)}
-              className="w-full bg-[#202329] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
+              className="w-full bg-[#0E0E0E] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] focus:outline-none focus:border-[#E8DFC8]"
             >
               {STATUSES.map((s) => (
-                <option key={s.id} value={s.id} className="bg-[#17191E]">
+                <option key={s.id} value={s.id} className="bg-[#0A0A0A]">
                   {s.label}
                 </option>
               ))}

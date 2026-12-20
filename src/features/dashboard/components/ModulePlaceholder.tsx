@@ -26,7 +26,7 @@ export function ModulePlaceholder({ route }: { route: Exclude<NavRoute, 'dashboa
     <Card padding="lg" className="max-w-2xl mx-auto mt-6">
       <div className="flex items-start justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="h-10 w-10 rounded-lg bg-[#B69A72]/15 border border-[#B69A72]/30 flex items-center justify-center text-[#A5B4FC]">
+          <div className="h-10 w-10 rounded-lg bg-[#E8DFC8]/15 border border-[#E8DFC8]/30 flex items-center justify-center text-[#E8DFC8]">
             <Layers className="h-5 w-5" />
           </div>
           <div>
@@ -40,7 +40,7 @@ export function ModulePlaceholder({ route }: { route: Exclude<NavRoute, 'dashboa
       </div>
 
       {route === 'assistant' && pendingAssistantPrompt && (
-        <div className="mt-4 p-3 rounded-lg bg-[#101114] border border-[#86B9D5]/30 text-xs text-[#A5A7AC]">
+        <div className="mt-4 p-3 rounded-lg bg-[#0A0A0A] border border-[#86B9D5]/30 text-xs text-[#A5A7AC]">
           <span className="font-mono text-[#67E8F9] block mb-1">Queued prompt:</span>
           “{pendingAssistantPrompt}”
         </div>

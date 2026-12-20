@@ -63,7 +63,7 @@ const LENSES: { id: StageLens; label: string }[] = [
   { id: 'diff', label: 'Live Diff' },
 ];
 
-const SPARKLINE_COLORS = ['#C5B9A5', '#86B9D5', '#78B89A'] as const;
+const SPARKLINE_COLORS = ['#E8DFC8', '#86B9D5', '#78B89A'] as const;
 
 function MiniSparkline({ values, color }: { values: number[]; color: string }) {
   const min = Math.min(...values);
@@ -103,7 +103,7 @@ export function SignalStage() {
   return (
     <section
       aria-label="Interactive Nexa signal-to-structure preview"
-      className="signal-stage signal-stage-tilt relative overflow-hidden rounded-[26px] border border-[#E6CFA8]/[0.18] bg-[linear-gradient(145deg,rgba(43,35,27,0.96),rgba(22,18,16,0.96))] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_70px_rgba(0,0,0,0.42)] sm:p-5"
+      className="signal-stage signal-stage-tilt relative overflow-hidden rounded-[26px] border border-[#E8DFC8]/[0.18] bg-[linear-gradient(145deg,rgba(14,14,14,0.96),rgba(10,10,10,0.96))] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_70px_rgba(0,0,0,0.42)] sm:p-5"
       onPointerMove={(event) => {
         if (event.pointerType !== 'mouse') return;
         const bounds = event.currentTarget.getBoundingClientRect();
@@ -125,9 +125,9 @@ export function SignalStage() {
       >
         <defs>
           <linearGradient id="signal-beam" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#E6CFA8" stopOpacity="0" />
-            <stop offset="50%" stopColor="#E6CFA8" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#D97706" stopOpacity="0" />
+            <stop offset="0%" stopColor="#E8DFC8" stopOpacity="0" />
+            <stop offset="50%" stopColor="#E8DFC8" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#E8DFC8" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path
@@ -141,7 +141,7 @@ export function SignalStage() {
         <path
           d="M44 300 C180 264 420 340 596 282"
           fill="none"
-          stroke="#E6CFA8"
+          stroke="#E8DFC8"
           strokeOpacity="0.1"
           strokeWidth="1"
         />
@@ -150,24 +150,24 @@ export function SignalStage() {
       <div className="relative z-10">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#E6CFA8]/20 bg-[#E6CFA8]/[0.08] text-[#E6CFA8]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#E8DFC8]/20 bg-[#E8DFC8]/[0.08] text-[#E8DFC8]">
               <Activity className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#E6CFA8]">
+              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#E8DFC8]">
                 Signal to structure
               </p>
               <p className="mt-0.5 text-[10px] text-[#B9AC98]">Interactive workspace preview</p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E6CFA8]/15 bg-[#161210]/50 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#C8B99F]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#D6B678]" />
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E8DFC8]/15 bg-[#0A0A0A]/50 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#C8B99F]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#E8DFC8]" />
             Demo environment
           </span>
         </header>
 
         <div
-          className="mt-4 flex w-full items-center gap-1 rounded-xl border border-white/[0.08] bg-[#161210]/65 p-1 sm:mt-3 sm:w-fit"
+          className="mt-4 flex w-full items-center gap-1 rounded-xl border border-white/[0.08] bg-[#0A0A0A]/65 p-1 sm:mt-3 sm:w-fit"
           role="group"
           aria-label="Preview lens"
         >
@@ -180,7 +180,7 @@ export function SignalStage() {
               className={cn(
                 'flex-1 rounded-lg px-2.5 py-1.5 font-mono text-[9px] transition-colors sm:flex-none',
                 lens === item.id
-                  ? 'bg-[#E6CFA8] text-[#161210] shadow-[0_1px_0_rgba(255,255,255,0.35)_inset]'
+                  ? 'bg-[#E8DFC8] text-[#0A0A0A] shadow-[0_1px_0_rgba(255,255,255,0.35)_inset]'
                   : 'text-[#AFA28D] hover:bg-white/[0.06] hover:text-[#F4ECE0]',
               )}
             >
@@ -192,9 +192,9 @@ export function SignalStage() {
         <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
           {nodes.map(({ label, detail, Icon }, index) => (
             <Fragment key={label}>
-              <article className="min-w-0 rounded-xl border border-white/[0.09] bg-[#161210]/75 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.045)] sm:p-3">
+              <article className="min-w-0 rounded-xl border border-white/[0.09] bg-[#0A0A0A]/75 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.045)] sm:p-3">
                   <div className="flex items-center gap-1.5">
-                    <Icon className="h-3 w-3 shrink-0 text-[#D8C39D]" aria-hidden="true" />
+                    <Icon className="h-3 w-3 shrink-0 text-[#E8DFC8]" aria-hidden="true" />
                     <span className="truncate text-[8px] font-medium text-[#F1EBDD] sm:text-[10px]">
                       {label}
                     </span>
@@ -205,7 +205,7 @@ export function SignalStage() {
               </article>
               {index < 2 && (
                 <ArrowRight
-                  className="signal-flow-arrow h-3 w-3 text-[#D6B678]/80 sm:h-3.5 sm:w-3.5"
+                  className="signal-flow-arrow h-3 w-3 text-[#E8DFC8]/80 sm:h-3.5 sm:w-3.5"
                   aria-hidden="true"
                 />
               )}
@@ -235,16 +235,16 @@ export function SignalStage() {
         <div
           aria-live="polite"
           aria-atomic="true"
-          className="mt-2.5 flex items-center gap-2.5 rounded-xl border border-[#E6CFA8]/[0.12] bg-[#E6CFA8]/[0.04] px-3 py-2"
+          className="mt-2.5 flex items-center gap-2.5 rounded-xl border border-[#E8DFC8]/[0.12] bg-[#E8DFC8]/[0.04] px-3 py-2"
         >
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#E6CFA8]/[0.1] text-[#E6CFA8]">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#E8DFC8]/[0.1] text-[#E8DFC8]">
             <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           </span>
           <div className="min-w-0 flex-1">
             <p className="truncate text-[10px] font-medium text-[#F4ECE0]">{view.previewTitle}</p>
             <p className="truncate text-[9px] text-[#AFA28D]">{view.previewText}</p>
           </div>
-          <span className="hidden shrink-0 font-mono text-[8px] uppercase tracking-[0.12em] text-[#D6B678] sm:inline">
+          <span className="hidden shrink-0 font-mono text-[8px] uppercase tracking-[0.12em] text-[#E8DFC8] sm:inline">
             Preview
           </span>
         </div>

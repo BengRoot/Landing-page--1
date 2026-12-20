@@ -88,14 +88,14 @@ function KpiCard({ item }: { item: KpiCell }) {
     <article
       title={item.detail}
       aria-label={`${item.label}: ${item.format(item.value)}. ${item.detail}`}
-      className="group relative flex min-h-[154px] flex-col justify-between overflow-hidden rounded-xl border border-[#747982]/25 bg-[#17191E] p-4 shadow-[inset_0_1px_0_rgba(240,242,244,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#747982]/50 hover:bg-[#202329] sm:p-5"
+      className="group relative flex min-h-[154px] flex-col justify-between overflow-hidden rounded-xl border border-[#747982]/25 bg-[#0A0A0A] p-4 shadow-[inset_0_1px_0_rgba(240,242,244,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#747982]/50 hover:bg-[#0E0E0E] sm:p-5"
     >
       <div className="relative flex items-center justify-between gap-2">
         <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A5A7AC]">
           {item.label}
         </span>
         <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#747982]/25 bg-[#202329]"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#747982]/25 bg-[#0E0E0E]"
           style={{ color: item.accent }}
         >
           <Icon className="h-4 w-4" aria-hidden="true" />
@@ -113,7 +113,7 @@ function KpiCard({ item }: { item: KpiCell }) {
       </div>
 
       {/* Horizontal telemetry bar */}
-      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[#202329]">
+      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[#0E0E0E]">
         <div
           className="h-full rounded-full transition-all duration-500"
           style={{ width: `${Math.min(100, Math.max(8, item.loadPercent))}%`, backgroundColor: item.accent }}
@@ -180,7 +180,7 @@ export function KpiGrid() {
       detail: 'Open tasks marked urgent or high priority.',
       loadPercent: Math.min(100, highPriorityOpen * 20),
       icon: Flame,
-      accent: '#C5B9A5',
+      accent: '#E8DFC8',
       trend: [8, 7, 7, 5, 6, 4, highPriorityOpen],
     },
   ];

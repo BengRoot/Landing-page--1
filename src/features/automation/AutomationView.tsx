@@ -184,8 +184,8 @@ export function AutomationView() {
                 className={cn(
                   'cursor-pointer rounded-xl border p-3 transition-colors',
                   isSelected
-                    ? 'border-[#C5B9A5]/55 bg-[#202329]'
-                    : 'border-[#747982]/20 bg-[#17191E] hover:border-[#747982]/45',
+                    ? 'border-[#E8DFC8]/55 bg-[#0E0E0E]'
+                    : 'border-[#747982]/20 bg-[#0A0A0A] hover:border-[#747982]/45',
                 )}
               >
                 <div className="flex items-center justify-between gap-2">
@@ -242,15 +242,15 @@ export function AutomationView() {
           </CardHeader>
 
           {/* Node Pipeline */}
-          <div className="rounded-xl border border-[#747982]/25 bg-[#101114] p-5 sm:p-6">
+          <div className="rounded-xl border border-[#747982]/25 bg-[#0A0A0A] p-5 sm:p-6">
             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-3">
               {/* Trigger Node */}
-              <div className="rounded-xl border border-[#C5B9A5]/40 bg-[#17191E] p-4">
+              <div className="rounded-xl border border-[#E8DFC8]/40 bg-[#0A0A0A] p-4">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#C5B9A5]">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#E8DFC8]">
                     01 · Trigger
                   </span>
-                  <Webhook className="h-3.5 w-3.5 text-[#C5B9A5]" />
+                  <Webhook className="h-3.5 w-3.5 text-[#E8DFC8]" />
                 </div>
                 <p className="mt-2 text-xs font-semibold text-[#F5F5F2]">
                   {selectedFlow.trigger}
@@ -260,7 +260,7 @@ export function AutomationView() {
               <ArrowRight className="hidden md:block h-4 w-4 text-[#747982]" />
 
               {/* AI Node */}
-              <div className="rounded-xl border border-[#86B9D5]/45 bg-[#17191E] p-4">
+              <div className="rounded-xl border border-[#86B9D5]/45 bg-[#0A0A0A] p-4">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[#86B9D5]">
                     02 · Engine
@@ -275,7 +275,7 @@ export function AutomationView() {
               <ArrowRight className="hidden md:block h-4 w-4 text-[#747982]" />
 
               {/* Output Node */}
-              <div className="rounded-xl border border-[#78B89A]/40 bg-[#17191E] p-4">
+              <div className="rounded-xl border border-[#78B89A]/40 bg-[#0A0A0A] p-4">
                 <div className="flex items-center justify-between">
                   <span className="font-mono text-[10px] uppercase tracking-wider text-[#78B89A]">
                     03 · Dispatch
@@ -291,7 +291,7 @@ export function AutomationView() {
 
           {/* Execution Telemetry */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div className="rounded-lg border border-[#747982]/20 bg-[#202329]/70 p-3.5">
+            <div className="rounded-lg border border-[#747982]/20 bg-[#0E0E0E]/70 p-3.5">
               <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
                 <Activity className="h-3.5 w-3.5 text-[#86B9D5]" />
                 Avg Latency
@@ -300,16 +300,16 @@ export function AutomationView() {
                 {selectedFlow.latency}
               </p>
             </div>
-            <div className="rounded-lg border border-[#747982]/20 bg-[#202329]/70 p-3.5">
+            <div className="rounded-lg border border-[#747982]/20 bg-[#0E0E0E]/70 p-3.5">
               <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
                 <CheckCircle2 className="h-3.5 w-3.5 text-[#78B89A]" />
                 Success Rate
               </div>
               <p className="mt-1.5 font-mono text-lg font-bold text-[#F5F5F2]">99.4%</p>
             </div>
-            <div className="rounded-lg border border-[#747982]/20 bg-[#202329]/70 p-3.5">
+            <div className="rounded-lg border border-[#747982]/20 bg-[#0E0E0E]/70 p-3.5">
               <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
-                <FileText className="h-3.5 w-3.5 text-[#C5B9A5]" />
+                <FileText className="h-3.5 w-3.5 text-[#E8DFC8]" />
                 Total Runs
               </div>
               <p className="mt-1.5 font-mono text-lg font-bold text-[#F5F5F2]">

@@ -15,13 +15,13 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#C5B9A5] text-[#101114] hover:bg-[#D5BD96] border border-[#C5B9A5] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_18px_rgba(197,185,165,0.18)]',
+    'bg-[#E8DFC8] text-[#0A0A0A] hover:bg-[#D5BD96] border border-[#E8DFC8] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_18px_rgba(232,223,200,0.18)]',
   secondary:
-    'bg-[#202329] text-[#F5F5F2] hover:bg-[#292D34] border border-[#747982]/35 hover:border-[#747982]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]',
+    'bg-[#0E0E0E] text-[#F5F5F2] hover:bg-[#191D26] border border-[#747982]/35 hover:border-[#747982]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]',
   ghost:
-    'bg-transparent text-[#D8CCB9] hover:text-[#F5F5F2] hover:bg-[#292D34]/60 border border-transparent',
+    'bg-transparent text-[#D8CCB9] hover:text-[#F5F5F2] hover:bg-[#191D26]/60 border border-transparent',
   danger:
-    'bg-[#C5B9A5]/12 text-[#D77C78] hover:bg-[#C5B9A5]/22 border border-[#C5B9A5]/35',
+    'bg-[#E8DFC8]/12 text-[#D77C78] hover:bg-[#E8DFC8]/22 border border-[#E8DFC8]/35',
   telemetry:
     'bg-[#86B9D5]/12 text-[#86B9D5] hover:bg-[#86B9D5]/20 border border-[#86B9D5]/35',
 };
@@ -52,7 +52,7 @@ export function Button({
       type={type}
       disabled={disabled || isLoading}
       className={cn(
-        'inline-flex select-none cursor-pointer items-center justify-center font-medium tracking-tight transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5B9A5] disabled:pointer-events-none disabled:opacity-45',
+        'inline-flex select-none cursor-pointer items-center justify-center font-medium tracking-tight transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8DFC8] disabled:pointer-events-none disabled:opacity-45',
         variantClasses[variant],
         sizeClasses[size],
         className,
