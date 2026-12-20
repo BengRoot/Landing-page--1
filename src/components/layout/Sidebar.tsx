@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
 import {
-  ArrowLeft,
+  ArrowUpRight,
+  ExternalLink,
   PanelLeftClose,
   Settings,
 } from 'lucide-react';
@@ -177,15 +178,11 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
           <button
             type="button"
             onClick={() => setSurface('marketing')}
-            aria-label="Back to Marketing Site"
-            title="Back to Marketing Site"
-            className={cn(
-              'flex h-[42px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-lg border border-[#747982]/20 bg-[#0A0A0A] text-[#A5A7AC] transition-colors hover:border-[#747982]/45 hover:bg-[#0E0E0E] hover:text-[#F5F5F2]',
-              collapsed ? 'w-[42px]' : 'px-3',
-            )}
+            aria-label="Open Marketing Site"
+            title="Open Marketing Site"
+            className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#747982]/20 bg-[#0A0A0A] text-[#A5A7AC] transition-colors hover:border-[#747982]/45 hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
           >
-            <ArrowLeft className="h-4 w-4" />
-            {!collapsed && <span className="text-xs font-medium">Back to Marketing</span>}
+            {collapsed ? <ExternalLink className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
           </button>
         </div>
       </div>
