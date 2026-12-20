@@ -3,7 +3,6 @@ import { ArrowRight, CheckCircle2, Circle, Plus } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import type { TaskPriority } from '@/app/workspaceTypes';
 import {
-  Badge,
   Button,
   Card,
   CardDescription,
@@ -11,16 +10,8 @@ import {
   CardTitle,
   EmptyState,
   useToast,
-  type BadgeVariant,
 } from '@/components/ui';
 import { TaskModal } from '@/features/tasks/components/TaskModal';
-
-const priorityBadge: Record<TaskPriority, BadgeVariant> = {
-  urgent: 'danger',
-  high: 'warning',
-  medium: 'violet',
-  low: 'default',
-};
 
 const PRIORITIES: TaskPriority[] = ['urgent', 'high', 'medium', 'low'];
 const DUE_DATE_OPTIONS = [
@@ -144,7 +135,7 @@ export function PendingTasksCard() {
               onClick={() => setFilter(item.id)}
               className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                 filter === item.id
-                  ? 'border-[#E8DFC8] bg-[#E8DFC8] text-[#F5F5F2]'
+                  ? 'border-[#E8DFC8] bg-[#E8DFC8] text-[#0A0A0A]'
                   : 'border-[#747982]/25 bg-[#0E0E0E] text-[#A5A7AC] hover:border-[#747982]/45 hover:text-[#F5F5F2]'
               }`}
             >
@@ -195,13 +186,21 @@ export function PendingTasksCard() {
             }
           />
         ) : (
-          <ul className="space-y-2">
+          <ul className="space-y-2.5">
             {visibleTasks.map((task) => {
               const isDone = task.status === 'done';
               const dueDates = [...new Set([task.dueDate, ...DUE_DATE_OPTIONS])];
               return (
                 <li key={task.id}>
-                  <div className="group rounded-xl border border-[#747982]/22 bg-[#0E0E0E]/70 p-3 transition-colors hover:border-[#747982]/45 hover:bg-[#0E0E0E]">
+                  <div
+                    className={`group relative overflow-hidden rounded-xl border border-white/5 bg-[#0E0E0E]/70 px-4 py-3 pl-5 transition-all hover:border-[#E8DFC8]/30 hover:bg-[#0E0E0E] ${
+                      task.priority === 'urgent'
+                        ? 'before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-full before:bg-rose-400/80'
+                        : task.priority === 'high'
+                          ? 'before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-full before:bg-[#E8DFC8]'
+                          : 'before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-full before:bg-white/25'
+                    }`}
+                  >
                     <div className="flex min-w-0 items-start gap-3">
                       <input
                         type="checkbox"
@@ -285,9 +284,9 @@ export function PendingTasksCard() {
                         </div>
 
                         <div className="mt-2 flex items-center gap-2">
-                          <Badge variant={priorityBadge[task.priority]}>
+                          <span className="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#E8DFC8]/90">
                             {task.priority}
-                          </Badge>
+                          </span>
                           <span className="font-mono text-[10px] text-[#747982]">· {task.tag}</span>
                           {isDone && (
                             <span className="inline-flex items-center gap-1 text-[10px] text-[#78B89A]">
