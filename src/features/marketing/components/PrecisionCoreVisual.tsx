@@ -1,89 +1,181 @@
+import { useRef, type MouseEvent } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+
+const STEPS = [
+  {
+    badge: '01',
+    title: 'Client Brief',
+    detail: '4 action items extracted',
+    status: 'Ready',
+    accent: '#FF3B30',
+  },
+  {
+    badge: '02',
+    title: 'AI Writer',
+    detail: 'Proposal draft generated',
+    status: 'Draft',
+    accent: '#53C8FF',
+  },
+  {
+    badge: '03',
+    title: 'Smart Tasks',
+    detail: '3 high-priority items queued',
+    status: 'Synced',
+    accent: '#B7FF36',
+  },
+];
+
+/**
+ * Signature CARBON VELOCITY interactive visual:
+ * 3D depth tilt + luminous telemetry sweep connecting intelligent modules.
+ */
 export function PrecisionCoreVisual() {
-  const steps = [
-    {
-      badge: "01",
-      title: "Client Brief",
-      detail: "4 action items extracted",
-      status: "Ready",
-    },
-    {
-      badge: "02",
-      title: "AI Writer",
-      detail: "Proposal draft generated",
-      status: "Draft",
-    },
-    {
-      badge: "03",
-      title: "Smart Tasks",
-      detail: "3 high-priority items queued",
-      status: "Synced",
-    },
-  ];
+  const shouldReduceMotion = useReducedMotion();
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  const rawRotateX = useMotionValue(0);
+  const rawRotateY = useMotionValue(0);
+  const rotateX = useSpring(rawRotateX, { stiffness: 220, damping: 24 });
+  const rotateY = useSpring(rawRotateY, { stiffness: 220, damping: 24 });
+
+  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
+    if (shouldReduceMotion || !cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    rawRotateX.set(-py * 7);
+    rawRotateY.set(px * 9);
+  };
+
+  const handleMouseLeave = () => {
+    rawRotateX.set(0);
+    rawRotateY.set(0);
+  };
 
   return (
-    <div className="relative flex w-full items-center justify-center py-4">
-      {/* Subtle ambient glow behind the card */}
-      <div className="pointer-events-none absolute -inset-4 rounded-3xl bg-[#7C5CFF]/15 blur-3xl" />
+    <div
+      className="relative flex w-full items-center justify-center py-4"
+      style={{ perspective: 1100 }}
+    >
+      {/* Controlled dual-tone ambient illumination */}
+      <motion.div
+        aria-hidden="true"
+        animate={
+          shouldReduceMotion
+            ? undefined
+            : { opacity: [0.45, 0.75, 0.45], scale: [0.98, 1.02, 0.98] }
+        }
+        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+        className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(circle_at_30%_30%,rgba(255,59,48,0.16),transparent_55%),radial-gradient(circle_at_75%_70%,rgba(83,200,255,0.14),transparent_55%)] blur-2xl"
+      />
 
-      {/* Main frosted workspace card */}
-      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-[#111318]/90 p-5 shadow-2xl backdrop-blur-xl">
+      {/* Main Carbon Velocity 3D card */}
+      <motion.div
+        ref={cardRef}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        style={shouldReduceMotion ? undefined : { rotateX, rotateY }}
+        animate={shouldReduceMotion ? undefined : { y: [0, -5, 0] }}
+        transition={
+          shouldReduceMotion
+            ? undefined
+            : { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
+        }
+        className="relative w-full max-w-md overflow-hidden rounded-2xl border border-[#687482]/35 bg-[#10141A]/95 p-5 shadow-[0_28px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.08)]"
+      >
+        {/* Signature Luminous Line Sweep across top edge */}
+        {!shouldReduceMotion && (
+          <motion.div
+            aria-hidden="true"
+            initial={{ x: '-100%' }}
+            animate={{ x: '200%' }}
+            transition={{
+              duration: 3.6,
+              repeat: Infinity,
+              repeatDelay: 2.4,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="pointer-events-none absolute top-0 left-0 h-[1.5px] w-1/2 bg-gradient-to-r from-transparent via-[#FF3B30] to-[#53C8FF]"
+          />
+        )}
+
         {/* Top bar */}
-        <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
+        <div className="mb-4 flex items-center justify-between border-b border-[#687482]/25 pb-3">
           <div className="flex items-center gap-2">
-            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-            <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-            <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FF3B30]/80" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#687482]/45" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[#687482]/45" />
+            <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#818C99]">
               Nexa Workspace
             </span>
           </div>
-          <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#7C5CFF]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#7C5CFF]" />
+          <span className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#B7FF36]">
+            <span className="relative flex h-1.5 w-1.5">
+              {!shouldReduceMotion && (
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B7FF36] opacity-75" />
+              )}
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#B7FF36]" />
+            </span>
             Live Sync
           </span>
         </div>
 
         {/* Mock keyboard-first command bar */}
-        <div className="mb-4 flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] px-3 py-2">
-          <span className="text-xs text-[#9EA3AE]">
+        <div className="mb-4 flex items-center justify-between rounded-lg border border-[#687482]/25 bg-[#191F27]/80 px-3 py-2">
+          <span className="text-xs text-[#818C99]">
             Search briefs, drafts, or tasks…
           </span>
-          <kbd className="rounded border border-white/15 bg-white/[0.05] px-1.5 py-0.5 font-mono text-[10px] text-[#F6F5F1]">
+          <kbd className="rounded border border-[#687482]/35 bg-[#090B0F] px-1.5 py-0.5 font-mono text-[10px] text-[#F0F2F4]">
             ⌘K
           </kbd>
         </div>
 
-        {/* 3-step live workflow rows */}
-        <div className="space-y-2.5">
-          {steps.map((step) => (
-            <div
+        {/* 3-step live workflow rows with connected vertical telemetry rail */}
+        <div className="relative space-y-2.5">
+          {STEPS.map((step, index) => (
+            <motion.div
               key={step.badge}
-              className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.025] px-3.5 py-3 transition-colors hover:border-[#7C5CFF]/40 hover:bg-white/[0.05]"
+              initial={{ opacity: 0, x: 14 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{
+                duration: 0.35,
+                delay: 0.25 + index * 0.1,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              whileHover={shouldReduceMotion ? undefined : { x: 3 }}
+              className="group relative flex items-center justify-between rounded-xl border border-[#687482]/22 bg-[#191F27]/65 px-3.5 py-3 transition-colors hover:border-[#687482]/50 hover:bg-[#191F27]"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#7C5CFF]/15 font-mono text-[10px] font-medium text-[#A996FF]">
+                <span
+                  className="flex h-7 w-7 items-center justify-center rounded-md border font-mono text-[10px] font-semibold"
+                  style={{
+                    borderColor: `${step.accent}44`,
+                    backgroundColor: `${step.accent}18`,
+                    color: step.accent,
+                  }}
+                >
                   {step.badge}
                 </span>
                 <div>
-                  <p className="text-sm font-medium text-[#F6F5F1]">
+                  <p className="text-sm font-medium text-[#F0F2F4]">
                     {step.title}
                   </p>
-                  <p className="text-xs text-[#9EA3AE]">{step.detail}</p>
+                  <p className="text-xs text-[#818C99]">{step.detail}</p>
                 </div>
               </div>
-              <span className="rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] text-[#C8CBD2]">
+              <span className="rounded-full border border-[#687482]/30 bg-[#090B0F] px-2.5 py-0.5 font-mono text-[10px] text-[#B8C0CA]">
                 {step.status}
               </span>
-            </div>
+            </motion.div>
           ))}
         </div>
 
         {/* Subtle bottom footer */}
-        <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-[10px] tracking-[0.12em] text-[#9EA3AE]">
+        <div className="mt-4 flex items-center justify-between border-t border-[#687482]/25 pt-3 font-mono text-[10px] tracking-[0.12em] text-[#818C99]">
           <span>3 MODULES CONNECTED</span>
-          <span>DEMO MODE</span>
+          <span className="text-[#53C8FF]">GT3-SPEC · DEMO</span>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

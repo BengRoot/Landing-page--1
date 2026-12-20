@@ -15,17 +15,17 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const badgeClasses: Record<BadgeVariant, string> = {
-  default: 'bg-[#29231D] text-[#B9AC98] border-[#E6CFA8]/[0.12]',
-  violet: 'bg-[#E6CFA8]/[0.12] text-[#E6CFA8] border-[#E6CFA8]/[0.24]',
-  cyan: 'bg-[#D97706]/[0.12] text-[#E7A64F] border-[#D97706]/[0.25]',
-  success: 'bg-[#10B981]/14 text-[#10B981] border-[#10B981]/25',
-  warning: 'bg-[#F59E0B]/14 text-[#F59E0B] border-[#F59E0B]/25',
-  danger: 'bg-[#F43F5E]/14 text-[#F43F5E] border-[#F43F5E]/25',
-  demo: 'bg-[#E6CFA8]/[0.1] text-[#E6CFA8] border-[#E6CFA8]/[0.24] font-mono uppercase tracking-wider',
+  default: 'bg-[#202329] text-[#D8CCB9] border-[#747982]/30',
+  violet: 'bg-[#86B9D5]/12 text-[#86B9D5] border-[#86B9D5]/30',
+  cyan: 'bg-[#86B9D5]/12 text-[#86B9D5] border-[#86B9D5]/30',
+  success: 'bg-[#78B89A]/12 text-[#78B89A] border-[#78B89A]/30',
+  warning: 'bg-[#D9A96C]/14 text-[#D9A96C] border-[#D9A96C]/30',
+  danger: 'bg-[#C5B9A5]/14 text-[#D77C78] border-[#C5B9A5]/35',
+  demo: 'bg-[#202329] text-[#78B89A] border-[#78B89A]/30 font-mono uppercase tracking-wider',
 };
 
 /**
- * Compact status or metadata badge.
+ * Precision status & telemetry badge.
  */
 export function Badge({ variant = 'default', className, children, ...props }: BadgeProps) {
   return (

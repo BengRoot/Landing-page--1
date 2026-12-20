@@ -18,7 +18,7 @@ const STATUSES: { id: TaskStatus; label: string }[] = [
 ];
 
 /**
- * Create / Edit task modal with client-side validation.
+ * CARBON VELOCITY Create / Edit task modal with validation.
  */
 export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps) {
   const [title, setTitle] = useState(editingTask?.title ?? '');
@@ -54,8 +54,8 @@ export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps
     <Modal
       open={open}
       onClose={onClose}
-      title={editingTask ? 'Edit Task' : 'Create New Task'}
-      description="Organize studio deliverables with clear priority and ownership."
+      title={editingTask ? 'Edit Task' : 'Queue New Task'}
+      description="Assign priority, execution status, and ownership."
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <Input
@@ -82,7 +82,7 @@ export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps
           <div className="space-y-1.5">
             <label
               htmlFor="task-priority"
-              className="block text-xs font-medium text-[#94A3B8]"
+              className="block font-mono text-[11px] uppercase tracking-wider text-[#A5A7AC]"
             >
               Priority
             </label>
@@ -90,10 +90,10 @@ export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps
               id="task-priority"
               value={priority}
               onChange={(e) => setPriority(e.target.value as TaskPriority)}
-              className="w-full bg-[#151926] border border-[#1E2433] rounded-lg px-3 py-2 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#6366F1]"
+              className="w-full bg-[#202329] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
             >
               {PRIORITIES.map((p) => (
-                <option key={p} value={p} className="bg-[#10131C]">
+                <option key={p} value={p} className="bg-[#17191E]">
                   {p.charAt(0).toUpperCase() + p.slice(1)}
                 </option>
               ))}
@@ -101,17 +101,20 @@ export function TaskModal({ open, onClose, editingTask, onSave }: TaskModalProps
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="task-status" className="block text-xs font-medium text-[#94A3B8]">
+            <label
+              htmlFor="task-status"
+              className="block font-mono text-[11px] uppercase tracking-wider text-[#A5A7AC]"
+            >
               Status
             </label>
             <select
               id="task-status"
               value={status}
               onChange={(e) => setStatus(e.target.value as TaskStatus)}
-              className="w-full bg-[#151926] border border-[#1E2433] rounded-lg px-3 py-2 text-sm text-[#F8FAFC] focus:outline-none focus:border-[#6366F1]"
+              className="w-full bg-[#202329] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
             >
               {STATUSES.map((s) => (
-                <option key={s.id} value={s.id} className="bg-[#10131C]">
+                <option key={s.id} value={s.id} className="bg-[#17191E]">
                   {s.label}
                 </option>
               ))}

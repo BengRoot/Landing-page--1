@@ -4,6 +4,7 @@ import {
   Check,
   CheckSquare,
   Copy,
+  Download,
   History,
   PenLine,
   RefreshCw,
@@ -67,7 +68,8 @@ function loadHistory(): WriterHistoryItem[] {
 }
 
 /**
- * AI Writer workspace with structured controls, output preview, and generation history.
+ * CARBON VELOCITY Creative Engine — split-screen AI writing studio with tone calibration,
+ * export actions, and generation history.
  */
 export function WriterView() {
   const { recordWriterGeneration, addTask } = useWorkspace();
@@ -121,8 +123,8 @@ export function WriterView() {
       setHistory((prev) => [entry, ...prev.slice(0, 14)]);
       recordWriterGeneration(result.wordCount, result.title);
       pushToast({
-        title: 'Draft generated (Demo)',
-        description: `${result.wordCount} words ready in the preview canvas.`,
+        title: 'Draft compiled',
+        description: `${result.wordCount} words ready in the studio canvas.`,
         tone: 'success',
       });
     } catch {
@@ -163,6 +165,20 @@ export function WriterView() {
     }
   };
 
+  const handleExportMarkdown = () => {
+    if (!activeDraft) return;
+    const blob = new Blob([`# ${activeDraft.title}\n\n${activeDraft.content}`], {
+      type: 'text/markdown',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${activeDraft.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+    pushToast({ title: 'Draft exported', description: 'Markdown file downloaded.', tone: 'success' });
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 6 }}
@@ -170,25 +186,33 @@ export function WriterView() {
       transition={{ duration: 0.18, ease: 'easeOut' }}
       className="space-y-6"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-[#1E2433]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#747982]/22">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl font-semibold text-[#F8FAFC] font-display">AI Writer</h2>
-            <Badge variant="demo">Demo Simulation</Badge>
+          <div className="flex items-center gap-2.5">
+            <span className="h-2 w-2 rounded-full bg-[#C5B9A5]" />
+            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
+              Creative Engine
+            </h2>
+            <Badge variant="cyan">AI Writer</Badge>
           </div>
-          <p className="text-xs text-[#94A3B8] mt-1">
-            Compose structured briefs, client proposals, and specifications with tone control.
+          <p className="text-xs text-[#A5A7AC] mt-1">
+            Precision drafting studio for executive briefs, proposals, and technical specs.
           </p>
         </div>
+        {activeDraft && (
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#78B89A]">
+            ● Saved locally · {activeDraft.createdAt}
+          </span>
+        )}
       </div>
 
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-        {/* Left: Configuration & Prompt */}
+        {/* Left: Calibration Controls & History */}
         <Card padding="lg" className="xl:col-span-5 space-y-5">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <span className="block text-xs font-medium text-[#94A3B8] mb-2">
-                Content Type
+              <span className="block font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC] mb-2">
+                Format
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {CONTENT_TYPES.map((item) => (
@@ -199,8 +223,8 @@ export function WriterView() {
                     className={cn(
                       'px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer',
                       contentType === item.id
-                        ? 'bg-white text-[#090A0F] border-white'
-                        : 'bg-[#151926] text-[#94A3B8] border-[#1E2433] hover:text-[#F8FAFC]',
+                        ? 'bg-[#C5B9A5] text-[#F5F5F2] border-[#C5B9A5]'
+                        : 'bg-[#202329] text-[#D8CCB9] border-[#747982]/25 hover:border-[#747982]/50 hover:text-[#F5F5F2]',
                     )}
                   >
                     {item.label}
@@ -211,7 +235,9 @@ export function WriterView() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span className="block text-xs font-medium text-[#94A3B8] mb-2">Tone</span>
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC] mb-2">
+                  Tone Calibration
+                </span>
                 <div className="grid grid-cols-2 gap-1.5">
                   {TONES.map((item) => (
                     <button
@@ -221,8 +247,8 @@ export function WriterView() {
                       className={cn(
                         'px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer',
                         tone === item.id
-                          ? 'bg-white text-[#090A0F] border-white'
-                          : 'bg-[#151926] text-[#94A3B8] border-[#1E2433] hover:text-[#F8FAFC]',
+                          ? 'bg-[#86B9D5]/18 text-[#86B9D5] border-[#86B9D5]/60'
+                          : 'bg-[#202329] text-[#D8CCB9] border-[#747982]/25 hover:text-[#F5F5F2]',
                       )}
                     >
                       {item.label}
@@ -232,7 +258,9 @@ export function WriterView() {
               </div>
 
               <div>
-                <span className="block text-xs font-medium text-[#94A3B8] mb-2">Length</span>
+                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC] mb-2">
+                  Output Length
+                </span>
                 <div className="grid grid-cols-3 gap-1.5">
                   {LENGTHS.map((item) => (
                     <button
@@ -242,8 +270,8 @@ export function WriterView() {
                       className={cn(
                         'px-2 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer',
                         length === item.id
-                          ? 'bg-white text-[#090A0F] border-white'
-                          : 'bg-[#151926] text-[#94A3B8] border-[#1E2433] hover:text-[#F8FAFC]',
+                          ? 'bg-[#86B9D5]/18 text-[#86B9D5] border-[#86B9D5]/60'
+                          : 'bg-[#202329] text-[#D8CCB9] border-[#747982]/25 hover:text-[#F5F5F2]',
                       )}
                     >
                       {item.label}
@@ -254,8 +282,8 @@ export function WriterView() {
             </div>
 
             <Textarea
-              label="Prompt & Context"
-              placeholder="e.g., Q1 design system retainer for a fintech startup needing component audit and token architecture..."
+              label="Prompt & Objective"
+              placeholder="e.g., Q1 design system architecture brief for a high-frequency analytics platform..."
               value={prompt}
               onChange={(e) => {
                 setPrompt(e.target.value);
@@ -266,7 +294,7 @@ export function WriterView() {
             />
 
             <div className="flex items-center justify-between gap-3">
-              <span className="font-mono text-[11px] text-[#64748B]">
+              <span className="font-mono text-[11px] text-[#747982]">
                 {prompt.trim().length} chars
               </span>
               <Button
@@ -280,11 +308,11 @@ export function WriterView() {
           </form>
 
           {/* Generation History */}
-          <div className="pt-5 border-t border-[#1E2433]">
+          <div className="pt-5 border-t border-[#747982]/20">
             <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-1.5 text-xs font-semibold text-[#F8FAFC]">
-                <History className="h-3.5 w-3.5 text-[#94A3B8]" />
-                Generation History ({history.length})
+              <div className="flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider font-semibold text-[#D8CCB9]">
+                <History className="h-3.5 w-3.5 text-[#86B9D5]" />
+                History ({history.length})
               </div>
               {history.length > 0 && (
                 <button
@@ -293,7 +321,7 @@ export function WriterView() {
                     setHistory([]);
                     pushToast({ title: 'Writer history cleared', tone: 'info' });
                   }}
-                  className="inline-flex items-center gap-1 text-[11px] text-[#94A3B8] hover:text-[#FDA4AF] cursor-pointer"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#A5A7AC] hover:text-[#D77C78] cursor-pointer"
                 >
                   <Trash2 className="h-3 w-3" />
                   Clear
@@ -302,8 +330,8 @@ export function WriterView() {
             </div>
 
             {history.length === 0 ? (
-              <p className="text-xs text-[#64748B]">
-                Your generated drafts will appear here for quick restoration.
+              <p className="text-xs text-[#747982]">
+                Generated drafts are archived here for instant recall.
               </p>
             ) : (
               <div className="space-y-1.5 max-h-56 overflow-y-auto pr-1">
@@ -321,19 +349,19 @@ export function WriterView() {
                     className={cn(
                       'w-full text-left px-3 py-2 rounded-lg border transition-colors cursor-pointer',
                       activeDraft?.id === item.id
-                        ? 'bg-white border-white'
-                        : 'bg-[#151926] border-[#1E2433] hover:border-[#2E374D]',
+                        ? 'bg-[#202329] border-[#C5B9A5]/55'
+                        : 'bg-[#202329]/50 border-[#747982]/20 hover:border-[#747982]/45',
                     )}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-medium text-[#F8FAFC] truncate">
+                      <span className="text-xs font-medium text-[#F5F5F2] truncate">
                         {item.title}
                       </span>
-                      <span className="font-mono text-[10px] text-[#64748B] shrink-0">
+                      <span className="font-mono text-[10px] text-[#747982] shrink-0">
                         {item.createdAt}
                       </span>
                     </div>
-                    <p className="text-[11px] text-[#94A3B8] truncate mt-0.5">
+                    <p className="font-mono text-[10px] text-[#A5A7AC] truncate mt-0.5">
                       {item.tone} · {item.wordCount} words
                     </p>
                   </button>
@@ -344,14 +372,14 @@ export function WriterView() {
         </Card>
 
         {/* Right: Output Preview Canvas */}
-        <Card padding="lg" className="xl:col-span-7 min-h-[480px] flex flex-col">
-          <CardHeader className="pb-4 border-b border-[#1E2433]">
+        <Card padding="lg" className="xl:col-span-7 min-h-[520px] flex flex-col">
+          <CardHeader className="pb-4 border-b border-[#747982]/20">
             <div>
-              <CardTitle>Output Preview</CardTitle>
+              <CardTitle>Studio Output</CardTitle>
               <CardDescription>
                 {activeDraft
                   ? `${activeDraft.wordCount} words · ~${Math.max(1, Math.ceil(activeDraft.wordCount / 200))} min read`
-                  : 'Configure your parameters and generate a draft.'}
+                  : 'Calibrate parameters and execute draft generation.'}
               </CardDescription>
             </div>
 
@@ -362,7 +390,7 @@ export function WriterView() {
                   variant="secondary"
                   leftIcon={
                     copied ? (
-                      <Check className="h-3.5 w-3.5 text-[#10B981]" />
+                      <Check className="h-3.5 w-3.5 text-[#78B89A]" />
                     ) : (
                       <Copy className="h-3.5 w-3.5" />
                     )
@@ -370,6 +398,14 @@ export function WriterView() {
                   onClick={() => void handleCopy()}
                 >
                   {copied ? 'Copied' : 'Copy'}
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  leftIcon={<Download className="h-3.5 w-3.5" />}
+                  onClick={handleExportMarkdown}
+                >
+                  Export .md
                 </Button>
                 <Button
                   size="sm"
@@ -382,8 +418,8 @@ export function WriterView() {
                 </Button>
                 <Button
                   size="sm"
-                  variant="ghost"
-                  leftIcon={<CheckSquare className="h-3.5 w-3.5 text-[#818CF8]" />}
+                  variant="telemetry"
+                  leftIcon={<CheckSquare className="h-3.5 w-3.5" />}
                   onClick={() => {
                     addTask({
                       title: `Review draft: ${activeDraft.title}`,
@@ -415,23 +451,23 @@ export function WriterView() {
               <Skeleton className="h-24 w-full mt-4" />
             </div>
           ) : activeDraft ? (
-            <div className="flex-1 bg-[#090A0F] border border-[#1E2433] rounded-xl p-5 sm:p-6 overflow-y-auto">
-              <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#1E2433]">
-                <span className="font-mono text-[11px] text-[#64748B]">
-                  {activeDraft.contentType.replace('_', ' ').toUpperCase()}
+            <div className="flex-1 bg-[#101114] border border-[#747982]/25 rounded-xl p-5 sm:p-6 overflow-y-auto">
+              <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#747982]/20">
+                <span className="font-mono text-[11px] text-[#86B9D5]">
+                  {activeDraft.contentType.replace('_', ' ').toUpperCase()} · {activeDraft.tone.toUpperCase()}
                 </span>
-                <Badge variant="demo">Simulated Output</Badge>
+                <Badge variant="success">Compiled</Badge>
               </div>
-              <pre className="whitespace-pre-wrap font-sans text-sm text-[#CBD5E1] leading-relaxed">
+              <pre className="whitespace-pre-wrap font-sans text-sm text-[#D8CCB9] leading-relaxed">
                 {activeDraft.content}
               </pre>
             </div>
           ) : (
             <EmptyState
               className="flex-1"
-              icon={<PenLine className="h-5 w-5" />}
-              title="No draft generated yet"
-              description="Choose a content type, set your tone, and describe your objective on the left to generate a structured draft."
+              icon={<PenLine className="h-5 w-5 text-[#C5B9A5]" />}
+              title="Studio Canvas Standby"
+              description="Choose a format, calibrate tone and length, and describe your objective to compile a structured draft."
             />
           )}
         </Card>

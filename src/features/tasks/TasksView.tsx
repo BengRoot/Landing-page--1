@@ -30,15 +30,16 @@ const PRIORITY_BADGE: Record<TaskPriority, BadgeVariant> = {
   low: 'default',
 };
 
-const STATUS_COLUMNS: { id: TaskStatus; label: string }[] = [
-  { id: 'backlog', label: 'Backlog' },
-  { id: 'in_progress', label: 'In Progress' },
-  { id: 'in_review', label: 'In Review' },
-  { id: 'done', label: 'Done' },
+const STATUS_COLUMNS: { id: TaskStatus; label: string; accent: string }[] = [
+  { id: 'backlog', label: 'Backlog', accent: '#747982' },
+  { id: 'in_progress', label: 'In Progress', accent: '#86B9D5' },
+  { id: 'in_review', label: 'In Review', accent: '#C5B9A5' },
+  { id: 'done', label: 'Done', accent: '#78B89A' },
 ];
 
 /**
- * Smart Task Manager with List/Board views, search, filters, and completion tracking.
+ * CARBON VELOCITY Execution System — Smart Task Manager with List/Board views, search,
+ * filters, and completion tracking.
  */
 export function TasksView() {
   const { tasks, addTask, updateTask, deleteTask, toggleTaskDone } = useWorkspace();
@@ -99,25 +100,28 @@ export function TasksView() {
       transition={{ duration: 0.18, ease: 'easeOut' }}
       className="space-y-6"
     >
-      {/* Header + Completion Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#1E2433]">
+      {/* Header + Execution Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#747982]/22">
         <div>
-          <h2 className="text-xl font-semibold text-[#F8FAFC] font-display">
-            Smart Task Manager
-          </h2>
-          <p className="text-xs text-[#94A3B8] mt-1">
-            Track studio deliverables by priority, due date, and workflow status.
+          <div className="flex items-center gap-2.5">
+            <span className="h-2 w-2 rounded-full bg-[#C5B9A5]" />
+            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
+              Execution System
+            </h2>
+          </div>
+          <p className="text-xs text-[#A5A7AC] mt-1">
+            Track deliverables by priority, due date, and operational status.
           </p>
         </div>
 
         <div className="flex items-center gap-3">
-          <div className="hidden sm:flex items-center gap-2.5 bg-[#10131C] border border-[#1E2433] rounded-lg px-3 py-1.5">
-            <span className="text-xs text-[#94A3B8] tabular-nums">
-              {completedCount}/{tasks.length} done ({completionPct}%)
+          <div className="hidden sm:flex items-center gap-2.5 bg-[#17191E] border border-[#747982]/30 rounded-lg px-3 py-1.5">
+            <span className="font-mono text-xs text-[#D8CCB9] tabular-nums">
+              {completedCount}/{tasks.length} ({completionPct}%)
             </span>
-            <div className="w-20 h-1.5 rounded-full bg-[#1E2433] overflow-hidden">
+            <div className="w-20 h-1.5 rounded-full bg-[#202329] overflow-hidden">
               <div
-                className="h-full bg-[#6366F1] transition-all duration-300"
+                className="h-full bg-[#78B89A] transition-all duration-300"
                 style={{ width: `${completionPct}%` }}
               />
             </div>
@@ -137,14 +141,14 @@ export function TasksView() {
       <Card padding="sm" className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5 flex-1">
           <div className="relative flex-1 min-w-[200px] max-w-xs">
-            <Search className="h-3.5 w-3.5 text-[#64748B] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="h-3.5 w-3.5 text-[#747982] absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search tasks or tags..."
               aria-label="Search tasks"
-              className="w-full bg-[#090A0F] border border-[#1E2433] rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#6366F1]"
+              className="w-full bg-[#101114] border border-[#747982]/25 rounded-lg pl-8 pr-3 py-1.5 text-xs text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none focus:border-[#C5B9A5]"
             />
           </div>
 
@@ -152,7 +156,7 @@ export function TasksView() {
             aria-label="Filter by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | TaskStatus)}
-            className="bg-[#090A0F] border border-[#1E2433] rounded-lg px-2.5 py-1.5 text-xs text-[#F8FAFC] focus:outline-none focus:border-[#6366F1]"
+            className="bg-[#101114] border border-[#747982]/25 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
           >
             <option value="all">All Statuses</option>
             {STATUS_COLUMNS.map((s) => (
@@ -168,7 +172,7 @@ export function TasksView() {
             onChange={(e) =>
               setPriorityFilter(e.target.value as 'all' | TaskPriority)
             }
-            className="bg-[#090A0F] border border-[#1E2433] rounded-lg px-2.5 py-1.5 text-xs text-[#F8FAFC] focus:outline-none focus:border-[#6366F1]"
+            className="bg-[#101114] border border-[#747982]/25 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -178,15 +182,15 @@ export function TasksView() {
           </select>
         </div>
 
-        <div className="flex items-center gap-1 bg-[#090A0F] border border-[#1E2433] rounded-lg p-1 self-start lg:self-auto">
+        <div className="flex items-center gap-1 bg-[#101114] border border-[#747982]/25 rounded-lg p-1 self-start lg:self-auto">
           <button
             type="button"
             onClick={() => setViewMode('list')}
             className={cn(
               'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
               viewMode === 'list'
-                ? 'bg-white text-[#090A0F]'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]',
+                ? 'bg-[#C5B9A5] text-[#F5F5F2]'
+                : 'text-[#A5A7AC] hover:text-[#F5F5F2]',
             )}
           >
             <List className="h-3.5 w-3.5" />
@@ -198,8 +202,8 @@ export function TasksView() {
             className={cn(
               'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
               viewMode === 'board'
-                ? 'bg-white text-[#090A0F]'
-                : 'text-[#94A3B8] hover:text-[#F8FAFC]',
+                ? 'bg-[#C5B9A5] text-[#F5F5F2]'
+                : 'text-[#A5A7AC] hover:text-[#F5F5F2]',
             )}
           >
             <Columns3 className="h-3.5 w-3.5" />
@@ -211,7 +215,7 @@ export function TasksView() {
       {/* Content */}
       {filteredTasks.length === 0 ? (
         <EmptyState
-          icon={<CheckCircle2 className="h-5 w-5" />}
+          icon={<CheckCircle2 className="h-5 w-5 text-[#78B89A]" />}
           title="No matching tasks"
           description="Adjust your search or filters, or create a new task to populate your queue."
           action={
@@ -235,13 +239,13 @@ export function TasksView() {
         />
       ) : viewMode === 'list' ? (
         <Card padding="none" className="overflow-hidden">
-          <div className="divide-y divide-[#1E2433]">
+          <div className="divide-y divide-[#747982]/15">
             {filteredTasks.map((task) => {
               const isDone = task.status === 'done';
               return (
                 <div
                   key={task.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 hover:bg-[#151926] transition-colors"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 hover:bg-[#202329]/70 transition-colors"
                 >
                   <div className="flex items-start gap-3 min-w-0">
                     <button
@@ -255,10 +259,10 @@ export function TasksView() {
                         });
                       }}
                       aria-label={isDone ? 'Reopen task' : 'Complete task'}
-                      className="mt-0.5 text-[#64748B] hover:text-[#818CF8] cursor-pointer shrink-0"
+                      className="mt-0.5 text-[#747982] hover:text-[#78B89A] cursor-pointer shrink-0"
                     >
                       {isDone ? (
-                        <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
+                        <CheckCircle2 className="h-4 w-4 text-[#78B89A]" />
                       ) : (
                         <Circle className="h-4 w-4" />
                       )}
@@ -268,13 +272,13 @@ export function TasksView() {
                       <p
                         className={cn(
                           'text-sm font-medium truncate',
-                          isDone ? 'line-through text-[#64748B]' : 'text-[#F8FAFC]',
+                          isDone ? 'line-through text-[#747982]' : 'text-[#F5F5F2]',
                         )}
                       >
                         {task.title}
                       </p>
                       {task.description && (
-                        <p className="text-xs text-[#94A3B8] truncate mt-0.5">
+                        <p className="text-xs text-[#A5A7AC] truncate mt-0.5">
                           {task.description}
                         </p>
                       )}
@@ -284,7 +288,7 @@ export function TasksView() {
                   <div className="flex flex-wrap items-center gap-2 sm:shrink-0 pl-7 sm:pl-0">
                     <Badge variant={PRIORITY_BADGE[task.priority]}>{task.priority}</Badge>
                     <Badge variant="default">{task.tag}</Badge>
-                    <span className="font-mono text-[11px] text-[#64748B] px-1">
+                    <span className="font-mono text-[11px] text-[#747982] px-1">
                       {task.dueDate}
                     </span>
 
@@ -295,10 +299,10 @@ export function TasksView() {
                         updateTask(task.id, { status: e.target.value as TaskStatus });
                         pushToast({ title: 'Status updated', tone: 'info' });
                       }}
-                      className="bg-[#151926] border border-[#1E2433] rounded-md px-2 py-1 text-[11px] text-[#94A3B8] focus:outline-none focus:border-[#6366F1]"
+                      className="bg-[#202329] border border-[#747982]/30 rounded-md px-2 py-1 text-[11px] text-[#D8CCB9] focus:outline-none focus:border-[#C5B9A5]"
                     >
                       {STATUS_COLUMNS.map((s) => (
-                        <option key={s.id} value={s.id} className="bg-[#10131C]">
+                        <option key={s.id} value={s.id} className="bg-[#17191E]">
                           {s.label}
                         </option>
                       ))}
@@ -308,7 +312,7 @@ export function TasksView() {
                       type="button"
                       onClick={() => openEdit(task)}
                       aria-label={`Edit ${task.title}`}
-                      className="p-1.5 rounded-md text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#151926] cursor-pointer"
+                      className="p-1.5 rounded-md text-[#A5A7AC] hover:text-[#F5F5F2] hover:bg-[#292D34] cursor-pointer"
                     >
                       <Pencil className="h-3.5 w-3.5" />
                     </button>
@@ -319,7 +323,7 @@ export function TasksView() {
                         pushToast({ title: 'Task deleted', tone: 'info' });
                       }}
                       aria-label={`Delete ${task.title}`}
-                      className="p-1.5 rounded-md text-[#94A3B8] hover:text-[#FDA4AF] hover:bg-[#F43F5E]/10 cursor-pointer"
+                      className="p-1.5 rounded-md text-[#A5A7AC] hover:text-[#D77C78] hover:bg-[#C5B9A5]/12 cursor-pointer"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -334,32 +338,40 @@ export function TasksView() {
           {STATUS_COLUMNS.map((col) => {
             const colTasks = filteredTasks.filter((t) => t.status === col.id);
             return (
-              <Card key={col.id} padding="sm" className="bg-[#10131C] space-y-2.5">
-                <div className="flex items-center justify-between px-1 py-1">
-                  <span className="text-xs font-semibold text-[#F8FAFC]">{col.label}</span>
-                  <span className="font-mono text-[11px] text-[#64748B]">
+              <Card key={col.id} padding="sm" className="bg-[#17191E] space-y-2.5">
+                <div className="flex items-center justify-between px-1 py-1 border-b border-[#747982]/20 pb-2">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: col.accent }}
+                    />
+                    <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#F5F5F2]">
+                      {col.label}
+                    </span>
+                  </div>
+                  <span className="font-mono text-[11px] text-[#A5A7AC]">
                     {colTasks.length}
                   </span>
                 </div>
 
                 {colTasks.length === 0 ? (
-                  <p className="text-[11px] text-[#64748B] text-center py-6 border border-dashed border-[#1E2433] rounded-lg">
-                    No tasks
+                  <p className="text-[11px] text-[#747982] text-center py-6 border border-dashed border-[#747982]/25 rounded-lg">
+                    Empty lane
                   </p>
                 ) : (
                   <div className="space-y-2">
                     {colTasks.map((task) => (
                       <div
                         key={task.id}
-                        className="p-3 rounded-lg bg-[#151926] border border-[#1E2433] space-y-2"
+                        className="p-3 rounded-lg bg-[#202329] border border-[#747982]/25 hover:border-[#747982]/45 transition-colors space-y-2.5"
                       >
                         <div className="flex items-start justify-between gap-2">
                           <p
                             className={cn(
                               'text-xs font-medium leading-snug',
                               task.status === 'done'
-                                ? 'line-through text-[#64748B]'
-                                : 'text-[#F8FAFC]',
+                                ? 'line-through text-[#747982]'
+                                : 'text-[#F5F5F2]',
                             )}
                           >
                             {task.title}
@@ -368,7 +380,7 @@ export function TasksView() {
                             type="button"
                             onClick={() => openEdit(task)}
                             aria-label={`Edit ${task.title}`}
-                            className="text-[#64748B] hover:text-[#F8FAFC] cursor-pointer shrink-0"
+                            className="text-[#A5A7AC] hover:text-[#F5F5F2] cursor-pointer shrink-0"
                           >
                             <Pencil className="h-3 w-3" />
                           </button>
@@ -378,7 +390,7 @@ export function TasksView() {
                           <Badge variant={PRIORITY_BADGE[task.priority]}>
                             {task.priority}
                           </Badge>
-                          <span className="font-mono text-[10px] text-[#64748B]">
+                          <span className="font-mono text-[10px] text-[#A5A7AC]">
                             {task.dueDate}
                           </span>
                         </div>

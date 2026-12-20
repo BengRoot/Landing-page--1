@@ -1,6 +1,13 @@
 import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { BarChart3, CheckCircle2, FileText, PenLine, RotateCcw } from 'lucide-react';
+import {
+  BarChart3,
+  CheckCircle2,
+  Download,
+  FileText,
+  PenLine,
+  RotateCcw,
+} from 'lucide-react';
 import {
   Area,
   AreaChart,
@@ -22,6 +29,7 @@ import {
   CardHeader,
   CardTitle,
   EmptyState,
+  useToast,
 } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import {
@@ -31,30 +39,32 @@ import {
 } from './data/analyticsData';
 
 const DATE_RANGES: { id: DateRangeKey; label: string }[] = [
-  { id: '7d', label: 'Last 7 Days' },
-  { id: '30d', label: 'Last 30 Days' },
-  { id: '90d', label: 'Last 90 Days' },
+  { id: '7d', label: '7D' },
+  { id: '30d', label: '30D' },
+  { id: '90d', label: '90D' },
 ];
 
 const STREAM_FILTERS: { id: StreamFilter; label: string }[] = [
-  { id: 'all', label: 'All Activity' },
+  { id: 'all', label: 'All Telemetry' },
   { id: 'writer', label: 'AI Writer' },
   { id: 'documents', label: 'Documents' },
   { id: 'tasks', label: 'Tasks' },
 ];
 
 const PRIORITY_COLORS: Record<string, string> = {
-  Urgent: '#F43F5E',
-  High: '#F59E0B',
-  Medium: '#818CF8',
-  Low: '#22D3EE',
+  Urgent: '#C5B9A5',
+  High: '#D9A96C',
+  Medium: '#86B9D5',
+  Low: '#78B89A',
 };
 
 /**
- * Workspace Analytics module combining live task telemetry with demo historical charts.
+ * CARBON VELOCITY Racing Telemetry Experience — precision charts, comparative analytics,
+ * and report export backed by live workspace state.
  */
 export function AnalyticsView() {
   const { tasks, stats } = useWorkspace();
+  const { pushToast } = useToast();
   const [range, setRange] = useState<DateRangeKey>('7d');
   const [stream, setStream] = useState<StreamFilter>('all');
   const [simulateEmpty, setSimulateEmpty] = useState(false);
@@ -89,6 +99,21 @@ export function AnalyticsView() {
     setSimulateEmpty(false);
   };
 
+  const handleExportCsv = () => {
+    const header = 'Period,AI Drafts,Docs Analyzed,Tasks Done\n';
+    const rows = series
+      .map((row) => `${row.label},${row.drafts},${row.documents},${row.tasksDone}`)
+      .join('\n');
+    const blob = new Blob([header + rows], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `nexa-telemetry-${range}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    pushToast({ title: 'Telemetry exported', description: `nexa-telemetry-${range}.csv`, tone: 'success' });
+  };
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 6 }}
@@ -96,20 +121,23 @@ export function AnalyticsView() {
       transition={{ duration: 0.18, ease: 'easeOut' }}
       className="space-y-6"
     >
-      {/* Header & Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#1E2433]">
+      {/* Header & Telemetry Controls */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#747982]/22">
         <div>
-          <div className="flex items-center gap-2">
-            <h2 className="text-xl font-semibold text-[#F8FAFC] font-display">Analytics</h2>
-            <Badge variant="demo">Demo Telemetry</Badge>
+          <div className="flex items-center gap-2.5">
+            <span className="h-2 w-2 rounded-full bg-[#C5B9A5]" />
+            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
+              Racing Telemetry
+            </h2>
+            <Badge variant="demo">Live + Historical</Badge>
           </div>
-          <p className="text-xs text-[#94A3B8] mt-1">
-            Workspace velocity, content generation trends, and live task completion stats.
+          <p className="text-xs text-[#A5A7AC] mt-1">
+            Workspace velocity curves, AI throughput, and live task execution telemetry.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-[#10131C] border border-[#1E2433] rounded-lg p-1">
+          <div className="flex items-center gap-1 bg-[#17191E] border border-[#747982]/30 rounded-lg p-1">
             {DATE_RANGES.map((item) => (
               <button
                 key={item.id}
@@ -119,10 +147,10 @@ export function AnalyticsView() {
                   setSimulateEmpty(false);
                 }}
                 className={cn(
-                  'px-2.5 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer',
+                  'px-2.5 py-1 rounded-md font-mono text-xs font-medium transition-colors cursor-pointer',
                   range === item.id && !simulateEmpty
-                    ? 'bg-white text-[#090A0F]'
-                    : 'text-[#94A3B8] hover:text-[#F8FAFC]',
+                    ? 'bg-[#C5B9A5] text-[#F5F5F2]'
+                    : 'text-[#A5A7AC] hover:text-[#F5F5F2]',
                 )}
               >
                 {item.label}
@@ -137,10 +165,10 @@ export function AnalyticsView() {
               setStream(e.target.value as StreamFilter);
               setSimulateEmpty(false);
             }}
-            className="bg-[#10131C] border border-[#1E2433] rounded-lg px-2.5 py-1.5 text-xs text-[#F8FAFC] focus:outline-none focus:border-[#6366F1]"
+            className="bg-[#17191E] border border-[#747982]/30 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#C5B9A5]"
           >
             {STREAM_FILTERS.map((f) => (
-              <option key={f.id} value={f.id} className="bg-[#10131C]">
+              <option key={f.id} value={f.id} className="bg-[#17191E]">
                 {f.label}
               </option>
             ))}
@@ -148,51 +176,67 @@ export function AnalyticsView() {
 
           <Button
             size="sm"
+            variant="secondary"
+            leftIcon={<Download className="h-3.5 w-3.5" />}
+            disabled={series.length === 0}
+            onClick={handleExportCsv}
+          >
+            Export CSV
+          </Button>
+
+          <Button
+            size="sm"
             variant="ghost"
             onClick={() => setSimulateEmpty((v) => !v)}
           >
-            {simulateEmpty ? 'Restore Data' : 'Preview Empty State'}
+            {simulateEmpty ? 'Restore Data' : 'Empty State'}
           </Button>
         </div>
       </div>
 
-      {/* Summary Strip */}
+      {/* Telemetry Readout Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#94A3B8]">Task Completion Rate (Live)</span>
-            <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
+              Execution Rate (Live)
+            </span>
+            <CheckCircle2 className="h-4 w-4 text-[#78B89A]" />
           </div>
-          <p className="text-2xl font-semibold text-[#F8FAFC] font-display tabular-nums mt-2">
+          <p className="text-3xl font-bold text-[#F5F5F2] font-display tabular-nums mt-2">
             {taskStatusSummary.rate}%
           </p>
-          <p className="text-[11px] text-[#64748B] mt-1 tabular-nums">
+          <p className="font-mono text-[11px] text-[#A5A7AC] mt-1 tabular-nums">
             {taskStatusSummary.done} of {taskStatusSummary.total} tasks completed
           </p>
         </Card>
 
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#94A3B8]">Total Drafts (Demo)</span>
-            <PenLine className="h-4 w-4 text-[#818CF8]" />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
+              AI Drafts Compiled
+            </span>
+            <PenLine className="h-4 w-4 text-[#C5B9A5]" />
           </div>
-          <p className="text-2xl font-semibold text-[#F8FAFC] font-display tabular-nums mt-2">
+          <p className="text-3xl font-bold text-[#F5F5F2] font-display tabular-nums mt-2">
             {stats.draftsCount}
           </p>
-          <p className="text-[11px] text-[#64748B] mt-1 tabular-nums">
+          <p className="font-mono text-[11px] text-[#A5A7AC] mt-1 tabular-nums">
             {stats.wordsGenerated.toLocaleString()} words generated
           </p>
         </Card>
 
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <span className="text-xs text-[#94A3B8]">Docs Processed (Demo)</span>
-            <FileText className="h-4 w-4 text-[#22D3EE]" />
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
+              Docs Indexed
+            </span>
+            <FileText className="h-4 w-4 text-[#86B9D5]" />
           </div>
-          <p className="text-2xl font-semibold text-[#F8FAFC] font-display tabular-nums mt-2">
+          <p className="text-3xl font-bold text-[#F5F5F2] font-display tabular-nums mt-2">
             {stats.docsAnalyzed}
           </p>
-          <p className="text-[11px] text-[#64748B] mt-1">
+          <p className="font-mono text-[11px] text-[#A5A7AC] mt-1">
             Summaries & action items extracted
           </p>
         </Card>
@@ -200,8 +244,8 @@ export function AnalyticsView() {
 
       {series.length === 0 ? (
         <EmptyState
-          icon={<BarChart3 className="h-5 w-5" />}
-          title="No analytics data for this filter"
+          icon={<BarChart3 className="h-5 w-5 text-[#C5B9A5]" />}
+          title="No telemetry for this filter"
           description="No workspace events matched your selected date range or stream filter."
           action={
             <Button
@@ -216,52 +260,52 @@ export function AnalyticsView() {
         />
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">
-          {/* Activity Over Time */}
+          {/* Performance Telemetry Curve */}
           <Card padding="lg" className="xl:col-span-7">
             <CardHeader>
               <div>
-                <CardTitle>Workspace Activity Trend</CardTitle>
+                <CardTitle>Velocity Telemetry Curve</CardTitle>
                 <CardDescription>
-                  Drafts, document runs, and completed tasks ({range.toUpperCase()} demo series)
+                  AI drafts, document runs, and completed tasks ({range.toUpperCase()} window)
                 </CardDescription>
               </div>
-              <Badge variant="demo">Simulated</Badge>
+              <Badge variant="cyan">Telemetry</Badge>
             </CardHeader>
 
             <div className="h-72 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={series} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                   <defs>
-                    <linearGradient id="vellumViolet" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#6366F1" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#6366F1" stopOpacity={0} />
+                    <linearGradient id="cvRacingRed" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#C5B9A5" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#C5B9A5" stopOpacity={0} />
                     </linearGradient>
-                    <linearGradient id="vellumCyan" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#22D3EE" stopOpacity={0.28} />
-                      <stop offset="95%" stopColor="#22D3EE" stopOpacity={0} />
+                    <linearGradient id="cvTelemetryBlue" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#86B9D5" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#86B9D5" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                  <CartesianGrid stroke="rgba(104,116,130,0.14)" vertical={false} />
                   <XAxis
                     dataKey="label"
-                    stroke="#64748B"
+                    stroke="#A5A7AC"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
-                    stroke="#64748B"
+                    stroke="#A5A7AC"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#10131C',
-                      border: '1px solid #2E374D',
+                      backgroundColor: '#17191E',
+                      border: '1px solid rgba(104,116,130,0.4)',
                       borderRadius: '8px',
                       fontSize: '12px',
-                      color: '#F8FAFC',
+                      color: '#F5F5F2',
                     }}
                   />
                   {(stream === 'all' || stream === 'writer') && (
@@ -269,10 +313,10 @@ export function AnalyticsView() {
                       type="monotone"
                       dataKey="drafts"
                       name="AI Drafts"
-                      stroke="#6366F1"
+                      stroke="#C5B9A5"
                       strokeWidth={2}
                       fillOpacity={1}
-                      fill="url(#vellumViolet)"
+                      fill="url(#cvRacingRed)"
                     />
                   )}
                   {(stream === 'all' || stream === 'documents') && (
@@ -280,10 +324,10 @@ export function AnalyticsView() {
                       type="monotone"
                       dataKey="documents"
                       name="Docs Analyzed"
-                      stroke="#22D3EE"
+                      stroke="#86B9D5"
                       strokeWidth={2}
                       fillOpacity={1}
-                      fill="url(#vellumCyan)"
+                      fill="url(#cvTelemetryBlue)"
                     />
                   )}
                   {(stream === 'all' || stream === 'tasks') && (
@@ -291,7 +335,7 @@ export function AnalyticsView() {
                       type="monotone"
                       dataKey="tasksDone"
                       name="Tasks Done"
-                      stroke="#10B981"
+                      stroke="#78B89A"
                       strokeWidth={2}
                       fillOpacity={0}
                     />
@@ -305,9 +349,9 @@ export function AnalyticsView() {
           <Card padding="lg" className="xl:col-span-5">
             <CardHeader>
               <div>
-                <CardTitle>Live Task Priority Mix</CardTitle>
+                <CardTitle>Priority Load Distribution</CardTitle>
                 <CardDescription>
-                  Computed directly from your Smart Task Manager queue
+                  Computed directly from your active Execution System queue
                 </CardDescription>
               </div>
               <Badge variant="success">Live State</Badge>
@@ -319,36 +363,36 @@ export function AnalyticsView() {
                   data={priorityData}
                   margin={{ top: 8, right: 12, left: -16, bottom: 0 }}
                 >
-                  <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                  <CartesianGrid stroke="rgba(104,116,130,0.14)" vertical={false} />
                   <XAxis
                     dataKey="name"
-                    stroke="#64748B"
+                    stroke="#A5A7AC"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
-                    stroke="#64748B"
+                    stroke="#A5A7AC"
                     fontSize={11}
                     allowDecimals={false}
                     tickLine={false}
                     axisLine={false}
                   />
                   <Tooltip
-                    cursor={{ fill: 'rgba(255,255,255,0.04)' }}
+                    cursor={{ fill: 'rgba(104,116,130,0.08)' }}
                     contentStyle={{
-                      backgroundColor: '#10131C',
-                      border: '1px solid #2E374D',
+                      backgroundColor: '#17191E',
+                      border: '1px solid rgba(104,116,130,0.4)',
                       borderRadius: '8px',
                       fontSize: '12px',
-                      color: '#F8FAFC',
+                      color: '#F5F5F2',
                     }}
                   />
                   <Bar dataKey="count" name="Tasks" radius={[6, 6, 0, 0]}>
                     {priorityData.map((entry) => (
                       <Cell
                         key={entry.name}
-                        fill={PRIORITY_COLORS[entry.name] ?? '#6366F1'}
+                        fill={PRIORITY_COLORS[entry.name] ?? '#86B9D5'}
                       />
                     ))}
                   </Bar>

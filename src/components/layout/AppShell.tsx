@@ -7,7 +7,7 @@ import { Sidebar } from './Sidebar';
 import { Topbar } from './Topbar';
 
 /**
- * Primary application shell combining desktop rail, mobile drawer, topbar, and global Ctrl/Cmd+K.
+ * CARBON VELOCITY primary application shell combining obsidian sidebar, mobile drawer, topbar, and Ctrl/Cmd+K.
  */
 export function AppShell({ children }: { children: ReactNode }) {
   const { compactDensity } = useWorkspace();
@@ -27,7 +27,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="app-canvas flex min-h-screen text-[#F8FAFC]">
+    <div className="app-canvas flex min-h-screen text-[#F5F5F2]">
       <Sidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
@@ -41,7 +41,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         />
         <main
           className={cn(
-            'flex-1 w-full max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8',
+            'flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8',
             compactDensity ? 'py-4' : 'py-6 sm:py-8',
           )}
         >

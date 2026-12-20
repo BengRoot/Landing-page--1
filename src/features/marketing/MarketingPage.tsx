@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import type { NavRoute } from '@/app/workspaceTypes';
 import { Button, VellumLogo } from '@/components/ui';
@@ -16,192 +16,330 @@ interface MarketingPageProps {
   onLaunchApp: (route?: NavRoute) => void;
 }
 
+const HEADLINE_PRIMARY = ['Engineered', 'for', 'clarity.'];
+const HEADLINE_SECONDARY = ['Built', 'for', 'execution.'];
+
 /**
- * Luxury performance marketing experience for Nexa.
+ * Luxury performance marketing experience for Nexa with cinematic motion choreography.
  */
 export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <div className="min-h-screen bg-[#090A0F] text-[#F8FAFC]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#090B0F] text-[#F0F2F4]">
+      {/* Controlled ambient telemetry light */}
+      {!shouldReduceMotion && (
+        <motion.div
+          aria-hidden="true"
+          animate={{ opacity: [0.55, 0.85, 0.55], y: [0, 12, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none fixed inset-x-0 top-0 h-[540px] bg-[radial-gradient(ellipse_65%_50%_at_22%_0%,rgba(255,59,48,0.09),transparent_65%),radial-gradient(ellipse_55%_45%_at_80%_5%,rgba(83,200,255,0.07),transparent_60%)]"
+        />
+      )}
+
       <MarketingNavbar onLaunchApp={() => onLaunchApp('dashboard')} />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-8">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
         {/* Asymmetric Cinematic Hero */}
         <section className="pt-14 sm:pt-20 pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, ease: 'easeOut' }}
-              className="lg:col-span-7 space-y-7"
-            >
+            <div className="lg:col-span-7 space-y-7">
               <div className="flex items-center gap-3">
-                <span className="h-px w-8 bg-[#6366F1]" />
-                <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#94A3B8]">
+                <motion.span
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-[2px] w-8 origin-left bg-[#FF3B30]"
+                />
+                <motion.span
+                  initial={{ opacity: 0, x: -8 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.35, delay: 0.12 }}
+                  className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#B8C0CA]"
+                >
                   Nexa // Operations Architecture
-                </span>
+                </motion.span>
               </div>
 
-              <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-semibold text-[#F8FAFC] font-display tracking-[-0.03em] leading-[1.03]">
-                Engineered for clarity.{' '}
-                <span className="text-[#94A3B8]">Built for execution.</span>
+              {/* Word-by-word masked headline reveal */}
+              <h1 className="text-4xl sm:text-6xl lg:text-[64px] font-bold text-[#F0F2F4] font-display tracking-[-0.03em] leading-[1.03]">
+                <span className="inline-flex flex-wrap gap-x-[0.26em]">
+                  {HEADLINE_PRIMARY.map((word, idx) => (
+                    <span key={word} className="inline-block overflow-hidden">
+                      <motion.span
+                        initial={{ y: '105%', opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{
+                          duration: 0.45,
+                          delay: 0.08 + idx * 0.07,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="inline-block"
+                      >
+                        {word}
+                      </motion.span>
+                    </span>
+                  ))}
+                </span>{' '}
+                <span className="inline-flex flex-wrap gap-x-[0.26em] text-[#818C99]">
+                  {HEADLINE_SECONDARY.map((word, idx) => (
+                    <span key={word} className="inline-block overflow-hidden">
+                      <motion.span
+                        initial={{ y: '105%', opacity: 0 }}
+                        animate={{ y: 0, opacity: 1 }}
+                        transition={{
+                          duration: 0.45,
+                          delay: 0.28 + idx * 0.07,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
+                        className="inline-block"
+                      >
+                        {word}
+                      </motion.span>
+                    </span>
+                  ))}
+                </span>
               </h1>
 
-              <p className="text-base sm:text-lg text-[#94A3B8] max-w-xl leading-relaxed">
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                className="text-base sm:text-lg text-[#B8C0CA] max-w-xl leading-relaxed"
+              >
                 A precision-crafted AI operations workspace for studios, founders, and
                 consultants. Briefs inform tasks, tasks inform writing, and every action
                 feeds live operational telemetry.
-              </p>
+              </motion.p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Button
-                  size="lg"
-                  rightIcon={<ArrowRight className="h-4 w-4" />}
-                  onClick={() => onLaunchApp('dashboard')}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: 0.52, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-wrap items-center gap-3 pt-2"
+              >
+                <motion.div
+                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                  transition={{ type: 'spring', stiffness: 450, damping: 28 }}
                 >
-                  Explore Live Workspace
-                </Button>
-                <a
+                  <Button
+                    size="lg"
+                    rightIcon={<ArrowRight className="h-4 w-4" />}
+                    onClick={() => onLaunchApp('dashboard')}
+                  >
+                    Explore Live Workspace
+                  </Button>
+                </motion.div>
+                <motion.a
                   href="#features"
-                  className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium rounded bg-[#10131C] text-[#F8FAFC] hover:bg-[#151926] border border-[#1E2433] hover:border-[#2E374D] transition-colors"
+                  whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+                  transition={{ type: 'spring', stiffness: 450, damping: 28 }}
+                  className="inline-flex items-center justify-center h-11 px-6 text-sm font-medium rounded-xl bg-[#10141A] text-[#F0F2F4] hover:bg-[#191F27] border border-[#687482]/35 hover:border-[#687482]/60 transition-colors"
                 >
                   System Architecture
-                </a>
-              </div>
-            </motion.div>
+                </motion.a>
+              </motion.div>
+            </div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.96 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, ease: 'easeOut', delay: 0.08 }}
+              initial={{ opacity: 0, scale: 0.96, y: 12 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5"
             >
               <PrecisionCoreVisual />
             </motion.div>
           </div>
 
-          {/* Minimal Scroll Indicator */}
+          {/* Sophisticated Scroll Indicator */}
           <div className="mt-14 flex flex-col items-center gap-2 select-none">
-            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#64748B]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.26em] text-[#818C99]">
               Scroll
             </span>
-            <motion.div
-              className="w-px h-8 bg-gradient-to-b from-[#6366F1] to-transparent"
-              animate={{ opacity: [0.35, 1, 0.35] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-            />
+            <div className="relative h-9 w-px overflow-hidden bg-[#687482]/25">
+              {!shouldReduceMotion && (
+                <motion.div
+                  className="absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-[#FF3B30] to-[#53C8FF]"
+                  animate={{ y: ['-100%', '225%'] }}
+                  transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+                />
+              )}
+            </div>
           </div>
 
           {/* Elevated Product Preview */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
           >
             <HeroPreview onLaunchModule={(route) => onLaunchApp(route)} />
           </motion.div>
         </section>
 
-        {/* Architecture / Features Matrix (Hairline-divided, not rounded cards) */}
-        <section id="features" className="py-24 border-t border-[#1E2433]">
+        {/* Animated Section Divider */}
+        <motion.div
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true, amount: 0.5 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="h-px origin-left bg-gradient-to-r from-[#FF3B30]/60 via-[#687482]/35 to-transparent"
+        />
+
+        {/* Architecture / Features Matrix */}
+        <section id="features" className="py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-14">
-            <div className="lg:col-span-5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#94A3B8]">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5"
+            >
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#FF3B30]">
                 01 // System Modules
               </span>
-              <h2 className="text-3xl sm:text-4xl font-semibold text-[#F8FAFC] font-display mt-3 leading-tight">
+              <h2 className="text-3xl sm:text-4xl font-semibold text-[#F0F2F4] font-display mt-3 leading-tight">
                 Six instruments. One unified chassis.
               </h2>
-            </div>
-            <div className="lg:col-span-7 flex items-end">
-              <p className="text-sm text-[#94A3B8] max-w-xl leading-relaxed">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7 flex items-end"
+            >
+              <p className="text-sm text-[#B8C0CA] max-w-xl leading-relaxed">
                 Every module shares workspace state so extracted document insights become
                 tracked tasks, and active tasks inform your next client update.
               </p>
-            </div>
+            </motion.div>
           </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#1E2433] divide-y md:divide-x md:divide-y divide-[#1E2433] bg-[#10131C]"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border border-[#687482]/30 divide-y md:divide-x md:divide-y divide-[#687482]/25 bg-[#10141A] rounded-xl overflow-hidden">
             {FEATURES_LIST.map((feat, idx) => (
-              <div
+              <motion.div
                 key={feat.title}
-                className="p-7 hover:bg-[#151926] transition-colors duration-200 space-y-3"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.38,
+                  delay: idx * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative p-7 hover:bg-[#191F27] transition-colors duration-200 space-y-3"
               >
-                <span className="font-mono text-[10px] tracking-[0.2em] text-[#64748B]">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 inset-x-0 h-[2px] origin-left scale-x-0 bg-[#FF3B30] transition-transform duration-300 ease-out group-hover:scale-x-100"
+                />
+                <span className="font-mono text-[10px] tracking-[0.2em] text-[#818C99] group-hover:text-[#53C8FF] transition-colors">
                   MOD // 0{idx + 1}
                 </span>
-                <h3 className="text-base font-semibold text-[#F8FAFC] font-display">
+                <h3 className="text-base font-semibold text-[#F0F2F4] font-display">
                   {feat.title}
                 </h3>
-                <p className="text-xs text-[#F8FAFC]/85 leading-relaxed">{feat.benefit}</p>
-                <p className="text-[11px] text-[#64748B] leading-relaxed">{feat.detail}</p>
-              </div>
+                <p className="text-xs text-[#F0F2F4]/85 leading-relaxed">{feat.benefit}</p>
+                <p className="text-[11px] text-[#818C99] leading-relaxed">{feat.detail}</p>
+              </motion.div>
             ))}
-          </motion.div>
+          </div>
         </section>
 
         {/* How It Works */}
-        <section id="workflow" className="py-24 border-t border-[#1E2433]">
-          <div className="mb-14">
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#22D3EE]">
+        <section id="workflow" className="py-24 border-t border-[#687482]/22">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-14"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#53C8FF]">
               02 // Execution Sequence
             </span>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#F8FAFC] font-display mt-3">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#F0F2F4] font-display mt-3">
               From raw brief to verified delivery
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {WORKFLOW_STEPS.map((item) => (
-              <div
+            {WORKFLOW_STEPS.map((item, idx) => (
+              <motion.div
                 key={item.step}
-                className="pt-6 border-t border-[#2E374D] space-y-3"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.4,
+                  delay: idx * 0.1,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group relative pt-6 border-t border-[#687482]/35 space-y-3"
               >
-                <span className="font-mono text-xs text-[#818CF8]">{item.step}</span>
-                <h3 className="text-lg font-semibold text-[#F8FAFC] font-display">
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-0 h-[2px] w-12 bg-[#FF3B30] transition-all duration-300 group-hover:w-full"
+                />
+                <span className="font-mono text-xs text-[#FF3B30]">{item.step}</span>
+                <h3 className="text-lg font-semibold text-[#F0F2F4] font-display">
                   {item.title}
                 </h3>
-                <p className="text-xs text-[#94A3B8] leading-relaxed">
+                <p className="text-xs text-[#B8C0CA] leading-relaxed">
                   {item.description}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
 
         {/* Use Cases */}
-        <section className="py-24 border-t border-[#1E2433]">
-          <div className="mb-14">
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#94A3B8]">
+        <section className="py-24 border-t border-[#687482]/22">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="mb-14"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#818C99]">
               03 // Built For
             </span>
-            <h2 className="text-3xl sm:text-4xl font-semibold text-[#F8FAFC] font-display mt-3">
+            <h2 className="text-3xl sm:text-4xl font-semibold text-[#F0F2F4] font-display mt-3">
               Precision tooling for focused teams
             </h2>
-          </div>
+          </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {USE_CASES.map((uc) => (
-              <div
+            {USE_CASES.map((uc, idx) => (
+              <motion.div
                 key={uc.audience}
-                className="p-6 bg-[#10131C] border border-[#1E2433] rounded-md space-y-3"
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{
+                  duration: 0.4,
+                  delay: idx * 0.08,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+                className="p-6 bg-[#10141A] border border-[#687482]/30 hover:border-[#687482]/55 rounded-xl space-y-3 transition-colors"
               >
-                <h3 className="text-sm font-semibold text-[#F8FAFC] font-display">
+                <h3 className="text-sm font-semibold text-[#F0F2F4] font-display">
                   {uc.audience}
                 </h3>
-                <p className="text-xs text-[#94A3B8] leading-relaxed">
-                  <strong className="text-[#F8FAFC]">Friction:</strong> {uc.problem}
+                <p className="text-xs text-[#B8C0CA] leading-relaxed">
+                  <strong className="text-[#F0F2F4]">Friction:</strong> {uc.problem}
                 </p>
-                <p className="text-xs text-[#94A3B8] leading-relaxed">
-                  <strong className="text-[#22D3EE]">Nexa:</strong> {uc.solution}
+                <p className="text-xs text-[#B8C0CA] leading-relaxed">
+                  <strong className="text-[#53C8FF]">Nexa:</strong> {uc.solution}
                 </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </section>
@@ -209,34 +347,47 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
         <PricingAndFaq onLaunchApp={() => onLaunchApp('dashboard')} />
 
         {/* Final Conversion CTA */}
-        <section className="py-20 border-t border-[#1E2433]">
-          <div className="p-8 sm:p-14 bg-[#10131C] border border-[#1E2433] rounded-md flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+        <section className="py-20 border-t border-[#687482]/22">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="relative overflow-hidden p-8 sm:p-14 bg-[#10141A] border border-[#687482]/35 rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-8"
+          >
+            <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#FF3B30] via-[#53C8FF] to-[#B7FF36]" />
             <div className="max-w-xl">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#818CF8]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#B7FF36]">
                 Interactive Sandbox
               </span>
-              <h2 className="text-2xl sm:text-4xl font-semibold text-[#F8FAFC] font-display mt-2">
+              <h2 className="text-2xl sm:text-4xl font-semibold text-[#F0F2F4] font-display mt-2">
                 Test the full workspace in seconds.
               </h2>
-              <p className="text-sm text-[#94A3B8] mt-3 leading-relaxed">
+              <p className="text-sm text-[#B8C0CA] mt-3 leading-relaxed">
                 Launch Nexa in Demo Mode to experience AI Writer, Document Intelligence,
                 Smart Tasks, Analytics, and the Assistant directly in your browser.
               </p>
             </div>
-            <Button
-              size="lg"
-              rightIcon={<ArrowRight className="h-4 w-4" />}
-              onClick={() => onLaunchApp('dashboard')}
+            <motion.div
+              whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
+              transition={{ type: 'spring', stiffness: 450, damping: 28 }}
               className="shrink-0"
             >
-              Launch Nexa Workspace
-            </Button>
-          </div>
+              <Button
+                size="lg"
+                rightIcon={<ArrowRight className="h-4 w-4" />}
+                onClick={() => onLaunchApp('dashboard')}
+              >
+                Launch Nexa Workspace
+              </Button>
+            </motion.div>
+          </motion.div>
         </section>
       </main>
 
-      <footer className="border-t border-[#1E2433] py-10 px-4 sm:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#64748B]">
+      <footer className="border-t border-[#687482]/22 py-10 px-4 sm:px-8">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#818C99]">
           <div className="flex items-center gap-3">
             <VellumLogo size="sm" />
             <span>· Fictional portfolio concept</span>

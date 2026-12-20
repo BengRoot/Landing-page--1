@@ -1,4 +1,4 @@
-import { Menu, Search } from 'lucide-react';
+import { ChevronRight, Menu, Search, SlidersHorizontal } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import { Badge } from '@/components/ui';
 import { NAV_ITEMS } from './navConfig';
@@ -11,47 +11,64 @@ interface TopbarProps {
 }
 
 /**
- * Sticky top utility bar with search trigger, demo status badge, notifications, and profile menu.
+ * CARBON VELOCITY sticky top control bar with breadcrumbs, command search, live telemetry badge, notifications, and workspace controls.
  */
 export function Topbar({ onOpenMobileNav, onOpenCommandPalette }: TopbarProps) {
-  const { activeRoute } = useWorkspace();
+  const { activeRoute, compactDensity, setCompactDensity } = useWorkspace();
   const currentNav = NAV_ITEMS.find((n) => n.id === activeRoute) ?? NAV_ITEMS[0];
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-[#E6CFA8]/[0.1] bg-[#1D1814]/95 px-4 backdrop-blur-xl sm:px-6">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b border-[#747982]/22 bg-[#101114]/92 px-4 backdrop-blur-xl sm:px-6">
       <div className="flex items-center gap-3 min-w-0">
         <button
           type="button"
           onClick={onOpenMobileNav}
           aria-label="Open navigation menu"
-          className="lg:hidden -ml-2 inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-full border border-[#E6CFA8]/[0.14] bg-[#E6CFA8]/[0.045] px-3 text-[#C8BDAA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-colors hover:border-[#E6CFA8]/[0.24] hover:bg-[#E6CFA8]/[0.08] hover:text-[#F4ECE0]"
+          className="lg:hidden -ml-1 inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 rounded-lg border border-[#747982]/30 bg-[#17191E] px-3 text-[#D8CCB9] transition-colors hover:border-[#747982]/55 hover:bg-[#202329] hover:text-[#F5F5F2]"
         >
           <Menu className="h-4 w-4" />
           <span className="text-xs font-medium">Menu</span>
         </button>
 
-        <div className="flex items-center gap-2.5 min-w-0">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#64748B] hidden sm:inline">
-            Nexa //
+        {/* Breadcrumbs & Context-Aware Page Title */}
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.2em] text-[#747982]">
+            NEXA
           </span>
-          <h1 className="text-sm font-semibold text-[#F4ECE0] truncate font-display">
+          <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-[#747982]" />
+          <span className="hidden md:inline font-mono text-[10px] uppercase tracking-[0.16em] text-[#A5A7AC]">
+            {currentNav.group}
+          </span>
+          <ChevronRight className="hidden md:inline h-3.5 w-3.5 text-[#747982]" />
+          <h1 className="text-sm font-bold text-[#F5F5F2] truncate font-display tracking-tight">
             {currentNav.label}
           </h1>
         </div>
       </div>
 
-      <div className="flex items-center gap-2 sm:gap-3">
+      {/* Right Control Cluster */}
+      <div className="flex items-center gap-2 sm:gap-2.5">
         <button
           type="button"
           onClick={onOpenCommandPalette}
-          className="flex h-9 cursor-pointer items-center gap-2.5 rounded-xl border border-[#E6CFA8]/[0.12] bg-[#241E17] px-2.5 text-xs text-[#B9AC98] shadow-[inset_0_1px_0_rgba(255,255,255,0.025)] transition-all hover:border-[#E6CFA8]/[0.24] hover:bg-[#2D251D] hover:text-[#F4ECE0] sm:px-3"
+          className="flex h-9 cursor-pointer items-center gap-2.5 rounded-lg border border-[#747982]/30 bg-[#17191E] px-2.5 text-xs text-[#A5A7AC] transition-all hover:border-[#747982]/55 hover:bg-[#202329] hover:text-[#F5F5F2] sm:px-3"
           aria-label="Open search and command palette"
         >
-          <Search className="h-3.5 w-3.5 text-[#948777]" />
-          <span className="hidden md:inline">Search workspace...</span>
-          <kbd className="hidden rounded border border-[#E6CFA8]/[0.12] bg-[#2D251D] px-1.5 py-0.5 font-mono text-[9px] text-[#948777] sm:inline">
+          <Search className="h-3.5 w-3.5 text-[#A5A7AC]" />
+          <span className="hidden md:inline">Command search...</span>
+          <kbd className="hidden rounded border border-[#747982]/30 bg-[#202329] px-1.5 py-0.5 font-mono text-[9px] text-[#D8CCB9] sm:inline">
             Ctrl K
           </kbd>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setCompactDensity(!compactDensity)}
+          title={compactDensity ? 'Switch to standard density' : 'Switch to compact density'}
+          aria-label="Toggle workspace density"
+          className="hidden xl:inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-[#747982]/25 bg-[#17191E] text-[#A5A7AC] transition-colors hover:border-[#747982]/50 hover:bg-[#202329] hover:text-[#F5F5F2]"
+        >
+          <SlidersHorizontal className="h-3.5 w-3.5" />
         </button>
 
         <Badge
@@ -59,7 +76,8 @@ export function Topbar({ onOpenMobileNav, onOpenCommandPalette }: TopbarProps) {
           title="Simulated local data & AI outputs for portfolio preview"
           className="hidden sm:inline-flex"
         >
-          Demo Mode
+          <span className="h-1.5 w-1.5 rounded-full bg-[#78B89A]" />
+          Live Telemetry
         </Badge>
 
         <NotificationPopover />

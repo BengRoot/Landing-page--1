@@ -4,7 +4,9 @@ export type NavRoute =
   | 'documents'
   | 'tasks'
   | 'analytics'
-  | 'assistant';
+  | 'assistant'
+  | 'automation'
+  | 'settings';
 
 export type TaskPriority = 'urgent' | 'high' | 'medium' | 'low';
 export type TaskStatus = 'backlog' | 'in_progress' | 'in_review' | 'done';

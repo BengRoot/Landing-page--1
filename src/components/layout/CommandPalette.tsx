@@ -9,7 +9,9 @@ import {
   FileUp,
   PenLine,
   Search,
+  Settings,
   Sparkles,
+  Workflow,
 } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import { useToast } from '@/components/ui';
@@ -21,7 +23,7 @@ interface CommandPaletteProps {
 }
 
 /**
- * Global Ctrl/Cmd+K command palette for module navigation, tasks, and AI actions.
+ * CARBON VELOCITY Ctrl/Cmd+K command palette for modules, tasks, workflows, and AI actions.
  */
 export function CommandPalette({ open, onClose }: CommandPaletteProps) {
   const {
@@ -70,19 +72,19 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     () => [
       {
         label: 'New Draft',
-        description: 'Open AI Writer',
+        description: 'Open Creative Engine (AI Writer)',
         icon: PenLine,
         run: () => setActiveRoute('writer'),
       },
       {
         label: 'Analyze Document',
-        description: 'Open Document Intel',
+        description: 'Open Document Command Center',
         icon: FileUp,
         run: () => setActiveRoute('documents'),
       },
       {
         label: 'Add Task',
-        description: 'Create a task from the dashboard',
+        description: 'Create a task from Control Center',
         icon: CheckSquare,
         run: () => {
           setActiveRoute('dashboard');
@@ -90,14 +92,27 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
         },
       },
       {
+        label: 'Open Automation Flows',
+        description: 'Inspect triggers & workflow nodes',
+        icon: Workflow,
+        run: () => setActiveRoute('automation'),
+      },
+      {
+        label: 'Workspace Settings',
+        description: 'Configure integrations & security',
+        icon: Settings,
+        run: () => setActiveRoute('settings'),
+      },
+      {
         label: 'Ask Nexa Assistant',
-        description: 'Start with an urgent-task summary',
+        description: 'Summarize urgent tasks into a client update',
         icon: Bot,
         run: () => launchAssistantWithPrompt('Summarize my urgent tasks into a client update'),
       },
     ],
     [launchAssistantWithPrompt, setActiveRoute, setQuickAddTaskOpen],
   );
+
   const matchingActions = useMemo(
     () =>
       quickActions.filter(
@@ -189,7 +204,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-black/65 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#101114]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -198,20 +213,20 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -8 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="relative z-10 w-full max-w-xl bg-[#10131C] border border-[#2E374D] rounded-xl shadow-2xl overflow-hidden"
+            className="relative z-10 w-full max-w-xl bg-[#17191E] border border-[#747982]/40 rounded-xl shadow-[0_24px_70px_rgba(0,0,0,0.8)] overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-[#1E2433]">
-              <Search className="h-4 w-4 text-[#64748B] shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-[#747982]/25">
+              <Search className="h-4 w-4 text-[#C5B9A5] shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Search modules, tasks, or ask Nexa Assistant..."
-                className="w-full bg-transparent text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none"
+                placeholder="Search modules, tasks, or ask Nexa AI..."
+                className="w-full bg-transparent text-sm text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none"
               />
-              <kbd className="font-mono text-[10px] text-[#64748B] bg-[#151926] px-1.5 py-0.5 rounded">
+              <kbd className="font-mono text-[10px] text-[#A5A7AC] bg-[#202329] border border-[#747982]/30 px-1.5 py-0.5 rounded">
                 ESC
               </kbd>
             </div>
@@ -219,8 +234,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             <div className="max-h-[min(70vh,520px)] space-y-3 overflow-y-auto p-2">
               {trimmed.length > 0 && (
                 <div>
-                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
-                    AI Action
+                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#86B9D5]">
+                    AI Command
                   </p>
                   <button
                     type="button"
@@ -231,28 +246,29 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                     aria-selected={activeIndex === 0}
                     className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2 text-xs transition-colors ${
                       activeIndex === 0
-                        ? 'border-white bg-white text-[#090A0F]'
-                        : 'border-[#6366F1]/30 bg-[#6366F1]/12 hover:bg-[#6366F1]/20'
+                        ? 'border-[#86B9D5] bg-[#86B9D5]/15 text-[#F5F5F2]'
+                        : 'border-[#86B9D5]/30 bg-[#86B9D5]/8 text-[#D8CCB9] hover:bg-[#86B9D5]/15'
                     }`}
                   >
                     <span className="flex items-center gap-2 truncate">
-                      <Sparkles className="h-3.5 w-3.5 text-[#818CF8] shrink-0" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#86B9D5] shrink-0" />
                       <span className="truncate">Ask Assistant: “{query.trim()}”</span>
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#818CF8] shrink-0" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#86B9D5] shrink-0" />
                   </button>
                 </div>
               )}
 
               {matchingActions.length > 0 && (
                 <div>
-                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
+                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#747982]">
                     Quick Actions
                   </p>
                   <div className="space-y-0.5">
                     {matchingActions.map((action, index) => {
                       const Icon = action.icon;
                       const itemIndex = (trimmed.length > 0 ? 1 : 0) + index;
+                      const selected = activeIndex === itemIndex;
                       return (
                         <button
                           key={action.label}
@@ -261,23 +277,23 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                             action.run();
                             handleClose();
                           }}
-                          aria-selected={activeIndex === itemIndex}
+                          aria-selected={selected}
                           className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
-                            activeIndex === itemIndex
-                              ? 'bg-[#151926]'
-                              : 'hover:bg-[#151926]'
+                            selected
+                              ? 'bg-[#202329] border border-[#C5B9A5]/45'
+                              : 'border border-transparent hover:bg-[#202329]'
                           }`}
                         >
                           <span className="flex min-w-0 items-center gap-2.5">
-                            <Icon className="h-4 w-4 shrink-0 text-[#818CF8]" />
-                            <span className={`text-xs font-medium ${activeIndex === itemIndex ? 'text-[#090A0F]' : 'text-white'}`}>
+                            <Icon className="h-4 w-4 shrink-0 text-[#C5B9A5]" />
+                            <span className="text-xs font-medium text-[#F5F5F2]">
                               {action.label}
                             </span>
-                            <span className={`hidden truncate text-[11px] sm:inline ${activeIndex === itemIndex ? 'text-[#475569]' : 'text-[#64748B]'}`}>
+                            <span className="hidden truncate text-[11px] text-[#A5A7AC] sm:inline">
                               {action.description}
                             </span>
                           </span>
-                          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#64748B]" />
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#747982]" />
                         </button>
                       );
                     })}
@@ -287,7 +303,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
               {matchingRoutes.length > 0 && (
                 <div>
-                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
+                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#747982]">
                     Modules
                   </p>
                   <div className="space-y-0.5">
@@ -297,6 +313,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                         (trimmed.length > 0 ? 1 : 0) +
                         matchingActions.length +
                         matchingRoutes.indexOf(item);
+                      const selected = activeIndex === itemIndex;
                       return (
                         <button
                           key={item.id}
@@ -305,23 +322,23 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                             setActiveRoute(item.id);
                             handleClose();
                           }}
-                          aria-selected={activeIndex === itemIndex}
+                          aria-selected={selected}
                           className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
-                            activeIndex === itemIndex
-                              ? 'bg-[#151926]'
-                              : 'hover:bg-[#151926]'
+                            selected
+                              ? 'bg-[#202329] border border-[#C5B9A5]/45'
+                              : 'border border-transparent hover:bg-[#202329]'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
-                            <Icon className="h-4 w-4 text-[#94A3B8] shrink-0" />
-                            <span className={`text-xs font-medium ${activeIndex === itemIndex ? 'text-[#090A0F]' : 'text-white'}`}>
+                            <Icon className="h-4 w-4 text-[#A5A7AC] shrink-0" />
+                            <span className="text-xs font-medium text-[#F5F5F2]">
                               {item.label}
                             </span>
-                            <span className={`text-[11px] truncate hidden sm:inline ${activeIndex === itemIndex ? 'text-[#475569]' : 'text-[#64748B]'}`}>
+                            <span className="text-[11px] truncate hidden sm:inline text-[#A5A7AC]">
                               {item.description}
                             </span>
                           </span>
-                          <span className="font-mono text-[10px] text-[#64748B] shrink-0">
+                          <span className="font-mono text-[10px] text-[#747982] shrink-0">
                             {item.shortcut}
                           </span>
                         </button>
@@ -333,7 +350,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
 
               {matchingTasks.length > 0 && (
                 <div>
-                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#64748B]">
+                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#747982]">
                     Tasks (Click to toggle)
                   </p>
                   <div className="space-y-0.5">
@@ -344,6 +361,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                         matchingActions.length +
                         matchingRoutes.length +
                         matchingTasks.indexOf(task);
+                      const selected = activeIndex === itemIndex;
                       return (
                         <button
                           key={task.id}
@@ -356,28 +374,28 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                               tone: 'success',
                             });
                           }}
-                          aria-selected={activeIndex === itemIndex}
+                          aria-selected={selected}
                           className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
-                            activeIndex === itemIndex
-                              ? 'bg-[#151926]'
-                              : 'hover:bg-[#151926]'
+                            selected
+                              ? 'bg-[#202329] border border-[#C5B9A5]/45'
+                              : 'border border-transparent hover:bg-[#202329]'
                           }`}
                         >
                           <span className="flex items-center gap-2.5 min-w-0">
                             {isDone ? (
-                              <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981] shrink-0" />
+                              <CheckCircle2 className="h-3.5 w-3.5 text-[#78B89A] shrink-0" />
                             ) : (
-                              <Circle className="h-3.5 w-3.5 text-[#64748B] shrink-0" />
+                              <Circle className="h-3.5 w-3.5 text-[#A5A7AC] shrink-0" />
                             )}
                             <span
                               className={`text-xs truncate ${
-                                isDone ? 'line-through text-[#64748B]' : activeIndex === itemIndex ? 'text-[#090A0F]' : 'text-white'
+                                isDone ? 'line-through text-[#747982]' : 'text-[#F5F5F2]'
                               }`}
                             >
                               {task.title}
                             </span>
                           </span>
-                          <span className="font-mono text-[10px] text-[#64748B] shrink-0">
+                          <span className="font-mono text-[10px] text-[#747982] shrink-0">
                             {task.tag}
                           </span>
                         </button>
@@ -390,8 +408,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
               {matchingRoutes.length === 0 &&
                 matchingTasks.length === 0 &&
                 trimmed.length === 0 && (
-                  <p className="text-xs text-[#64748B] text-center py-6">
-                    Start typing to search workspace modules or tasks.
+                  <p className="text-xs text-[#747982] text-center py-6">
+                    Start typing to search modules, tasks, or issue AI commands.
                   </p>
                 )}
             </div>

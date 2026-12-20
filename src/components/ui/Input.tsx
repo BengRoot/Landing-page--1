@@ -11,10 +11,10 @@ type InputProps = BaseFieldProps & InputHTMLAttributes<HTMLInputElement>;
 type TextareaProps = BaseFieldProps & TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 const fieldBaseClass =
-  'w-full bg-[#10131C] border border-[#1E2433] rounded-lg px-3 py-2 text-sm text-[#F8FAFC] placeholder:text-[#64748B] transition-colors duration-150 focus:outline-none focus:border-[#6366F1] focus:ring-1 focus:ring-[#6366F1]/40 disabled:opacity-50';
+  'w-full bg-[#202329] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] placeholder:text-[#747982] transition-colors duration-150 focus:outline-none focus:border-[#C5B9A5] focus:ring-1 focus:ring-[#C5B9A5]/35 disabled:opacity-50';
 
 /**
- * Accessible text input with label, hint, and validation error messaging.
+ * Precision input field with titanium border and racing-red focus state.
  */
 export function Input({ label, error, hint, id, className, ...props }: InputProps) {
   const generatedId = useId();
@@ -23,7 +23,7 @@ export function Input({ label, error, hint, id, className, ...props }: InputProp
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={fieldId} className="block text-xs font-medium text-[#94A3B8]">
+        <label htmlFor={fieldId} className="block font-mono text-[11px] uppercase tracking-wider text-[#A5A7AC]">
           {label}
         </label>
       )}
@@ -33,18 +33,18 @@ export function Input({ label, error, hint, id, className, ...props }: InputProp
         aria-describedby={error ? `${fieldId}-error` : hint ? `${fieldId}-hint` : undefined}
         className={cn(
           fieldBaseClass,
-          error && 'border-[#F43F5E]/60 focus:border-[#F43F5E] focus:ring-[#F43F5E]/30',
+          error && 'border-[#C5B9A5]/70 focus:border-[#C5B9A5] focus:ring-[#C5B9A5]/35',
           className,
         )}
         {...props}
       />
       {error && (
-        <p id={`${fieldId}-error`} className="text-xs text-[#FDA4AF]">
+        <p id={`${fieldId}-error`} className="text-xs text-[#D77C78]">
           {error}
         </p>
       )}
       {!error && hint && (
-        <p id={`${fieldId}-hint`} className="text-xs text-[#64748B]">
+        <p id={`${fieldId}-hint`} className="text-xs text-[#747982]">
           {hint}
         </p>
       )}
@@ -53,7 +53,7 @@ export function Input({ label, error, hint, id, className, ...props }: InputProp
 }
 
 /**
- * Accessible multi-line textarea with label, hint, and validation error messaging.
+ * Precision multi-line textarea with titanium border and racing-red focus state.
  */
 export function Textarea({ label, error, hint, id, className, ...props }: TextareaProps) {
   const generatedId = useId();
@@ -62,7 +62,7 @@ export function Textarea({ label, error, hint, id, className, ...props }: Textar
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={fieldId} className="block text-xs font-medium text-[#94A3B8]">
+        <label htmlFor={fieldId} className="block font-mono text-[11px] uppercase tracking-wider text-[#A5A7AC]">
           {label}
         </label>
       )}
@@ -73,18 +73,18 @@ export function Textarea({ label, error, hint, id, className, ...props }: Textar
         className={cn(
           fieldBaseClass,
           'resize-y min-h-[96px]',
-          error && 'border-[#F43F5E]/60 focus:border-[#F43F5E] focus:ring-[#F43F5E]/30',
+          error && 'border-[#C5B9A5]/70 focus:border-[#C5B9A5] focus:ring-[#C5B9A5]/35',
           className,
         )}
         {...props}
       />
       {error && (
-        <p id={`${fieldId}-error`} className="text-xs text-[#FDA4AF]">
+        <p id={`${fieldId}-error`} className="text-xs text-[#D77C78]">
           {error}
         </p>
       )}
       {!error && hint && (
-        <p id={`${fieldId}-hint`} className="text-xs text-[#64748B]">
+        <p id={`${fieldId}-hint`} className="text-xs text-[#747982]">
           {hint}
         </p>
       )}
