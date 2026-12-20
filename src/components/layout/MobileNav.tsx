@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, ExternalLink, Sparkles, X } from 'lucide-react';
+import { ArrowUpRight, ExternalLink, X } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import { Badge, VellumLogo } from '@/components/ui';
 import { getNavCounters } from './navConfig';
@@ -12,7 +12,7 @@ interface MobileNavProps {
 }
 
 /**
- * Centered glass navigation dialog with the same live bento tiles as the desktop dock.
+ * CARBON VELOCITY mobile navigation drawer.
  */
 export function MobileNav({ open, onClose }: MobileNavProps) {
   const { activeRoute, activities, setActiveRoute, setSurface, stats, tasks } = useWorkspace();
@@ -31,7 +31,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
     <AnimatePresence>
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 lg:hidden"
+          className="fixed inset-0 z-50 flex lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile navigation"
@@ -42,23 +42,23 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/65 backdrop-blur-md"
+            className="fixed inset-0 bg-[#101114]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
           <motion.aside
-            initial={{ opacity: 0, scale: 0.94, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: 6 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="relative z-10 flex max-h-[calc(100dvh-2rem)] w-full max-w-sm flex-col overflow-hidden rounded-[20px] border border-[#E6CFA8]/[0.14] bg-[#241E17]/[0.92] shadow-[inset_0_1px_0_rgba(230,207,168,0.12),0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl"
+            initial={{ x: '-100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '-100%' }}
+            transition={{ type: 'spring', stiffness: 380, damping: 36 }}
+            className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-[#747982]/30 bg-[#101114] shadow-2xl"
           >
-            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#E6CFA8]/[0.12] px-4">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#747982]/20 px-4">
               <VellumLogo size="sm" />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation"
-                className="cursor-pointer rounded-lg border border-transparent p-1.5 text-[#B9AC98] transition-colors hover:border-[#E6CFA8]/[0.16] hover:bg-[#E6CFA8]/[0.06] hover:text-[#F4ECE0]"
+                className="cursor-pointer rounded-lg p-1.5 text-[#A5A7AC] transition-colors hover:bg-[#202329] hover:text-[#F5F5F2]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -75,37 +75,26 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               />
             </div>
 
-            <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-[#E6CFA8]/[0.12] p-3">
+            <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-[#747982]/20 p-3">
               <button
                 type="button"
                 onClick={() => {
                   setSurface('marketing');
                   onClose();
                 }}
-                className="flex min-h-[72px] cursor-pointer flex-col items-start justify-between rounded-xl border border-[#E6CFA8]/[0.12] bg-[#211C17]/80 p-2.5 text-left text-[#C8BDAA] transition-colors hover:border-[#E6CFA8]/[0.24] hover:bg-[#29231D] hover:text-[#F4ECE0]"
+                className="flex cursor-pointer flex-col justify-between rounded-lg border border-[#747982]/25 bg-[#17191E] p-2.5 text-left text-[#D8CCB9] transition-colors hover:border-[#747982]/45 hover:bg-[#202329] hover:text-[#F5F5F2]"
               >
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#E6CFA8]/[0.08] text-[#D8C39D]">
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </span>
-                <span className="flex w-full items-center justify-between gap-1 text-[9px] font-semibold">
-                  Marketing Site
-                  <ArrowUpRight className="h-3 w-3 shrink-0 text-[#948777]" />
+                <ExternalLink className="h-3.5 w-3.5 text-[#A5A7AC]" />
+                <span className="mt-2 flex items-center justify-between text-[11px] font-semibold">
+                  Marketing
+                  <ArrowUpRight className="h-3 w-3 text-[#747982]" />
                 </span>
               </button>
-              <div
-                aria-label="Studio Sandbox Demo"
-                className="flex min-h-[72px] flex-col justify-between rounded-xl border border-[#E6CFA8]/[0.12] bg-[#E6CFA8]/[0.045] p-2.5"
-              >
-                <div className="flex w-full items-center justify-between gap-1">
-                  <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D6B678]" />
-                  <Badge variant="demo" className="px-1.5 text-[8px]">
-                    Demo
-                  </Badge>
-                </div>
-                <div>
-                  <p className="text-[9px] font-semibold leading-4 text-[#F4ECE0]">Studio Sandbox</p>
-                  <p className="text-[8px] leading-3 text-[#948777]">Local workspace</p>
-                </div>
+              <div className="flex flex-col justify-between rounded-lg border border-[#747982]/25 bg-[#17191E] p-2.5">
+                <Badge variant="demo" className="w-fit text-[9px]">
+                  GT3 Spec
+                </Badge>
+                <p className="mt-2 text-[11px] font-semibold text-[#F5F5F2]">Alex Studio</p>
               </div>
             </div>
           </motion.aside>

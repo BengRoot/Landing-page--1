@@ -63,7 +63,7 @@ const LENSES: { id: StageLens; label: string }[] = [
   { id: 'diff', label: 'Live Diff' },
 ];
 
-const SPARKLINE_COLORS = ['#E6CFA8', '#D6B678', '#D97706'] as const;
+const SPARKLINE_COLORS = ['#C5B9A5', '#86B9D5', '#78B89A'] as const;
 
 function MiniSparkline({ values, color }: { values: number[]; color: string }) {
   const min = Math.min(...values);

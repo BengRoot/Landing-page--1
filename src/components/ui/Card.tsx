@@ -3,6 +3,7 @@ import { cn } from '@/lib/cn';
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   interactive?: boolean;
+  carbon?: boolean;
   padding?: 'none' | 'sm' | 'md' | 'lg';
 }
 
@@ -14,10 +15,11 @@ const paddingClasses = {
 };
 
 /**
- * Elevated surface card with 1px structural hairline border.
+ * CARBON VELOCITY layered graphite surface card with fine titanium borders.
  */
 export function Card({
   interactive = false,
+  carbon = false,
   padding = 'md',
   className,
   children,
@@ -26,9 +28,10 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-xl border border-[#E6CFA8]/[0.12] bg-[#211C17] shadow-[inset_0_1px_0_rgba(255,255,255,0.035)]',
+        'rounded-xl border border-[#747982]/25 bg-[#17191E] shadow-[inset_0_1px_0_rgba(240,242,244,0.04),0_12px_32px_rgba(0,0,0,0.35)]',
+        carbon && 'carbon-weave',
         interactive &&
-          'transition-all duration-200 hover:-translate-y-0.5 hover:border-[#E6CFA8]/[0.24] hover:bg-[#29231D] hover:shadow-[0_14px_38px_rgba(0,0,0,0.2)]',
+          'transition-all duration-200 hover:-translate-y-0.5 hover:border-[#747982]/50 hover:bg-[#202329] hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)]',
         paddingClasses[padding],
         className,
       )}
@@ -59,7 +62,7 @@ export function CardTitle({
   children: ReactNode;
 }) {
   return (
-    <h3 className={cn('text-sm font-semibold text-[#F4ECE0] tracking-tight', className)}>
+    <h3 className={cn('text-sm font-semibold text-[#F5F5F2] tracking-tight', className)}>
       {children}
     </h3>
   );
@@ -72,5 +75,5 @@ export function CardDescription({
   className?: string;
   children: ReactNode;
 }) {
-  return <p className={cn('text-xs text-[#C8BDAA] mt-0.5', className)}>{children}</p>;
+  return <p className={cn('text-xs text-[#A5A7AC] mt-0.5', className)}>{children}</p>;
 }

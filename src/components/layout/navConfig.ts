@@ -3,8 +3,10 @@ import {
   Bot,
   CheckSquare,
   FileText,
-  LayoutDashboard,
+  Gauge,
   PenLine,
+  Settings,
+  Workflow,
   type LucideIcon,
 } from 'lucide-react';
 import type {
@@ -43,8 +45,10 @@ export function getNavCounters(
     writer: makeCounter(stats.draftsCount, 'saved draft'),
     documents: makeCounter(stats.docsAnalyzed, 'document'),
     tasks: makeCounter(openTasks, 'open task'),
-    analytics: makeCounter(activities.length, 'recent event'),
+    analytics: makeCounter(activities.length, 'telemetry event'),
     assistant: makeCounter(savedThreads, 'saved thread'),
+    automation: makeCounter(4, 'active flow'),
+    settings: makeCounter(3, 'integration'),
   };
 }
 
@@ -52,6 +56,7 @@ export interface NavItemConfig {
   id: NavRoute;
   label: string;
   shortLabel: string;
+  group: 'command' | 'intelligence' | 'operations';
   description: string;
   shortcut: string;
   icon: LucideIcon;
@@ -61,18 +66,30 @@ export interface NavItemConfig {
 export const NAV_ITEMS: NavItemConfig[] = [
   {
     id: 'dashboard',
-    label: 'Dashboard',
-    shortLabel: 'Overview',
-    description: 'Workspace overview, priorities & quick actions',
+    label: 'Control Center',
+    shortLabel: 'Cockpit',
+    group: 'command',
+    description: 'Performance telemetry, priorities & quick launch',
     shortcut: 'G D',
-    icon: LayoutDashboard,
+    icon: Gauge,
+    phaseReady: true,
+  },
+  {
+    id: 'assistant',
+    label: 'AI Assistant',
+    shortLabel: 'Assistant',
+    group: 'intelligence',
+    description: 'Intelligence cockpit, reasoning & prompt commands',
+    shortcut: 'G C',
+    icon: Bot,
     phaseReady: true,
   },
   {
     id: 'writer',
     label: 'AI Writer',
     shortLabel: 'Writer',
-    description: 'Structured content drafting & tone controls',
+    group: 'intelligence',
+    description: 'Creative engine, tone calibration & split preview',
     shortcut: 'G W',
     icon: PenLine,
     phaseReady: true,
@@ -81,7 +98,8 @@ export const NAV_ITEMS: NavItemConfig[] = [
     id: 'documents',
     label: 'Document Intel',
     shortLabel: 'Docs',
-    description: 'Upload, summarize & extract key insights',
+    group: 'intelligence',
+    description: 'Document command center & executive extraction',
     shortcut: 'G I',
     icon: FileText,
     phaseReady: true,
@@ -90,27 +108,40 @@ export const NAV_ITEMS: NavItemConfig[] = [
     id: 'tasks',
     label: 'Smart Tasks',
     shortLabel: 'Tasks',
-    description: 'Priorities, due dates & completion tracking',
+    group: 'operations',
+    description: 'Execution system, kanban & priority routing',
     shortcut: 'G T',
     icon: CheckSquare,
     phaseReady: true,
   },
   {
     id: 'analytics',
-    label: 'Analytics',
+    label: 'Telemetry',
     shortLabel: 'Analytics',
-    description: 'Activity trends & operational velocity',
+    group: 'operations',
+    description: 'Racing telemetry, velocity curves & output metrics',
     shortcut: 'G A',
     icon: BarChart3,
     phaseReady: true,
   },
   {
-    id: 'assistant',
-    label: 'AI Assistant',
-    shortLabel: 'Assistant',
-    description: 'Contextual workspace chat & prompts',
-    shortcut: 'G C',
-    icon: Bot,
+    id: 'automation',
+    label: 'Automation',
+    shortLabel: 'Flows',
+    group: 'operations',
+    description: 'Systems engineering, triggers & workflow nodes',
+    shortcut: 'G F',
+    icon: Workflow,
+    phaseReady: true,
+  },
+  {
+    id: 'settings',
+    label: 'Settings',
+    shortLabel: 'Settings',
+    group: 'operations',
+    description: 'Profile, security, integrations & workspace config',
+    shortcut: 'G S',
+    icon: Settings,
     phaseReady: true,
   },
 ];

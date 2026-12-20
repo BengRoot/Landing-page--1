@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { cn } from '@/lib/cn';
 import type { NavRoute } from '@/app/workspaceTypes';
 import { NAV_ITEMS, type NavCounter, type NavCounters, type NavItemConfig } from './navConfig';
@@ -12,8 +13,14 @@ interface WorkspaceNavGridProps {
   onPeekClose?: () => void;
 }
 
+const GROUPS: Array<{ id: NavItemConfig['group']; label: string }> = [
+  { id: 'command', label: 'Command' },
+  { id: 'intelligence', label: 'Intelligence' },
+  { id: 'operations', label: 'Operations' },
+];
+
 /**
- * Shared bento navigation tiles for the desktop dock and mobile navigation dialog.
+ * CARBON VELOCITY precision-aligned navigation list with racing-red active illumination.
  */
 export function WorkspaceNavGrid({
   activeRoute,
@@ -24,125 +31,141 @@ export function WorkspaceNavGrid({
   onPeek,
   onPeekClose,
 }: WorkspaceNavGridProps) {
-  return (
-    <nav
-      aria-label="Workspace navigation"
-      className={cn('grid', compact ? 'grid-cols-1 gap-1.5' : 'grid-cols-2 gap-2')}
-    >
-      {NAV_ITEMS.map((item) => {
-        const Icon = item.icon;
-        const counter = counters[item.id];
-        const isActive = activeRoute === item.id;
-        const isFeatureTile = item.id === 'dashboard' || item.id === 'assistant';
+  if (compact) {
+    return (
+      <nav aria-label="Workspace navigation" className="flex flex-col gap-1.5">
+        {NAV_ITEMS.map((item) => {
+          const Icon = item.icon;
+          const counter = counters[item.id];
+          const isActive = activeRoute === item.id;
 
-        return (
-          <button
-            key={item.id}
-            id={`workspace-nav-${item.id}`}
-            type="button"
-            onClick={() => onSelect(item.id)}
-            onMouseEnter={(event) => onPeek?.(event.currentTarget, item, counter)}
-            onMouseLeave={onPeekClose}
-            onFocus={(event) => onPeek?.(event.currentTarget, item, counter)}
-            onBlur={onPeekClose}
-            aria-current={isActive ? 'page' : undefined}
-            aria-label={`${item.label}: ${counter.value} ${counter.label}`}
-            aria-describedby={peekedItemId === item.id ? `workspace-nav-peek-${item.id}` : undefined}
-            title={compact ? `${item.label} · ${item.shortcut}` : undefined}
-            className={cn(
-              'group relative flex cursor-pointer overflow-hidden rounded-xl border text-left transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6CFA8]',
-              compact
-                ? 'h-[56px] w-full flex-col items-center justify-center gap-1 border px-1'
-                : cn(
-                    'items-stretch p-2.5',
-                    isFeatureTile ? 'col-span-2 min-h-[74px]' : 'min-h-[82px]',
-                  ),
-              isActive
-                ? 'border-[#E6CFA8] bg-[#E6CFA8] text-[#161210] shadow-[0_8px_24px_rgba(230,207,168,0.12),inset_0_1px_0_rgba(255,255,255,0.35)]'
-                : 'border-[#E6CFA8]/[0.12] bg-[#211C17]/80 text-[#F4ECE0] hover:-translate-y-0.5 hover:border-[#E6CFA8]/[0.24] hover:bg-[#29231D] hover:shadow-[0_10px_24px_rgba(0,0,0,0.2)]',
-            )}
-          >
-            {compact ? (
-              <>
-                <Icon
-                  className={cn(
-                    'h-4 w-4 shrink-0 transition-colors',
-                    isActive ? 'text-[#161210]' : 'text-[#C8BDAA] group-hover:text-[#E6CFA8]',
-                  )}
-                  aria-hidden="true"
-                />
+          return (
+            <button
+              key={item.id}
+              id={`workspace-nav-${item.id}`}
+              type="button"
+              onClick={() => onSelect(item.id)}
+              onMouseEnter={(event) => onPeek?.(event.currentTarget, item, counter)}
+              onMouseLeave={onPeekClose}
+              onFocus={(event) => onPeek?.(event.currentTarget, item, counter)}
+              onBlur={onPeekClose}
+              aria-current={isActive ? 'page' : undefined}
+              aria-label={`${item.label}: ${counter.value} ${counter.label}`}
+              aria-describedby={peekedItemId === item.id ? `workspace-nav-peek-${item.id}` : undefined}
+              title={`${item.label} · ${item.shortcut}`}
+              className={cn(
+                'group relative flex h-11 w-full cursor-pointer items-center justify-center rounded-lg border transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5B9A5]',
+                isActive
+                  ? 'border-[#C5B9A5]/55 bg-[#202329] text-[#F5F5F2] shadow-[0_0_20px_rgba(255,59,48,0.16)]'
+                  : 'border-transparent bg-transparent text-[#A5A7AC] hover:border-[#747982]/25 hover:bg-[#17191E] hover:text-[#F5F5F2]',
+              )}
+            >
+              {isActive && (
                 <span
-                  className={cn(
-                    'font-mono text-[8px] tabular-nums',
-                    isActive ? 'text-[#594A36]' : 'text-[#948777]',
-                  )}
                   aria-hidden="true"
-                >
-                  {counter.value}
-                </span>
-              </>
-            ) : (
-              <div className="flex min-w-0 flex-col justify-between gap-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={cn(
-                      'flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border transition-colors',
-                      isActive
-                        ? 'border-[#161210]/[0.08] bg-[#161210]/[0.08] text-[#161210]'
-                        : 'border-[#E6CFA8]/[0.1] bg-[#E6CFA8]/[0.045] text-[#D8C39D] group-hover:bg-[#E6CFA8]/[0.09]',
-                    )}
-                  >
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                  <span
-                    className={cn(
-                      'inline-flex items-center gap-1 rounded-full border px-1.5 py-0.5 font-mono text-[8px] tabular-nums',
-                      isActive
-                        ? 'border-[#161210]/[0.1] bg-[#161210]/[0.07] text-[#594A36]'
-                        : 'border-[#E6CFA8]/[0.12] bg-[#161210]/50 text-[#C8B99F]',
-                    )}
-                    title={`${counter.value} ${counter.label}`}
-                  >
-                    {counter.value}
-                    <span className={cn('hidden xl:inline', isFeatureTile && 'lg:inline')}>
-                      {counter.label}
-                    </span>
-                  </span>
-                </div>
-                <div className="flex min-w-0 items-center justify-between gap-1.5">
-                  <span
-                    className={cn(
-                      'min-w-0 truncate text-[10px] font-semibold leading-4 sm:text-[11px]',
-                      isActive ? 'text-[#161210]' : 'text-[#F4ECE0]',
-                    )}
-                  >
-                    {item.label}
-                  </span>
-                  <kbd
-                    className={cn(
-                      'shrink-0 rounded border px-1 py-0.5 font-mono text-[8px] leading-none',
-                      isActive
-                        ? 'border-[#161210]/[0.1] bg-[#161210]/[0.06] text-[#594A36]'
-                        : 'border-[#E6CFA8]/[0.12] bg-[#161210]/45 text-[#AFA28D]',
-                    )}
-                    aria-hidden="true"
-                  >
-                    {item.shortcut}
-                  </kbd>
-                </div>
-                {isFeatureTile && (
-                  <p
-                    className={cn(
-                      'truncate text-[9px] leading-3',
-                      isActive ? 'text-[#594A36]' : 'text-[#948777]',
-                    )}
-                  >
-                    {item.description}
-                  </p>
+                  className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[#C5B9A5] shadow-[0_0_10px_#C5B9A5]"
+                />
+              )}
+              <Icon
+                className={cn(
+                  'h-4 w-4 shrink-0 transition-colors',
+                  isActive ? 'text-[#C5B9A5]' : 'text-[#A5A7AC] group-hover:text-[#F5F5F2]',
                 )}
-              </div>
-            )}
-          </button>
+                aria-hidden="true"
+              />
+            </button>
+          );
+        })}
+      </nav>
+    );
+  }
+
+  return (
+    <nav aria-label="Workspace navigation" className="space-y-4">
+      {GROUPS.map((group) => {
+        const items = NAV_ITEMS.filter((item) => item.group === group.id);
+        return (
+          <div key={group.id} className="space-y-1">
+            <p className="px-2.5 pb-1 font-mono text-[9px] font-semibold uppercase tracking-[0.2em] text-[#747982]">
+              {group.label}
+            </p>
+            <div className="space-y-0.5">
+              {items.map((item) => {
+                const Icon = item.icon;
+                const counter = counters[item.id];
+                const isActive = activeRoute === item.id;
+
+                return (
+                  <button
+                    key={item.id}
+                    id={`workspace-nav-${item.id}`}
+                    type="button"
+                    onClick={() => onSelect(item.id)}
+                    onMouseEnter={(event) => onPeek?.(event.currentTarget, item, counter)}
+                    onMouseLeave={onPeekClose}
+                    onFocus={(event) => onPeek?.(event.currentTarget, item, counter)}
+                    onBlur={onPeekClose}
+                    aria-current={isActive ? 'page' : undefined}
+                    aria-label={`${item.label}: ${counter.value} ${counter.label}`}
+                    aria-describedby={
+                      peekedItemId === item.id ? `workspace-nav-peek-${item.id}` : undefined
+                    }
+                    className={cn(
+                      'group relative flex w-full cursor-pointer items-center justify-between gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-all duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C5B9A5]',
+                      isActive
+                        ? 'border-[#747982]/35 bg-[#202329] text-[#F5F5F2] shadow-[inset_0_1px_0_rgba(240,242,244,0.06),0_6px_20px_rgba(0,0,0,0.4)]'
+                        : 'border-transparent bg-transparent text-[#D8CCB9] hover:border-[#747982]/20 hover:bg-[#17191E] hover:text-[#F5F5F2]',
+                    )}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="cv-active-nav-rail"
+                        transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                        aria-hidden="true"
+                        className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r-full bg-[#C5B9A5] shadow-[0_0_12px_rgba(255,59,48,0.8)]"
+                      />
+                    )}
+
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span
+                        className={cn(
+                          'flex h-7 w-7 shrink-0 items-center justify-center rounded-md border transition-colors',
+                          isActive
+                            ? 'border-[#C5B9A5]/40 bg-[#C5B9A5]/15 text-[#C5B9A5]'
+                            : 'border-[#747982]/20 bg-[#17191E] text-[#A5A7AC] group-hover:border-[#747982]/40 group-hover:text-[#F5F5F2]',
+                        )}
+                      >
+                        <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <span
+                          className={cn(
+                            'block truncate text-xs font-semibold tracking-tight',
+                            isActive ? 'text-[#F5F5F2]' : 'text-[#D8CCB9] group-hover:text-[#F5F5F2]',
+                          )}
+                        >
+                          {item.label}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-1.5">
+                      <span
+                        className={cn(
+                          'rounded px-1.5 py-0.5 font-mono text-[10px] tabular-nums',
+                          isActive
+                            ? 'bg-[#292D34] text-[#F5F5F2]'
+                            : 'text-[#747982] group-hover:text-[#A5A7AC]',
+                        )}
+                      >
+                        {counter.value}
+                      </span>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         );
       })}
     </nav>

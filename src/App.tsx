@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { WorkspaceProvider } from '@/app/WorkspaceContext';
 import { useWorkspace } from '@/app/useWorkspace';
 import { AppShell } from '@/components/layout';
@@ -27,6 +27,16 @@ const AssistantView = lazy(() =>
     default: m.AssistantView,
   })),
 );
+const AutomationView = lazy(() =>
+  import('@/features/automation/AutomationView').then((m) => ({
+    default: m.AutomationView,
+  })),
+);
+const SettingsView = lazy(() =>
+  import('@/features/settings/SettingsView').then((m) => ({
+    default: m.SettingsView,
+  })),
+);
 const MarketingPage = lazy(() =>
   import('@/features/marketing/MarketingPage').then((m) => ({
     default: m.MarketingPage,
@@ -52,7 +62,7 @@ function NexaRoot() {
 
   if (surface === 'marketing') {
     return (
-      <Suspense fallback={<div className="min-h-screen bg-[#090A0F]" />}>
+      <Suspense fallback={<div className="min-h-screen bg-[#101114]" />}>
         <MarketingPage
           onLaunchApp={(route) => {
             if (route) setActiveRoute(route);
@@ -78,6 +88,10 @@ function NexaRoot() {
         return <AnalyticsView />;
       case 'assistant':
         return <AssistantView />;
+      case 'automation':
+        return <AutomationView />;
+      case 'settings':
+        return <SettingsView />;
     }
   };
 
@@ -100,8 +114,10 @@ function NexaRoot() {
 
 export default function App() {
   return (
-    <WorkspaceProvider>
-      <NexaRoot />
-    </WorkspaceProvider>
+    <MotionConfig reducedMotion="user">
+      <WorkspaceProvider>
+        <NexaRoot />
+      </WorkspaceProvider>
+    </MotionConfig>
   );
 }

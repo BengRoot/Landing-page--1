@@ -1,36 +1,50 @@
 :root {
-  /* Deep espresso surfaces */
-  --bg-canvas: #161210;
-  --bg-surface: #211C17;
-  --bg-surface-elevated: #29231D;
-  --bg-surface-hover: #332B23;
-  --bg-glass: rgba(36, 30, 23, 0.86);
+  /* CARBON VELOCITY — Primary Dark Surfaces */
+  --bg-obsidian: #101114;
+  --bg-carbon: #17191E;
+  --bg-graphite: #202329;
+  --bg-slate: #292D34;
+  --titanium-grey: #747982;
 
-  /* Warm structural hairlines */
-  --border-subtle: rgba(230, 207, 168, 0.12);
-  --border-strong: rgba(230, 207, 168, 0.22);
-  --border-accent: rgba(230, 207, 168, 0.52);
+  /* Semantic Surface Aliases */
+  --bg-canvas: #101114;
+  --bg-surface: #17191E;
+  --bg-surface-elevated: #202329;
+  --bg-surface-hover: #292D34;
+  --bg-glass: rgba(23, 25, 30, 0.92);
 
-  /* High-contrast warm type */
-  --text-primary: #F4ECE0;
-  --text-secondary: #C8BDAA;
-  --text-muted: #948777;
+  /* Precision Titanium Borders */
+  --border-subtle: rgba(165, 167, 172, 0.18);
+  --border-strong: rgba(197, 185, 165, 0.34);
+  --border-accent: rgba(197, 185, 165, 0.58);
 
-  /* Warm champagne and muted amber accents */
-  --accent-primary: #E6CFA8;
-  --accent-primary-hover: #F0DDB9;
-  --accent-primary-muted: rgba(230, 207, 168, 0.14);
-  --accent-secondary: #D97706;
-  --accent-secondary-muted: rgba(217, 119, 6, 0.12);
+  /* Light & Text Colors */
+  --text-primary: #F5F5F2;
+  --text-secondary: #D8CCB9;
+  --text-muted: #A5A7AC;
+  --text-subtle: #747982;
+
+  /* Signature Accents */
+  --accent-racing: #C5B9A5;
+  --accent-racing-deep: #B69A72;
+  --accent-acid: #78B89A;
+  --accent-telemetry: #86B9D5;
+
+  /* Compatibility Aliases */
+  --accent-primary: #C5B9A5;
+  --accent-primary-hover: #B69A72;
+  --accent-primary-muted: rgba(197, 185, 165, 0.14);
+  --accent-secondary: #86B9D5;
+  --accent-secondary-muted: rgba(134, 185, 213, 0.12);
 
   /* Semantic Status */
-  --status-success: #10B981;
-  --status-warning: #F59E0B;
-  --status-danger: #F43F5E;
+  --status-success: #78B89A;
+  --status-warning: #D9A96C;
+  --status-danger: #D77C78;
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-editorial: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-editorial: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }

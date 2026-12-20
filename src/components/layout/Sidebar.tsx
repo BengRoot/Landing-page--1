@@ -1,13 +1,18 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { createPortal } from 'react-dom';
-import { ArrowUpRight, ExternalLink, PanelLeftClose, PanelLeftOpen, Sparkles } from 'lucide-react';
+import {
+  ArrowUpRight,
+  ExternalLink,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Settings,
+} from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
-import { Badge, VellumLogo } from '@/components/ui';
+import { VellumLogo } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import {
   getNavCounters,
-  NAV_ITEMS,
   type NavCounter,
   type NavItemConfig,
 } from './navConfig';
@@ -26,7 +31,7 @@ interface NavPeek {
 }
 
 /**
- * Floating bento workspace dock with live route counters and contextual hover previews.
+ * CARBON VELOCITY obsidian-black performance sidebar with racing-red active illumination.
  */
 export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
   const { activeRoute, activities, setActiveRoute, setSurface, stats, tasks } = useWorkspace();
@@ -41,13 +46,13 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
   ) => {
     const tile = element.getBoundingClientRect();
     const dock = element.closest('aside')?.getBoundingClientRect();
-    const width = 248;
+    const width = 256;
     const maxLeft = window.innerWidth - width - 16;
     setPeek({
       item,
       counter,
-      left: Math.max(12, Math.min((dock?.right ?? tile.right) + 12, maxLeft)),
-      top: Math.max(12, Math.min(tile.top - 8, window.innerHeight - 152)),
+      left: Math.max(12, Math.min((dock?.right ?? tile.right) + 10, maxLeft)),
+      top: Math.max(12, Math.min(tile.top - 6, window.innerHeight - 148)),
     });
   };
 
@@ -55,45 +60,34 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
     <aside
       aria-label="Primary navigation"
       className={cn(
-        'sticky top-4 my-4 ml-4 hidden h-[calc(100vh-2rem)] shrink-0 flex-col overflow-visible rounded-[20px] border border-[#E6CFA8]/[0.14] bg-[#241E17]/[0.82] shadow-[inset_0_1px_0_rgba(230,207,168,0.12),0_24px_60px_rgba(0,0,0,0.65)] backdrop-blur-xl transition-[width] duration-200 ease-out lg:flex',
-        collapsed ? 'w-[72px]' : 'w-[280px]',
+        'sticky top-0 hidden h-screen shrink-0 flex-col border-r border-[#747982]/22 bg-[#101114] transition-[width] duration-200 ease-out lg:flex',
+        collapsed ? 'w-[70px]' : 'w-[256px]',
       )}
     >
+      {/* Brand Header */}
       <div
         className={cn(
-          'relative flex h-14 shrink-0 items-center border-b border-[#E6CFA8]/[0.12]',
-          collapsed ? 'justify-between px-1' : 'justify-between px-3',
+          'relative flex h-14 shrink-0 items-center border-b border-[#747982]/20',
+          collapsed ? 'justify-center px-2' : 'justify-between px-4',
         )}
       >
-        <VellumLogo showWordmark={!collapsed} size="sm" />
+        {!collapsed && <VellumLogo showWordmark size="sm" />}
         <button
           type="button"
           onClick={() => {
             setPeek(null);
             onToggleCollapse();
           }}
-          aria-label={collapsed ? 'Expand navigation dock' : 'Compact navigation dock'}
-          title={collapsed ? 'Expand navigation dock' : 'Compact navigation dock'}
-          className={cn(
-            'z-20 cursor-pointer rounded-lg border border-transparent p-1.5 text-[#B9AC98] transition-colors hover:border-[#E6CFA8]/[0.16] hover:bg-[#E6CFA8]/[0.06] hover:text-[#F4ECE0]',
-            collapsed && 'p-1',
-          )}
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className="cursor-pointer rounded-lg border border-transparent p-1.5 text-[#A5A7AC] transition-colors hover:border-[#747982]/30 hover:bg-[#202329] hover:text-[#F5F5F2]"
         >
           {collapsed ? <PanelLeftOpen className="h-4 w-4" /> : <PanelLeftClose className="h-4 w-4" />}
         </button>
       </div>
 
-      <div className={cn('flex-1 overflow-y-auto', collapsed ? 'px-1.5 py-3' : 'px-3 py-4')}>
-        {!collapsed && (
-          <div className="mb-3 flex items-center justify-between px-1">
-            <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#948777]">
-              Workspace
-            </p>
-            <span className="font-mono text-[8px] uppercase tracking-wider text-[#746958]">
-              {NAV_ITEMS.length} modules
-            </span>
-          </div>
-        )}
+      {/* Navigation Modules */}
+      <div className={cn('flex-1 overflow-y-auto', collapsed ? 'px-2 py-4' : 'px-3 py-4')}>
         <WorkspaceNavGrid
           activeRoute={activeRoute}
           counters={counters}
@@ -105,66 +99,58 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
         />
       </div>
 
-      <div
-        className={cn(
-          'grid shrink-0 border-t border-[#E6CFA8]/[0.12]',
-          collapsed ? 'grid-cols-2 gap-1 p-1.5' : 'grid-cols-2 gap-2 p-2.5',
+      {/* Telemetry Status & Account Footer */}
+      <div className="shrink-0 border-t border-[#747982]/20 p-3 space-y-2">
+        {!collapsed && (
+          <div className="carbon-weave flex items-center justify-between rounded-lg border border-[#747982]/25 bg-[#17191E] px-3 py-2">
+            <div className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#78B89A] opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#78B89A]" />
+              </span>
+              <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-[#D8CCB9]">
+                Core Online
+              </span>
+            </div>
+            <span className="font-mono text-[10px] text-[#86B9D5]">12ms</span>
+          </div>
         )}
-      >
-        <button
-          type="button"
-          onClick={() => setSurface('marketing')}
-          aria-label="Open Marketing Site"
-          title="Marketing Site"
-          className={cn(
-            'flex cursor-pointer items-center rounded-xl border border-[#E6CFA8]/[0.12] bg-[#211C17]/80 text-[#C8BDAA] transition-all hover:border-[#E6CFA8]/[0.24] hover:bg-[#29231D] hover:text-[#F4ECE0]',
-            collapsed
-              ? 'justify-center p-1.5'
-              : 'min-h-[72px] flex-col items-start justify-between p-2.5 text-left',
-          )}
-        >
-          {collapsed ? (
-            <ExternalLink className="h-4 w-4" />
-          ) : (
-            <>
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#E6CFA8]/[0.08] text-[#D8C39D]">
-                <ExternalLink className="h-3.5 w-3.5" />
-              </span>
-              <span className="flex w-full items-center justify-between gap-1 text-[9px] font-semibold">
-                Marketing Site
-                <ArrowUpRight className="h-3 w-3 shrink-0 text-[#948777]" />
-              </span>
-            </>
-          )}
-        </button>
 
-        <div
-          aria-label="Studio Sandbox Demo"
-          title="Studio Sandbox - Demo"
-          className={cn(
-            'flex rounded-xl border border-[#E6CFA8]/[0.12] bg-[#E6CFA8]/[0.045] text-[#D8C39D]',
-            collapsed ? 'items-center justify-center p-1.5' : 'min-h-[72px] flex-col justify-between p-2.5',
-          )}
-        >
-          {collapsed ? (
-            <Sparkles className="h-4 w-4" />
-          ) : (
-            <>
-              <div className="flex w-full items-center justify-between gap-1">
-                <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#D6B678]" />
-                <Badge variant="demo" className="px-1.5 text-[8px]">
-                  Demo
-                </Badge>
+        <div className={cn('flex items-center gap-2', collapsed ? 'flex-col' : 'justify-between')}>
+          <button
+            type="button"
+            onClick={() => setActiveRoute('settings')}
+            title="Account & Workspace Settings"
+            className={cn(
+              'flex flex-1 cursor-pointer items-center gap-2.5 rounded-lg border border-[#747982]/20 bg-[#17191E] p-2 text-left transition-colors hover:border-[#747982]/45 hover:bg-[#202329]',
+              collapsed && 'w-full justify-center',
+            )}
+          >
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-[#C5B9A5]/40 bg-[#C5B9A5]/15 font-mono text-[11px] font-bold text-[#F5F5F2]">
+              AS
+            </span>
+            {!collapsed && (
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-xs font-semibold text-[#F5F5F2]">Alex Studio</p>
+                <p className="truncate font-mono text-[10px] text-[#A5A7AC]">PRO · GT3-SPEC</p>
               </div>
-              <div>
-                <p className="text-[9px] font-semibold leading-4 text-[#F4ECE0]">Studio Sandbox</p>
-                <p className="text-[8px] leading-3 text-[#948777]">Local workspace</p>
-              </div>
-            </>
-          )}
+            )}
+            {!collapsed && <Settings className="h-3.5 w-3.5 shrink-0 text-[#747982]" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setSurface('marketing')}
+            aria-label="Open Marketing Site"
+            title="Open Marketing Site"
+            className="flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-lg border border-[#747982]/20 bg-[#17191E] text-[#A5A7AC] transition-colors hover:border-[#747982]/45 hover:bg-[#202329] hover:text-[#F5F5F2]"
+          >
+            {collapsed ? <ExternalLink className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" />}
+          </button>
         </div>
       </div>
 
+      {/* Tooltip / Telemetry Peek */}
       {createPortal(
         <AnimatePresence>
           {peek && PeekIcon && (
@@ -175,29 +161,26 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
               animate={{ opacity: 1, x: 0, scale: 1 }}
               exit={{ opacity: 0, x: -4, scale: 0.98 }}
               transition={{ duration: 0.14, ease: 'easeOut' }}
-              className="pointer-events-none fixed z-[80] w-[248px] rounded-2xl border border-[#E6CFA8]/[0.16] bg-[#241E17]/[0.97] p-3.5 text-[#F4ECE0] shadow-[0_20px_56px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(230,207,168,0.08)] backdrop-blur-xl"
+              className="pointer-events-none fixed z-[80] w-[256px] rounded-xl border border-[#747982]/35 bg-[#17191E]/98 p-3.5 text-[#F5F5F2] shadow-[0_20px_56px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.06)] backdrop-blur-md"
               style={{ left: peek.left, top: peek.top }}
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#E6CFA8]/[0.14] bg-[#E6CFA8]/[0.07] text-[#D8C39D]">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#C5B9A5]/35 bg-[#C5B9A5]/12 text-[#C5B9A5]">
                     <PeekIcon className="h-4 w-4" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
                     <p className="truncate text-xs font-semibold">{peek.item.label}</p>
-                    <p className="mt-0.5 truncate font-mono text-[8px] uppercase tracking-wider text-[#948777]">
+                    <p className="mt-0.5 truncate font-mono text-[9px] uppercase tracking-wider text-[#86B9D5]">
                       {peek.counter.value} {peek.counter.label}
                     </p>
                   </div>
                 </div>
-                <kbd className="shrink-0 rounded-md border border-[#E6CFA8]/[0.12] bg-[#161210] px-1.5 py-1 font-mono text-[8px] text-[#C8BDAA]">
+                <kbd className="shrink-0 rounded border border-[#747982]/30 bg-[#202329] px-1.5 py-0.5 font-mono text-[9px] text-[#D8CCB9]">
                   {peek.item.shortcut}
                 </kbd>
               </div>
-              <p className="mt-3 text-[10px] leading-4 text-[#B9AC98]">{peek.item.description}</p>
-              <div className="mt-3 border-t border-[#E6CFA8]/[0.1] pt-2 font-mono text-[8px] uppercase tracking-[0.12em] text-[#8F826F]">
-                Workspace module
-              </div>
+              <p className="mt-2.5 text-[11px] leading-4 text-[#A5A7AC]">{peek.item.description}</p>
             </motion.aside>
           )}
         </AnimatePresence>,

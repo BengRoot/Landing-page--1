@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Activity, Bot, CheckSquare, FileUp, PenLine } from 'lucide-react';
+import { Activity, Bot, CheckSquare, FileUp, PenLine, Zap } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import { Button } from '@/components/ui';
 import { SignalStage } from './SignalStage';
@@ -21,7 +21,7 @@ function getInitialHeaderMeta() {
 }
 
 /**
- * Editorial dashboard hero with primary workspace actions and an interactive signal preview.
+ * CARBON VELOCITY Performance Control Center header with telemetry status & quick-launch controls.
  */
 export function WelcomeHeader() {
   const { tasks, setActiveRoute, setQuickAddTaskOpen } = useWorkspace();
@@ -34,46 +34,44 @@ export function WelcomeHeader() {
   return (
     <section
       aria-label="Workspace overview"
-      className="grid gap-8 pb-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center xl:gap-10"
+      className="grid gap-6 pb-1 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:items-center xl:gap-10"
     >
-      <div className="relative z-10 py-1 sm:py-3">
+      <div className="relative z-10 py-1 sm:py-2">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <span className="h-px w-7 bg-gradient-to-r from-[#E6CFA8] to-[#D97706]" />
-          <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#D8C39D]">
-            Nexa OS / Workspace
+          <span className="h-0.5 w-7 bg-[#C5B9A5]" />
+          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#C5B9A5]">
+            Performance Control Center
           </span>
-          <span className="rounded-full border border-[#E6CFA8]/15 bg-[#E6CFA8]/[0.05] px-2 py-0.5 font-mono text-[9px] tabular-nums text-[#C8B99F]">
+          <span className="rounded-md border border-[#747982]/30 bg-[#17191E] px-2 py-0.5 font-mono text-[10px] tabular-nums text-[#D8CCB9]">
             {dateLabel} · {timeLabel}
           </span>
         </div>
 
-        <h2 className="font-editorial mt-5 max-w-[11ch] text-[clamp(2.7rem,5vw,4.35rem)] leading-[0.96] tracking-[-0.045em] text-[#F4ECE0]">
-          From signal
+        <h2 className="font-display mt-4 max-w-[14ch] text-[clamp(2.2rem,4.4vw,3.65rem)] font-bold leading-[1.02] tracking-[-0.035em] text-[#F5F5F2]">
+          Precision command
           <br />
-          to structure.
+          for intelligent work.
         </h2>
-        <p className="mt-4 max-w-lg text-sm leading-6 text-[#C8BDAA] sm:text-[15px] sm:leading-7">
-          Bring documents, priorities, and AI into one considered workspace for clear decisions
-          and steady progress.
+        <p className="mt-3.5 max-w-lg text-sm leading-6 text-[#D8CCB9] sm:text-[15px]">
+          Monitor active workloads, orchestrate AI operations, and execute high-priority
+          deliverables from one high-contrast cockpit.
         </p>
 
         <div className="mt-5 flex flex-wrap items-center gap-2.5">
           <Button
-            size="md"
+            size="lg"
             leftIcon={<PenLine className="h-4 w-4" />}
             onClick={() => setActiveRoute('writer')}
-            className="h-11 rounded-xl border-[#E6CFA8] bg-[#E6CFA8] px-4 text-[#161210] shadow-[0_8px_24px_rgba(230,207,168,0.12)] hover:border-[#F0DDB9] hover:bg-[#F0DDB9]"
           >
-            Create a draft
+            Launch AI Writer
           </Button>
           <Button
-            size="md"
+            size="lg"
             variant="secondary"
-            leftIcon={<Bot className="h-4 w-4 text-[#E6CFA8]" />}
+            leftIcon={<Bot className="h-4 w-4 text-[#86B9D5]" />}
             onClick={() => setActiveRoute('assistant')}
-            className="h-11 rounded-xl border-white/[0.14] bg-white/[0.045] px-4 text-[#F4ECE0] backdrop-blur-xl hover:border-[#E6CFA8]/30 hover:bg-[#E6CFA8]/[0.07]"
           >
-            Ask Nexa
+            Intelligence Cockpit
           </Button>
         </div>
 
@@ -81,32 +79,41 @@ export function WelcomeHeader() {
           <button
             type="button"
             onClick={() => setActiveRoute('documents')}
-            className="inline-flex cursor-pointer items-center gap-1.5 text-[10px] text-[#B9AC98] transition-colors hover:text-[#F4ECE0]"
+            className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-[#A5A7AC] transition-colors hover:text-[#F5F5F2]"
           >
-            <FileUp className="h-3.5 w-3.5 text-[#D6B678]" aria-hidden="true" />
-            Analyze a document
+            <FileUp className="h-3.5 w-3.5 text-[#86B9D5]" aria-hidden="true" />
+            Analyze document
           </button>
-          <span className="h-3 w-px bg-white/[0.12]" aria-hidden="true" />
+          <span className="h-3 w-px bg-[#747982]/30" aria-hidden="true" />
           <button
             type="button"
             onClick={() => setQuickAddTaskOpen(true)}
-            className="inline-flex cursor-pointer items-center gap-1.5 text-[10px] text-[#B9AC98] transition-colors hover:text-[#F4ECE0]"
+            className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-[#A5A7AC] transition-colors hover:text-[#F5F5F2]"
           >
-            <CheckSquare className="h-3.5 w-3.5 text-[#D6B678]" aria-hidden="true" />
-            Add a task
+            <CheckSquare className="h-3.5 w-3.5 text-[#C5B9A5]" aria-hidden="true" />
+            Queue task
+          </button>
+          <span className="h-3 w-px bg-[#747982]/30" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={() => setActiveRoute('automation')}
+            className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-[11px] text-[#A5A7AC] transition-colors hover:text-[#F5F5F2]"
+          >
+            <Zap className="h-3.5 w-3.5 text-[#78B89A]" aria-hidden="true" />
+            Automation flows
           </button>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#E6CFA8]/[0.12] pt-3">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[8px] uppercase tracking-[0.12em] text-[#B9AC98]">
-            <Activity className="h-3 w-3 text-[#D6B678]" aria-hidden="true" />
-            Workspace ready
+        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#747982]/22 pt-3">
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[#78B89A]">
+            <Activity className="h-3 w-3" aria-hidden="true" />
+            Systems nominal
           </span>
-          <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#8F8576]">
-            {pendingCount} active · {urgentCount} urgent
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#A5A7AC]">
+            {pendingCount} active · <span className="text-[#C5B9A5]">{urgentCount} urgent</span>
           </span>
-          <span className="font-mono text-[8px] uppercase tracking-[0.12em] text-[#8F8576]">
-            Local demo
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#747982]">
+            GT3-SPEC · Local
           </span>
         </div>
       </div>

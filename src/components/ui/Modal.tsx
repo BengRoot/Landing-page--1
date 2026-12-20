@@ -19,7 +19,7 @@ const widthClasses = {
 };
 
 /**
- * Accessible dialog modal with Escape handling and restrained backdrop blur.
+ * CARBON VELOCITY dialog modal with Escape handling and precision titanium framing.
  */
 export function Modal({
   open,
@@ -55,7 +55,7 @@ export function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/65 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#101114]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
           <motion.div
@@ -64,7 +64,7 @@ export function Modal({
             exit={{ opacity: 0, scale: 0.98, y: 6 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className={cn(
-              'relative z-10 w-full bg-[#10131C] border border-[#2E374D] rounded-xl p-6 shadow-2xl',
+              'relative z-10 w-full bg-[#17191E] border border-[#747982]/35 rounded-xl p-6 shadow-[0_24px_64px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.06)]',
               widthClasses[maxWidth],
             )}
           >
@@ -72,19 +72,19 @@ export function Modal({
               <div>
                 <h2
                   id="vellum-modal-title"
-                  className="text-base font-semibold text-[#F8FAFC] font-display"
+                  className="text-base font-semibold text-[#F5F5F2] font-display"
                 >
                   {title}
                 </h2>
                 {description && (
-                  <p className="text-xs text-[#94A3B8] mt-1">{description}</p>
+                  <p className="text-xs text-[#A5A7AC] mt-1">{description}</p>
                 )}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#151926] transition-colors cursor-pointer"
+                className="p-1.5 rounded-lg text-[#A5A7AC] hover:text-[#F5F5F2] hover:bg-[#292D34] transition-colors cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>

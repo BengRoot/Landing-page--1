@@ -2,16 +2,17 @@
 @import "./tokens.css";
 
 @layer base {
-  body {
-    background-color: var(--bg-canvas);
-    color: var(--text-primary);
-  }
-
   html {
     font-family: var(--font-sans);
-    background-color: var(--bg-canvas);
+    background-color: var(--bg-obsidian);
     color: var(--text-primary);
     color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
   }
 
   h1, h2, h3, h4, .font-display {
@@ -23,39 +24,53 @@
     font-family: var(--font-editorial);
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   code, pre, kbd, .font-mono {
     font-family: var(--font-mono);
   }
 
-  /* Accessible focus ring */
+  /* Restrained champagne focus ring */
   *:focus-visible {
-    outline: 2px solid var(--accent-primary);
+    outline: 2px solid var(--accent-racing);
     outline-offset: 2px;
   }
 
-  /* Subtle dark scrollbars */
+  /* Precision dark scrollbars */
   ::-webkit-scrollbar {
     width: 6px;
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: transparent;
+    background: var(--bg-obsidian);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(230, 207, 168, 0.16);
+    background: rgba(165, 167, 172, 0.3);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(230, 207, 168, 0.28);
+    background: rgba(197, 185, 165, 0.55);
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Subtle carbon-fibre micro-weave for selective performance accents */
+.carbon-weave {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.018) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.018) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.25) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.25) 75%);
+  background-size: 8px 8px;
+  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
+}
+
+.app-canvas {
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(197, 185, 165, 0.055), transparent 65%),
+    radial-gradient(ellipse 60% 35% at 85% 0%, rgba(134, 185, 213, 0.035), transparent 55%);
 }
 
 .dashboard-ambient {
@@ -64,13 +79,12 @@
   top: -3rem;
   left: -1.5rem;
   right: -1.5rem;
-  height: 34rem;
+  height: 30rem;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(230, 207, 168, 0.085), transparent 42%),
-    radial-gradient(ellipse at 12% 6%, rgba(217, 119, 6, 0.055), transparent 38%),
-    radial-gradient(ellipse at 74% 0%, rgba(230, 207, 168, 0.045), transparent 34%),
-    linear-gradient(180deg, rgba(22, 18, 16, 0.02), rgba(22, 18, 16, 0));
+    radial-gradient(ellipse at 18% 0%, rgba(197, 185, 165, 0.08), transparent 44%),
+    radial-gradient(ellipse at 78% 4%, rgba(134, 185, 213, 0.05), transparent 40%),
+    linear-gradient(180deg, rgba(23, 25, 30, 0.25), rgba(16, 17, 20, 0));
   mask-image: linear-gradient(180deg, #000 0%, transparent 92%);
 }
 
@@ -83,8 +97,8 @@
   z-index: -1;
   inset: -35%;
   background:
-    radial-gradient(ellipse at 28% 42%, rgba(230, 207, 168, 0.14), transparent 34%),
-    radial-gradient(ellipse at 78% 52%, rgba(217, 119, 6, 0.1), transparent 36%);
+    radial-gradient(ellipse at 24% 40%, rgba(197, 185, 165, 0.1), transparent 36%),
+    radial-gradient(ellipse at 78% 55%, rgba(134, 185, 213, 0.08), transparent 38%);
   content: '';
   filter: blur(28px);
   pointer-events: none;
@@ -97,11 +111,11 @@
   z-index: 0;
   inset: 0;
   background-image:
-    linear-gradient(rgba(230, 207, 168, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(230, 207, 168, 0.025) 1px, transparent 1px);
-  background-size: 32px 32px;
+    linear-gradient(rgba(165, 167, 172, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(165, 167, 172, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
   content: '';
-  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 78%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 80%);
   pointer-events: none;
 }
 
@@ -145,12 +159,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .signal-stage::before,
   .signal-flow-line,
   .signal-flow-arrow {
     animation: none;
   }
-
   .signal-stage-tilt {
     transform: none;
     transition: none;
@@ -161,6 +177,6 @@
   .dashboard-ambient {
     left: -1rem;
     right: -1rem;
-    height: 28rem;
+    height: 24rem;
   }
 }
