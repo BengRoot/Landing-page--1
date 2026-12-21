@@ -14,7 +14,7 @@ import {
   User,
 } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
-import { Badge, Button, Card, Skeleton, useToast } from '@/components/ui';
+import { Badge, Button, Card, FormattedText, Skeleton, useToast } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { createId } from '@/lib/createId';
 import { generateAssistantReply } from '@/services/aiClient';
@@ -374,15 +374,19 @@ export function AssistantView() {
                       )}
                       <div
                         className={cn(
-                          'max-w-[82%] rounded-xl px-4 py-3 text-sm leading-relaxed',
+                          'max-w-[82%] rounded px-4 py-3 text-sm leading-relaxed',
                           isUser
-                            ? 'bg-[#E8DFC8]/12 border border-[#E8DFC8]/35 text-[#F5F5F2]'
-                            : 'bg-[#0E0E0E] border border-[#747982]/25 text-[#D8CCB9]',
+                            ? 'bg-[#7C5CFF]/15 border border-[#7C5CFF]/35 text-[#F6F5F1]'
+                            : 'bg-[#07080A] border border-white/[0.085] text-[#D1D5DB]',
                         )}
                       >
-                        <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed">
-                          {msg.content}
-                        </pre>
+                        {isUser ? (
+                          <p className="whitespace-pre-wrap text-sm leading-relaxed">
+                            {msg.content}
+                          </p>
+                        ) : (
+                          <FormattedText content={msg.content} size="sm" />
+                        )}
                         <div className="flex items-center justify-between gap-4 mt-2.5 pt-2 border-t border-[#747982]/20">
                           <span className="font-mono text-[10px] text-[#747982]">
                             {msg.timestamp}

@@ -2,6 +2,7 @@ export { Badge, type BadgeVariant } from './Badge';
 export { Button, type ButtonSize, type ButtonVariant } from './Button';
 export { Card, CardDescription, CardHeader, CardTitle } from './Card';
 export { EmptyState } from './EmptyState';
+export { FormattedText } from './FormattedText';
 export { Input, Textarea } from './Input';
 export { Modal } from './Modal';
 export { Skeleton } from './Skeleton';

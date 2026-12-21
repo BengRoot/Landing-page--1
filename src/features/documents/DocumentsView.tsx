@@ -20,6 +20,7 @@ import {
   CardHeader,
   CardTitle,
   EmptyState,
+  FormattedText,
   useToast,
 } from '@/components/ui';
 import { cn } from '@/lib/cn';
@@ -345,9 +346,15 @@ export function DocumentsView() {
                 </div>
                 <Badge variant="default">{selectedDoc.extension}</Badge>
               </CardHeader>
-              <pre className="flex-1 overflow-y-auto whitespace-pre-wrap font-mono text-xs text-[#D8CCB9] leading-relaxed bg-[#0A0A0A] border border-[#747982]/25 rounded-lg p-3.5">
-                {selectedDoc.rawText}
-              </pre>
+              {selectedDoc.extension === '.md' || selectedDoc.extension === '.txt' ? (
+                <div className="flex-1 overflow-y-auto bg-[#07080A] border border-white/[0.085] rounded p-4">
+                  <FormattedText content={selectedDoc.rawText} size="xs" />
+                </div>
+              ) : (
+                <pre className="flex-1 overflow-y-auto whitespace-pre-wrap font-mono text-xs text-[#9EA3AE] leading-relaxed bg-[#07080A] border border-white/[0.085] rounded p-3.5">
+                  {selectedDoc.rawText}
+                </pre>
+              )}
             </Card>
           )}
 

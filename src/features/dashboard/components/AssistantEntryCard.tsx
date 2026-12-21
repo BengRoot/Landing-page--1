@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
-import { Badge, Button, Card, useToast } from '@/components/ui';
+import { Badge, Button, Card, FormattedText, useToast } from '@/components/ui';
 import { createId } from '@/lib/createId';
 import { generateAssistantReply, type AssistantReplyResult } from '@/services/aiClient';
 
@@ -154,150 +154,26 @@ export function AssistantEntryCard() {
   };
 
   return (
-    <Card padding="lg" carbon className="relative">
-      <AnimatePresence>
-        {threadOpen && (
-          <motion.section
-            initial={{ opacity: 0, y: 10, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.985 }}
-            transition={{ duration: 0.16, ease: 'easeOut' }}
-            aria-label="Nexa Assistant thread"
-            className="absolute bottom-[calc(100%+12px)] right-0 z-40 flex max-h-[min(68vh,560px)] w-full flex-col overflow-hidden rounded-2xl border border-[#747982]/40 bg-[#0A0A0A]/98 shadow-[0_24px_90px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:w-[min(560px,calc(100vw-2rem))]"
-          >
-            <header className="flex items-center justify-between gap-3 border-b border-[#747982]/25 px-4 py-3.5">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#86B9D5]/40 bg-[#86B9D5]/12 text-[#86B9D5]">
-                  <Bot className="h-4 w-4" />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-xs font-semibold text-[#F5F5F2]">Intelligence Cockpit</p>
-                  <p className="mt-0.5 truncate text-[10px] text-[#A5A7AC]">
-                    {preferLive
-                      ? 'Live route selected · server key required'
-                      : 'Workspace telemetry context'}
-                  </p>
-                </div>
-                <Badge variant={latestTurn?.mode === 'live' ? 'success' : 'cyan'}>
-                  {latestTurn?.mode === 'live' ? 'Live' : 'Demo'}
-                </Badge>
-              </div>
-              <div className="flex shrink-0 items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => launchAssistantWithPrompt(prompt.trim() || latestTurn?.prompt || 'Help me prioritize my workspace')}
-                  title="Open full Intelligence Cockpit"
-                  aria-label="Open full Assistant module"
-                  className="rounded-lg p-2 text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
-                >
-                  <ArrowUpRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setThreadOpen(false)}
-                  aria-label="Close assistant thread"
-                  className="rounded-lg p-2 text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </header>
-
-            <div ref={threadRef} className="min-h-36 flex-1 space-y-4 overflow-y-auto p-4">
-              {turns.length === 0 && !streamingTurn && (
-                <div className="flex h-full min-h-32 flex-col items-center justify-center text-center">
-                  <Sparkles className="h-5 w-5 text-[#86B9D5]" />
-                  <p className="mt-2 text-xs font-medium text-[#F5F5F2]">
-                    Ready for operational commands.
-                  </p>
-                  <p className="mt-1 max-w-xs text-[11px] leading-5 text-[#A5A7AC]">
-                    Ask about priorities, draft a client update, or plan your next sprint.
-                  </p>
-                </div>
-              )}
-              {turns.map((turn) => (
-                <div key={turn.id} className="space-y-2.5">
-                  <p className="ml-auto w-fit max-w-[88%] rounded-xl border border-[#E8DFC8]/35 bg-[#E8DFC8]/12 px-3 py-2 text-xs leading-5 text-[#F5F5F2]">
-                    {turn.prompt}
-                  </p>
-                  <div className="rounded-xl border border-[#747982]/25 bg-[#0E0E0E] px-3.5 py-3">
-                    <p className="whitespace-pre-wrap text-xs leading-6 text-[#D8CCB9]">
-                      {turn.content}
-                    </p>
-                    <p className="mt-2 font-mono text-[9px] uppercase tracking-wider text-[#86B9D5]">
-                      {turn.mode === 'live' ? 'Live response' : 'Demo response'}
-                    </p>
-                  </div>
-                </div>
-              ))}
-              {streamingTurn && (
-                <div className="space-y-2.5">
-                  <p className="ml-auto w-fit max-w-[88%] rounded-xl border border-[#E8DFC8]/35 bg-[#E8DFC8]/12 px-3 py-2 text-xs leading-5 text-[#F5F5F2]">
-                    {streamingTurn.prompt}
-                  </p>
-                  <div className="rounded-xl border border-[#86B9D5]/30 bg-[#0E0E0E] px-3.5 py-3">
-                    <p className="whitespace-pre-wrap text-xs leading-6 text-[#D8CCB9]">
-                      {streamingTurn.content}
-                      {isGenerating && (
-                        <span className="ml-1 inline-block h-3 w-1 animate-pulse bg-[#86B9D5] align-middle" />
-                      )}
-                    </p>
-                    {streamingTurn.content.length === 0 && (
-                      <span className="inline-flex items-center gap-2 text-[11px] text-[#86B9D5]">
-                        <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
-                        Processing workspace telemetry…
-                      </span>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            <footer className="flex items-center justify-between border-t border-[#747982]/25 px-4 py-2.5">
-              <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#A5A7AC]">
-                Context · {tasks.filter((task) => task.status !== 'done').length} open tasks
-              </span>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => void handleCopy()}
-                  disabled={!latestTurn}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[10px] text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2] disabled:opacity-40"
-                >
-                  {copied ? <Check className="h-3 w-3 text-[#78B89A]" /> : <Copy className="h-3 w-3" />}
-                  {copied ? 'Copied' : 'Copy'}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleExport}
-                  disabled={turns.length === 0}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1.5 text-[10px] text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2] disabled:opacity-40"
-                >
-                  <Download className="h-3 w-3" />
-                  Export .md
-                </button>
-              </div>
-            </footer>
-          </motion.section>
-        )}
-      </AnimatePresence>
-
+    <Card
+      padding="lg"
+      className="relative bg-[#0F1116] border-white/[0.1] border-t-2 border-t-[#7C5CFF]"
+    >
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#86B9D5]/40 bg-[#86B9D5]/12 text-[#86B9D5]">
+          <div className="flex h-9 w-9 items-center justify-center rounded border border-[#7C5CFF]/40 bg-[#7C5CFF]/12 text-[#9E87FF]">
             <Bot className="h-4 w-4" aria-hidden="true" />
           </div>
           <div>
-            <h3 className="text-sm font-semibold tracking-tight text-[#F5F5F2]">
-              Nexa Intelligence Command
+            <h3 className="text-sm font-semibold tracking-tight text-[#F6F5F1]">
+              Vellum Intelligence Command
             </h3>
-            <p className="text-[11px] text-[#A5A7AC]">
+            <p className="text-[11px] text-[#9EA3AE]">
               Query active tasks, generate executive briefs, or launch the full cockpit.
             </p>
           </div>
         </div>
         <div className="flex items-center gap-2 self-start sm:self-auto">
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#9EA3AE]">
             {preferLive ? 'Live route' : 'Demo'}
           </span>
           <button
@@ -308,12 +184,12 @@ export function AssistantEntryCard() {
             onClick={() => setPreferLive((value) => !value)}
             className={`relative h-5 w-9 cursor-pointer rounded-full border transition-colors ${
               preferLive
-                ? 'border-[#86B9D5] bg-[#86B9D5]/30'
-                : 'border-[#747982]/40 bg-[#0E0E0E]'
+                ? 'border-[#38BDF8] bg-[#38BDF8]/30'
+                : 'border-white/[0.16] bg-[#07080A]'
             }`}
           >
             <span
-              className={`absolute top-0.5 h-3.5 w-3.5 rounded-full bg-[#F5F5F2] shadow transition-transform ${
+              className={`absolute top-0.5 h-3.5 w-3.5 rounded-full bg-[#F6F5F1] shadow transition-transform ${
                 preferLive ? 'translate-x-[17px]' : 'translate-x-0.5'
               }`}
             />
@@ -332,15 +208,15 @@ export function AssistantEntryCard() {
               if (error) setError('');
             }}
             placeholder="Issue an AI command: priorities, plans, or client updates…"
-            aria-label="Prompt for Nexa Assistant"
+            aria-label="Prompt for Vellum Assistant"
             aria-invalid={Boolean(error)}
-            className="h-11 min-w-0 flex-1 rounded-xl border border-[#747982]/30 bg-[#0A0A0A] px-4 text-sm text-[#F5F5F2] outline-none transition-all placeholder:text-[#747982] hover:border-[#747982]/55 focus:border-[#86B9D5] focus:ring-1 focus:ring-[#86B9D5]/40"
+            className="h-10 min-w-0 flex-1 rounded border border-white/[0.1] bg-[#07080A] px-3.5 text-sm text-[#F6F5F1] outline-none transition-all placeholder:text-[#5C626E] hover:border-white/[0.2] focus:border-[#7C5CFF] focus:ring-1 focus:ring-[#7C5CFF]/35"
           />
           <Button
             type="submit"
             isLoading={isGenerating}
             leftIcon={<Send className="h-3.5 w-3.5" />}
-            className="h-11 rounded-xl px-5"
+            className="h-10 px-5"
           >
             Execute
           </Button>
@@ -348,7 +224,7 @@ export function AssistantEntryCard() {
             <Button
               variant="secondary"
               type="button"
-              className="h-11 rounded-xl"
+              className="h-10"
               onClick={() => setThreadOpen((open) => !open)}
               aria-expanded={threadOpen}
             >
@@ -356,11 +232,11 @@ export function AssistantEntryCard() {
             </Button>
           )}
         </div>
-        {error && <p className="text-xs text-[#D77C78]">{error}</p>}
+        {error && <p className="text-xs text-[#FCA5A5]">{error}</p>}
       </form>
 
       <div className="mt-3.5 flex flex-wrap items-center gap-2">
-        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#747982]">
+        <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#5C626E]">
           Presets
         </span>
         {STARTER_PROMPTS.map((item) => (
@@ -371,12 +247,148 @@ export function AssistantEntryCard() {
               setPrompt(item);
               inputRef.current?.focus();
             }}
-            className="cursor-pointer rounded-md border border-[#747982]/25 bg-[#0E0E0E] px-2.5 py-1 text-[11px] text-[#D8CCB9] transition-colors hover:border-[#86B9D5]/45 hover:text-[#F5F5F2]"
+            className="cursor-pointer rounded border border-white/[0.085] bg-[#07080A] px-2.5 py-1 text-[11px] text-[#9EA3AE] transition-colors hover:border-[#7C5CFF]/45 hover:text-[#F6F5F1]"
           >
             {item}
           </button>
         ))}
       </div>
+
+      {/* Expandable Downward Telemetry Console */}
+      <AnimatePresence initial={false}>
+        {threadOpen && (
+          <motion.section
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            aria-label="Vellum Assistant thread"
+            className="overflow-hidden"
+          >
+            <div className="mt-5 flex max-h-[420px] flex-col overflow-hidden rounded border border-white/[0.1] bg-[#07080A]">
+              <header className="flex items-center justify-between gap-3 border-b border-white/[0.085] bg-[#141821] px-4 py-2.5">
+                <div className="flex min-w-0 items-center gap-2.5">
+                  <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
+                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#F6F5F1]">
+                    Command Output
+                  </p>
+                  <Badge variant={latestTurn?.mode === 'live' ? 'success' : 'cyan'}>
+                    {latestTurn?.mode === 'live' ? 'Live' : 'Demo'}
+                  </Badge>
+                  <span className="hidden truncate font-mono text-[10px] text-[#5C626E] sm:inline">
+                    {preferLive
+                      ? 'Live route selected · server key required'
+                      : 'Workspace telemetry context'}
+                  </span>
+                </div>
+                <div className="flex shrink-0 items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      launchAssistantWithPrompt(
+                        prompt.trim() ||
+                          latestTurn?.prompt ||
+                          'Help me prioritize my workspace',
+                      )
+                    }
+                    title="Open full Intelligence Cockpit"
+                    aria-label="Open full Assistant module"
+                    className="cursor-pointer rounded p-1.5 text-[#9EA3AE] transition-colors hover:bg-[#0F1116] hover:text-[#F6F5F1]"
+                  >
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setThreadOpen(false)}
+                    aria-label="Close assistant thread"
+                    className="cursor-pointer rounded p-1.5 text-[#9EA3AE] transition-colors hover:bg-[#0F1116] hover:text-[#F6F5F1]"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </header>
+
+              <div ref={threadRef} className="min-h-36 flex-1 space-y-4 overflow-y-auto p-4">
+                {turns.length === 0 && !streamingTurn && (
+                  <div className="flex h-full min-h-28 flex-col items-center justify-center text-center">
+                    <Sparkles className="h-4 w-4 text-[#38BDF8]" />
+                    <p className="mt-2 text-xs font-medium text-[#F6F5F1]">
+                      Ready for operational commands.
+                    </p>
+                    <p className="mt-1 max-w-xs text-[11px] leading-5 text-[#9EA3AE]">
+                      Ask about priorities, draft a client update, or plan your next sprint.
+                    </p>
+                  </div>
+                )}
+                {turns.map((turn) => (
+                  <div key={turn.id} className="space-y-2.5">
+                    <p className="ml-auto w-fit max-w-[88%] rounded border border-[#7C5CFF]/35 bg-[#7C5CFF]/15 px-3 py-2 text-xs leading-5 text-[#F6F5F1]">
+                      {turn.prompt}
+                    </p>
+                    <div className="rounded border border-white/[0.085] bg-[#0F1116] px-3.5 py-3">
+                      <FormattedText content={turn.content} size="xs" />
+                      <p className="mt-2 font-mono text-[9px] uppercase tracking-wider text-[#38BDF8]">
+                        {turn.mode === 'live' ? 'Live response' : 'Demo response'}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+                {streamingTurn && (
+                  <div className="space-y-2.5">
+                    <p className="ml-auto w-fit max-w-[88%] rounded border border-[#7C5CFF]/35 bg-[#7C5CFF]/15 px-3 py-2 text-xs leading-5 text-[#F6F5F1]">
+                      {streamingTurn.prompt}
+                    </p>
+                    <div className="rounded border border-[#38BDF8]/30 bg-[#0F1116] px-3.5 py-3">
+                      {streamingTurn.content.length > 0 && (
+                        <FormattedText content={streamingTurn.content} size="xs" />
+                      )}
+                      {isGenerating && streamingTurn.content.length > 0 && (
+                        <span className="mt-1 inline-block h-3 w-1 animate-pulse bg-[#38BDF8]" />
+                      )}
+                      {streamingTurn.content.length === 0 && (
+                        <span className="inline-flex items-center gap-2 text-[11px] text-[#38BDF8]">
+                          <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
+                          Processing workspace telemetry…
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              <footer className="flex items-center justify-between border-t border-white/[0.085] bg-[#0F1116] px-4 py-2">
+                <span className="font-mono text-[9px] uppercase tracking-[0.14em] tabular-nums text-[#9EA3AE]">
+                  Context · {tasks.filter((task) => task.status !== 'done').length} open tasks
+                </span>
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
+                    onClick={() => void handleCopy()}
+                    disabled={!latestTurn}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 text-[10px] text-[#9EA3AE] transition-colors hover:bg-[#141821] hover:text-[#F6F5F1] disabled:opacity-40"
+                  >
+                    {copied ? (
+                      <Check className="h-3 w-3 text-[#10B981]" />
+                    ) : (
+                      <Copy className="h-3 w-3" />
+                    )}
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleExport}
+                    disabled={turns.length === 0}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded px-2 py-1 text-[10px] text-[#9EA3AE] transition-colors hover:bg-[#141821] hover:text-[#F6F5F1] disabled:opacity-40"
+                  >
+                    <Download className="h-3 w-3" />
+                    Export .md
+                  </button>
+                </div>
+              </footer>
+            </div>
+          </motion.section>
+        )}
+      </AnimatePresence>
     </Card>
   );
 }
