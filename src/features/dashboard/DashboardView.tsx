@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion';
-import { AssistantEntryCard } from './components/AssistantEntryCard';
 import { KpiGrid } from './components/KpiGrid';
 import { PendingTasksCard } from './components/PendingTasksCard';
 import { RecentActivityCard } from './components/RecentActivityCard';
@@ -25,8 +24,6 @@ export function DashboardView() {
           <PendingTasksCard />
           <RecentActivityCard />
         </div>
-
-        <AssistantEntryCard />
       </div>
     </motion.div>
   );

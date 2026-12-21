@@ -20,6 +20,7 @@ import {
   CardHeader,
   CardTitle,
   EmptyState,
+  FormattedText,
   Skeleton,
   Textarea,
   useToast,
@@ -451,16 +452,14 @@ export function WriterView() {
               <Skeleton className="h-24 w-full mt-4" />
             </div>
           ) : activeDraft ? (
-            <div className="flex-1 bg-[#0A0A0A] border border-[#747982]/25 rounded-xl p-5 sm:p-6 overflow-y-auto">
-              <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-[#747982]/20">
-                <span className="font-mono text-[11px] text-[#86B9D5]">
+            <div className="flex-1 bg-[#07080A] border border-white/[0.085] rounded p-5 sm:p-6 overflow-y-auto">
+              <div className="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-white/[0.085]">
+                <span className="font-mono text-[11px] text-[#38BDF8]">
                   {activeDraft.contentType.replace('_', ' ').toUpperCase()} · {activeDraft.tone.toUpperCase()}
                 </span>
                 <Badge variant="success">Compiled</Badge>
               </div>
-              <pre className="whitespace-pre-wrap font-sans text-sm text-[#D8CCB9] leading-relaxed">
-                {activeDraft.content}
-              </pre>
+              <FormattedText content={activeDraft.content} size="sm" className="max-w-prose" />
             </div>
           ) : (
             <EmptyState
