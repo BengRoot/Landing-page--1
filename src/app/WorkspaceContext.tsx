@@ -10,6 +10,7 @@ import { WorkspaceContext } from './useWorkspace';
 import type {
   ActivityItem,
   NavRoute,
+  WorkspaceCounts,
   WorkspaceNotification,
   WorkspaceStats,
   WorkspaceTask,
@@ -159,6 +160,23 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     [tasks],
   );
 
+  const restoreTask = useCallback((task: WorkspaceTask) => {
+    setTasks((prev) => {
+      if (prev.some((item) => item.id === task.id)) return prev;
+      return [task, ...prev];
+    });
+    setActivities((acts) => [
+      {
+        id: createId('act'),
+        module: 'tasks',
+        action: 'Task restored',
+        detail: task.title,
+        timestamp: 'Just now',
+      },
+      ...acts.slice(0, 11),
+    ]);
+  }, []);
+
   const toggleTaskDone = useCallback(
     (taskId: string) => {
       const task = tasks.find((item) => item.id === taskId);
@@ -268,6 +286,37 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
     [notifications],
   );
 
+  const counts = useMemo<WorkspaceCounts>(() => {
+    const totalTasks = tasks.length;
+    const completedTasks = tasks.filter((t) => t.status === 'done').length;
+    const openTasks = totalTasks - completedTasks;
+    const urgentTasks = tasks.filter(
+      (t) => t.status !== 'done' && t.priority === 'urgent',
+    ).length;
+    const highTasks = tasks.filter(
+      (t) => t.status !== 'done' && t.priority === 'high',
+    ).length;
+    const highPriorityOpen = urgentTasks + highTasks;
+    const completionRate =
+      totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+    const savedThreads = activities.filter((a) => a.module === 'assistant').length;
+
+    return {
+      totalTasks,
+      openTasks,
+      completedTasks,
+      urgentTasks,
+      highTasks,
+      highPriorityOpen,
+      completionRate,
+      docsAnalyzed: stats.docsAnalyzed,
+      wordsGenerated: stats.wordsGenerated,
+      draftsCount: stats.draftsCount,
+      savedThreads,
+      activitiesCount: activities.length,
+    };
+  }, [tasks, stats, activities]);
+
   return (
     <WorkspaceContext.Provider
       value={{
@@ -277,6 +326,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         setActiveRoute,
         tasks,
         addTask,
+        restoreTask,
         updateTask,
         deleteTask,
         toggleTaskDone,
@@ -289,6 +339,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
         markNotificationRead,
         markAllNotificationsRead,
         stats,
+        counts,
         quickAddTaskOpen,
         setQuickAddTaskOpen,
         pendingAssistantPrompt,

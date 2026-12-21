@@ -15,25 +15,25 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#E8DFC8] text-[#0A0A0A] hover:bg-[#D5BD96] border border-[#E8DFC8] shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_4px_18px_rgba(232,223,200,0.18)]',
+    'bg-[#F6F5F1] text-[#07080A] hover:bg-white border border-white/20 font-semibold shadow-[0_1px_0_0_rgba(255,255,255,0.35)_inset]',
   secondary:
-    'bg-[#0E0E0E] text-[#F5F5F2] hover:bg-[#191D26] border border-[#747982]/35 hover:border-[#747982]/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]',
+    'bg-[#141821] text-[#F6F5F1] hover:bg-[#191E2A] border border-white/[0.1] hover:border-white/[0.2]',
   ghost:
-    'bg-transparent text-[#D8CCB9] hover:text-[#F5F5F2] hover:bg-[#191D26]/60 border border-transparent',
+    'bg-transparent text-[#9EA3AE] hover:text-[#F6F5F1] hover:bg-[#141821] border border-transparent',
   danger:
-    'bg-[#E8DFC8]/12 text-[#D77C78] hover:bg-[#E8DFC8]/22 border border-[#E8DFC8]/35',
+    'bg-[#EF4444]/12 text-[#FCA5A5] hover:bg-[#EF4444]/20 border border-[#EF4444]/30',
   telemetry:
-    'bg-[#86B9D5]/12 text-[#86B9D5] hover:bg-[#86B9D5]/20 border border-[#86B9D5]/35',
+    'bg-[#38BDF8]/12 text-[#7DD3FC] hover:bg-[#38BDF8]/20 border border-[#38BDF8]/30',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded-lg',
-  md: 'h-9 px-4 text-xs sm:text-sm gap-2 rounded-lg',
-  lg: 'h-11 px-6 text-sm gap-2 rounded-xl',
+  sm: 'h-8 px-3 text-xs gap-1.5 rounded',
+  md: 'h-9 px-4 text-xs sm:text-sm gap-2 rounded',
+  lg: 'h-10 px-5 text-sm gap-2 rounded',
 };
 
 /**
- * CARBON VELOCITY interactive button primitive with machined bevels and racing-red primary action.
+ * Precision interactive button with 4px architectural corners and tactile press feedback.
  */
 export function Button({
   variant = 'primary',
@@ -52,7 +52,7 @@ export function Button({
       type={type}
       disabled={disabled || isLoading}
       className={cn(
-        'inline-flex select-none cursor-pointer items-center justify-center font-medium tracking-tight transition-all duration-150 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E8DFC8] disabled:pointer-events-none disabled:opacity-45',
+        'inline-flex select-none cursor-pointer items-center justify-center font-medium tracking-tight transition-all duration-150 active:scale-[0.985] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C5CFF] disabled:pointer-events-none disabled:opacity-45',
         variantClasses[variant],
         sizeClasses[size],
         className,

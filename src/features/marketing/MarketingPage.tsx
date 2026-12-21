@@ -26,7 +26,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="relative min-h-screen overflow-x-clip bg-[#0A0A0A] text-[#F0F2F4]">
+    <div className="relative min-h-screen overflow-x-clip bg-[#08090a] text-[#F5F5F2]">
       {/* Controlled ambient telemetry light */}
       {!shouldReduceMotion && (
         <motion.div

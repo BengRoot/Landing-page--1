@@ -186,21 +186,21 @@ export function WriterView() {
       transition={{ duration: 0.18, ease: 'easeOut' }}
       className="space-y-6"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#747982]/22">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.085]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#E8DFC8]" />
-            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
+            <span className="h-2 w-2 rounded-full bg-[#7C5CFF]" />
+            <h2 className="text-xl font-bold text-[#F6F5F1] font-display tracking-tight">
               Creative Engine
             </h2>
             <Badge variant="cyan">AI Writer</Badge>
           </div>
-          <p className="text-xs text-[#A5A7AC] mt-1">
+          <p className="text-xs text-[#9EA3AE] mt-1">
             Precision drafting studio for executive briefs, proposals, and technical specs.
           </p>
         </div>
         {activeDraft && (
-          <span className="font-mono text-[10px] uppercase tracking-wider text-[#78B89A]">
+          <span className="font-mono text-[10px] uppercase tracking-wider text-[#10B981]">
             ● Saved locally · {activeDraft.createdAt}
           </span>
         )}
@@ -211,7 +211,7 @@ export function WriterView() {
         <Card padding="lg" className="xl:col-span-5 space-y-5">
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <span className="block font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC] mb-2">
+              <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE] mb-2">
                 Format
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -221,10 +221,10 @@ export function WriterView() {
                     type="button"
                     onClick={() => setContentType(item.id)}
                     className={cn(
-                      'px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer',
+                      'px-2.5 py-1.5 rounded text-xs font-medium border transition-colors cursor-pointer',
                       contentType === item.id
-                        ? 'bg-[#E8DFC8] text-[#F5F5F2] border-[#E8DFC8]'
-                        : 'bg-[#0E0E0E] text-[#D8CCB9] border-[#747982]/25 hover:border-[#747982]/50 hover:text-[#F5F5F2]',
+                        ? 'bg-[#7C5CFF]/18 text-[#F6F5F1] border-[#7C5CFF]/50'
+                        : 'bg-[#07080A] text-[#9EA3AE] border-white/[0.1] hover:border-white/[0.2] hover:text-[#F6F5F1]',
                     )}
                   >
                     {item.label}
@@ -235,7 +235,7 @@ export function WriterView() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC] mb-2">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE] mb-2">
                   Tone Calibration
                 </span>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -245,10 +245,10 @@ export function WriterView() {
                       type="button"
                       onClick={() => setTone(item.id)}
                       className={cn(
-                        'px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer',
+                        'px-2.5 py-1.5 rounded text-xs font-medium border transition-colors cursor-pointer',
                         tone === item.id
-                          ? 'bg-[#86B9D5]/18 text-[#86B9D5] border-[#86B9D5]/60'
-                          : 'bg-[#0E0E0E] text-[#D8CCB9] border-[#747982]/25 hover:text-[#F5F5F2]',
+                          ? 'bg-[#38BDF8]/15 text-[#7DD3FC] border-[#38BDF8]/50'
+                          : 'bg-[#07080A] text-[#9EA3AE] border-white/[0.1] hover:text-[#F6F5F1]',
                       )}
                     >
                       {item.label}

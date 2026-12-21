@@ -2,6 +2,7 @@ import { createContext, useContext } from 'react';
 import type {
   ActivityItem,
   NavRoute,
+  WorkspaceCounts,
   WorkspaceNotification,
   WorkspaceStats,
   WorkspaceTask,
@@ -14,6 +15,7 @@ export interface WorkspaceContextValue {
   setActiveRoute: (route: NavRoute) => void;
   tasks: WorkspaceTask[];
   addTask: (task: Omit<WorkspaceTask, 'id' | 'createdAt'>) => void;
+  restoreTask: (task: WorkspaceTask) => void;
   updateTask: (taskId: string, patch: Partial<Omit<WorkspaceTask, 'id' | 'createdAt'>>) => void;
   deleteTask: (taskId: string) => void;
   toggleTaskDone: (taskId: string) => void;
@@ -26,6 +28,7 @@ export interface WorkspaceContextValue {
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
   stats: WorkspaceStats;
+  counts: WorkspaceCounts;
   quickAddTaskOpen: boolean;
   setQuickAddTaskOpen: (open: boolean) => void;
   pendingAssistantPrompt: string | null;

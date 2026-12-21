@@ -52,10 +52,10 @@ const STREAM_FILTERS: { id: StreamFilter; label: string }[] = [
 ];
 
 const PRIORITY_COLORS: Record<string, string> = {
-  Urgent: '#E8DFC8',
-  High: '#D9A96C',
-  Medium: '#86B9D5',
-  Low: '#78B89A',
+  Urgent: '#EF4444',
+  High: '#F59E0B',
+  Medium: '#7C5CFF',
+  Low: '#38BDF8',
 };
 
 /**
@@ -108,10 +108,10 @@ export function AnalyticsView() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `nexa-telemetry-${range}.csv`;
+    a.download = `vellum-telemetry-${range}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    pushToast({ title: 'Telemetry exported', description: `nexa-telemetry-${range}.csv`, tone: 'success' });
+    pushToast({ title: 'Telemetry exported', description: `vellum-telemetry-${range}.csv`, tone: 'success' });
   };
 
   return (
@@ -122,22 +122,22 @@ export function AnalyticsView() {
       className="space-y-6"
     >
       {/* Header & Telemetry Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#747982]/22">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-white/[0.085]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#E8DFC8]" />
-            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
+            <span className="h-2 w-2 rounded-full bg-[#7C5CFF]" />
+            <h2 className="text-xl font-bold text-[#F6F5F1] font-display tracking-tight">
               Racing Telemetry
             </h2>
             <Badge variant="demo">Live + Historical</Badge>
           </div>
-          <p className="text-xs text-[#A5A7AC] mt-1">
+          <p className="text-xs text-[#9EA3AE] mt-1">
             Workspace velocity curves, AI throughput, and live task execution telemetry.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1 bg-[#0A0A0A] border border-[#747982]/30 rounded-lg p-1">
+          <div className="flex items-center gap-1 bg-[#0F1116] border border-white/[0.1] rounded p-1">
             {DATE_RANGES.map((item) => (
               <button
                 key={item.id}
@@ -147,10 +147,10 @@ export function AnalyticsView() {
                   setSimulateEmpty(false);
                 }}
                 className={cn(
-                  'px-2.5 py-1 rounded-md font-mono text-xs font-medium transition-colors cursor-pointer',
+                  'px-2.5 py-1 rounded font-mono text-xs font-medium transition-colors cursor-pointer',
                   range === item.id && !simulateEmpty
-                    ? 'bg-[#E8DFC8] text-[#F5F5F2]'
-                    : 'text-[#A5A7AC] hover:text-[#F5F5F2]',
+                    ? 'bg-[#7C5CFF]/20 text-[#F6F5F1] border border-[#7C5CFF]/40'
+                    : 'text-[#9EA3AE] hover:text-[#F6F5F1]',
                 )}
               >
                 {item.label}
@@ -165,10 +165,10 @@ export function AnalyticsView() {
               setStream(e.target.value as StreamFilter);
               setSimulateEmpty(false);
             }}
-            className="bg-[#0A0A0A] border border-[#747982]/30 rounded-lg px-2.5 py-1.5 text-xs text-[#F5F5F2] focus:outline-none focus:border-[#E8DFC8]"
+            className="bg-[#0F1116] border border-white/[0.1] rounded px-2.5 py-1.5 text-xs text-[#F6F5F1] focus:outline-none focus:border-[#7C5CFF]"
           >
             {STREAM_FILTERS.map((f) => (
-              <option key={f.id} value={f.id} className="bg-[#0A0A0A]">
+              <option key={f.id} value={f.id} className="bg-[#0F1116]">
                 {f.label}
               </option>
             ))}
@@ -198,45 +198,45 @@ export function AnalyticsView() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
               Execution Rate (Live)
             </span>
-            <CheckCircle2 className="h-4 w-4 text-[#78B89A]" />
+            <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
           </div>
-          <p className="text-3xl font-bold text-[#F5F5F2] font-display tabular-nums mt-2">
+          <p className="text-3xl font-bold text-[#F6F5F1] font-display tabular-nums mt-2">
             {taskStatusSummary.rate}%
           </p>
-          <p className="font-mono text-[11px] text-[#A5A7AC] mt-1 tabular-nums">
+          <p className="font-mono text-[11px] text-[#9EA3AE] mt-1 tabular-nums">
             {taskStatusSummary.done} of {taskStatusSummary.total} tasks completed
           </p>
         </Card>
 
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
               AI Drafts Compiled
             </span>
-            <PenLine className="h-4 w-4 text-[#E8DFC8]" />
+            <PenLine className="h-4 w-4 text-[#7C5CFF]" />
           </div>
-          <p className="text-3xl font-bold text-[#F5F5F2] font-display tabular-nums mt-2">
+          <p className="text-3xl font-bold text-[#F6F5F1] font-display tabular-nums mt-2">
             {stats.draftsCount}
           </p>
-          <p className="font-mono text-[11px] text-[#A5A7AC] mt-1 tabular-nums">
+          <p className="font-mono text-[11px] text-[#9EA3AE] mt-1 tabular-nums">
             {stats.wordsGenerated.toLocaleString()} words generated
           </p>
         </Card>
 
         <Card padding="md">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#A5A7AC]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
               Docs Indexed
             </span>
-            <FileText className="h-4 w-4 text-[#86B9D5]" />
+            <FileText className="h-4 w-4 text-[#38BDF8]" />
           </div>
-          <p className="text-3xl font-bold text-[#F5F5F2] font-display tabular-nums mt-2">
+          <p className="text-3xl font-bold text-[#F6F5F1] font-display tabular-nums mt-2">
             {stats.docsAnalyzed}
           </p>
-          <p className="font-mono text-[11px] text-[#A5A7AC] mt-1">
+          <p className="font-mono text-[11px] text-[#9EA3AE] mt-1">
             Summaries & action items extracted
           </p>
         </Card>
@@ -277,12 +277,12 @@ export function AnalyticsView() {
                 <AreaChart data={series} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="cvRacingRed" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#E8DFC8" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#E8DFC8" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#7C5CFF" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#7C5CFF" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="cvTelemetryBlue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#86B9D5" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#86B9D5" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#38BDF8" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#38BDF8" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="rgba(104,116,130,0.14)" vertical={false} />

@@ -129,12 +129,12 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     matchingRoutes.length +
     matchingTasks.length;
 
-  useEffect(() => {
-    setActiveIndex(0);
-  }, [trimmed]);
+  const safeActiveIndex =
+    selectableCount > 0 ? activeIndex % selectableCount : 0;
 
   const handleClose = () => {
     setQuery('');
+    setActiveIndex(0);
     onClose();
   };
 
@@ -185,7 +185,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       setActiveIndex((index) => (index - 1 + selectableCount) % selectableCount);
     } else if (event.key === 'Enter' && selectableCount > 0) {
       event.preventDefault();
-      runAtIndex(activeIndex);
+      runAtIndex(safeActiveIndex);
     }
   };
 
@@ -204,7 +204,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.14 }}
             onClick={handleClose}
-            className="fixed inset-0 bg-[#0A0A0A]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#07080A]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
 
@@ -213,20 +213,23 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -8 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="relative z-10 w-full max-w-xl bg-[#0A0A0A] border border-[#747982]/40 rounded-xl shadow-[0_24px_70px_rgba(0,0,0,0.8)] overflow-hidden"
+            className="relative z-10 w-full max-w-xl bg-[#0F1116] border border-white/[0.12] rounded shadow-[0_24px_70px_rgba(0,0,0,0.85)] overflow-hidden"
           >
-            <div className="flex items-center gap-3 px-4 py-3 border-b border-[#747982]/25">
-              <Search className="h-4 w-4 text-[#E8DFC8] shrink-0" />
+            <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.085]">
+              <Search className="h-4 w-4 text-[#7C5CFF] shrink-0" />
               <input
                 type="text"
                 autoFocus
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  setQuery(e.target.value);
+                  setActiveIndex(0);
+                }}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Search modules, tasks, or ask Nexa AI..."
-                className="w-full bg-transparent text-sm text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none"
+                placeholder="Search modules, tasks, or ask Vellum AI..."
+                className="w-full bg-transparent text-sm text-[#F6F5F1] placeholder:text-[#5C626E] focus:outline-none"
               />
-              <kbd className="font-mono text-[10px] text-[#A5A7AC] bg-[#0E0E0E] border border-[#747982]/30 px-1.5 py-0.5 rounded">
+              <kbd className="font-mono text-[10px] text-[#9EA3AE] bg-[#07080A] border border-white/[0.1] px-1.5 py-0.5 rounded">
                 ESC
               </kbd>
             </div>
@@ -234,7 +237,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             <div className="max-h-[min(70vh,520px)] space-y-3 overflow-y-auto p-2">
               {trimmed.length > 0 && (
                 <div>
-                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#86B9D5]">
+                  <p className="px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-[#38BDF8]">
                     AI Command
                   </p>
                   <button
@@ -244,17 +247,17 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                       handleClose();
                     }}
                     aria-selected={activeIndex === 0}
-                    className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2 text-xs transition-colors ${
+                    className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded border px-3 py-2 text-xs transition-colors ${
                       activeIndex === 0
-                        ? 'border-[#86B9D5] bg-[#86B9D5]/15 text-[#F5F5F2]'
-                        : 'border-[#86B9D5]/30 bg-[#86B9D5]/8 text-[#D8CCB9] hover:bg-[#86B9D5]/15'
+                        ? 'border-[#38BDF8] bg-[#38BDF8]/15 text-[#F6F5F1]'
+                        : 'border-[#38BDF8]/30 bg-[#38BDF8]/8 text-[#9EA3AE] hover:bg-[#38BDF8]/15'
                     }`}
                   >
                     <span className="flex items-center gap-2 truncate">
-                      <Sparkles className="h-3.5 w-3.5 text-[#86B9D5] shrink-0" />
+                      <Sparkles className="h-3.5 w-3.5 text-[#38BDF8] shrink-0" />
                       <span className="truncate">Ask Assistant: “{query.trim()}”</span>
                     </span>
-                    <ArrowRight className="h-3.5 w-3.5 text-[#86B9D5] shrink-0" />
+                    <ArrowRight className="h-3.5 w-3.5 text-[#38BDF8] shrink-0" />
                   </button>
                 </div>
               )}

@@ -15,7 +15,7 @@ const paddingClasses = {
 };
 
 /**
- * CARBON VELOCITY layered graphite surface card with fine titanium borders.
+ * Architectural graphite surface (#0F1116) with 4px corners and 1px hairline border.
  */
 export function Card({
   interactive = false,
@@ -28,10 +28,10 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-xl border border-[#747982]/25 bg-[#0A0A0A] shadow-[inset_0_1px_0_rgba(240,242,244,0.04),0_12px_32px_rgba(0,0,0,0.35)]',
-        carbon && 'carbon-weave',
+        'rounded border border-white/[0.085] bg-[#0F1116] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.03)]',
+        carbon && 'bg-[#141821]',
         interactive &&
-          'transition-all duration-200 hover:-translate-y-0.5 hover:border-[#747982]/50 hover:bg-[#0E0E0E] hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)]',
+          'transition-colors duration-150 hover:border-white/[0.16] hover:bg-[#141821]',
         paddingClasses[padding],
         className,
       )}
@@ -62,7 +62,7 @@ export function CardTitle({
   children: ReactNode;
 }) {
   return (
-    <h3 className={cn('text-sm font-semibold text-[#F5F5F2] tracking-tight', className)}>
+    <h3 className={cn('text-sm font-semibold text-[#F6F5F1] tracking-tight', className)}>
       {children}
     </h3>
   );
@@ -75,5 +75,5 @@ export function CardDescription({
   className?: string;
   children: ReactNode;
 }) {
-  return <p className={cn('text-xs text-[#A5A7AC] mt-0.5', className)}>{children}</p>;
+  return <p className={cn('text-xs text-[#9EA3AE] mt-0.5', className)}>{children}</p>;
 }

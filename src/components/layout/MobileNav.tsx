@@ -42,7 +42,7 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0A0A0A]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#07080A]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
           <motion.aside
@@ -50,15 +50,15 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
             animate={{ x: 0 }}
             exit={{ x: '-100%' }}
             transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-            className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-[#747982]/30 bg-[#0A0A0A] shadow-2xl"
+            className="relative z-10 flex h-full w-72 max-w-[85vw] flex-col border-r border-white/[0.1] bg-[#0A0C10] shadow-2xl"
           >
-            <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#747982]/20 px-4">
+            <div className="flex h-14 shrink-0 items-center justify-between border-b border-white/[0.085] px-4">
               <VellumLogo size="sm" />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close navigation"
-                className="cursor-pointer rounded-lg p-1.5 text-[#A5A7AC] transition-colors hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
+                className="cursor-pointer rounded p-1.5 text-[#9EA3AE] transition-colors hover:bg-[#141821] hover:text-[#F6F5F1]"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -75,26 +75,26 @@ export function MobileNav({ open, onClose }: MobileNavProps) {
               />
             </div>
 
-            <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-[#747982]/20 p-3">
+            <div className="grid shrink-0 grid-cols-2 gap-2 border-t border-white/[0.085] p-3">
               <button
                 type="button"
                 onClick={() => {
                   setSurface('marketing');
                   onClose();
                 }}
-                className="flex cursor-pointer flex-col justify-between rounded-lg border border-[#747982]/25 bg-[#0A0A0A] p-2.5 text-left text-[#D8CCB9] transition-colors hover:border-[#747982]/45 hover:bg-[#0E0E0E] hover:text-[#F5F5F2]"
+                className="flex cursor-pointer flex-col justify-between rounded border border-white/[0.085] bg-[#0F1116] p-2.5 text-left text-[#9EA3AE] transition-colors hover:border-white/[0.16] hover:bg-[#141821] hover:text-[#F6F5F1]"
               >
-                <ExternalLink className="h-3.5 w-3.5 text-[#A5A7AC]" />
+                <ExternalLink className="h-3.5 w-3.5 text-[#9EA3AE]" />
                 <span className="mt-2 flex items-center justify-between text-[11px] font-semibold">
                   Marketing
-                  <ArrowUpRight className="h-3 w-3 text-[#747982]" />
+                  <ArrowUpRight className="h-3 w-3 text-[#5C626E]" />
                 </span>
               </button>
-              <div className="flex flex-col justify-between rounded-lg border border-[#747982]/25 bg-[#0A0A0A] p-2.5">
+              <div className="flex flex-col justify-between rounded border border-white/[0.085] bg-[#0F1116] p-2.5">
                 <Badge variant="demo" className="w-fit text-[9px]">
-                  GT3 Spec
+                  Demo Mode
                 </Badge>
-                <p className="mt-2 text-[11px] font-semibold text-[#F5F5F2]">Alex Studio</p>
+                <p className="mt-2 text-[11px] font-semibold text-[#F6F5F1]">Alex Studio</p>
               </div>
             </div>
           </motion.aside>

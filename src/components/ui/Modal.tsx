@@ -55,7 +55,7 @@ export function Modal({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.15 }}
             onClick={onClose}
-            className="fixed inset-0 bg-[#0A0A0A]/80 backdrop-blur-sm"
+            className="fixed inset-0 bg-[#07080A]/80 backdrop-blur-sm"
             aria-hidden="true"
           />
           <motion.div
@@ -64,7 +64,7 @@ export function Modal({
             exit={{ opacity: 0, scale: 0.98, y: 6 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className={cn(
-              'relative z-10 w-full bg-[#0A0A0A] border border-[#747982]/35 rounded-xl p-6 shadow-[0_24px_64px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(240,242,244,0.06)]',
+              'relative z-10 w-full bg-[#0F1116] border border-white/[0.12] rounded p-6 shadow-[0_24px_64px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.04)]',
               widthClasses[maxWidth],
             )}
           >

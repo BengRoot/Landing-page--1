@@ -1,4 +1,5 @@
 import { Fragment, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Activity,
   ArrowRight,
@@ -7,55 +8,10 @@ import {
   ListTodo,
   Sparkles,
 } from 'lucide-react';
+import { useWorkspace } from '@/app/useWorkspace';
 import { cn } from '@/lib/cn';
 
 type StageLens = 'overview' | 'telemetry' | 'diff';
-
-interface StageMetric {
-  label: string;
-  value: string;
-  trend: number[];
-}
-
-interface StageView {
-  nodes: [string, string, string];
-  metrics: [StageMetric, StageMetric, StageMetric];
-  previewTitle: string;
-  previewText: string;
-}
-
-const STAGE_VIEWS: Record<StageLens, StageView> = {
-  overview: {
-    nodes: ['12 documents', '08 open tasks', '04 insights'],
-    metrics: [
-      { label: 'Documents', value: '12', trend: [2, 4, 3, 5, 6, 5, 8] },
-      { label: 'Priorities', value: '08', trend: [6, 5, 7, 4, 5, 3, 4] },
-      { label: 'Insights', value: '04', trend: [1, 2, 2, 3, 3, 4, 5] },
-    ],
-    previewTitle: 'Executive brief ready',
-    previewText: 'Four decisions surfaced from recent activity.',
-  },
-  telemetry: {
-    nodes: ['126 events', '1.2s latency', '98% confidence'],
-    metrics: [
-      { label: 'Events', value: '126', trend: [2, 3, 5, 4, 7, 8, 10] },
-      { label: 'Latency', value: '1.2s', trend: [8, 7, 8, 6, 6, 5, 4] },
-      { label: 'Confidence', value: '98%', trend: [6, 7, 7, 8, 8, 9, 9] },
-    ],
-    previewTitle: 'Workspace pulse',
-    previewText: 'Demo processing and task signals are in range.',
-  },
-  diff: {
-    nodes: ['04 changes', '02 tasks moved', '+12% impact'],
-    metrics: [
-      { label: 'Changes', value: '+04', trend: [1, 2, 1, 4, 3, 5, 7] },
-      { label: 'Tasks moved', value: '02', trend: [2, 2, 3, 2, 4, 3, 5] },
-      { label: 'Impact', value: '+12%', trend: [2, 3, 3, 4, 5, 5, 8] },
-    ],
-    previewTitle: 'Priority shifts',
-    previewText: 'Two tasks moved to the top of the queue.',
-  },
-};
 
 const LENSES: { id: StageLens; label: string }[] = [
   { id: 'overview', label: 'Overview' },
@@ -69,13 +25,13 @@ function MiniSparkline({ values, color }: { values: number[]; color: string }) {
   const min = Math.min(...values);
   const range = Math.max(...values) - min || 1;
   const points = values.map((value, index) => {
-    const x = (index / (values.length - 1)) * 56;
+    const x = (index / (values.length - 1)) * 52;
     const y = 16 - ((value - min) / range) * 12;
     return `${x},${y}`;
   });
 
   return (
-    <svg viewBox="0 0 56 18" className="h-[18px] w-14" aria-hidden="true">
+    <svg viewBox="0 0 52 18" className="h-[18px] w-12 shrink-0" aria-hidden="true">
       <path
         d={`M ${points.join(' L ')}`}
         fill="none"
@@ -89,165 +45,179 @@ function MiniSparkline({ values, color }: { values: number[]; color: string }) {
 }
 
 /**
- * Interactive signal-flow preview that turns the three hero lenses into distinct demo views.
+ * Interactive Signal-to-Structure telemetry panel with synced workspace counts and zero right-edge clipping.
  */
 export function SignalStage() {
+  const { counts } = useWorkspace();
   const [lens, setLens] = useState<StageLens>('overview');
-  const view = STAGE_VIEWS[lens];
+
+  const views = {
+    overview: {
+      nodes: [
+        `${String(counts.docsAnalyzed).padStart(2, '0')} documents`,
+        `${String(counts.openTasks).padStart(2, '0')} open tasks`,
+        `${String(counts.draftsCount).padStart(2, '0')} drafts`,
+      ],
+      metrics: [
+        { label: 'Documents', value: String(counts.docsAnalyzed).padStart(2, '0'), trend: [2, 4, 3, 5, 6, 5, counts.docsAnalyzed] },
+        { label: 'Open Queue', value: String(counts.openTasks).padStart(2, '0'), trend: [6, 5, 7, 4, 5, 3, counts.openTasks] },
+        { label: 'Completion', value: `${counts.completionRate}%`, trend: [1, 2, 2, 3, 3, 4, counts.completionRate || 1] },
+      ],
+      previewTitle: 'Executive brief ready',
+      previewText: `${counts.highPriorityOpen} priority items synced across active modules.`,
+    },
+    telemetry: {
+      nodes: [
+        `${counts.activitiesCount} events`,
+        '12ms latency',
+        '98% confidence',
+      ],
+      metrics: [
+        { label: 'Events', value: String(counts.activitiesCount).padStart(2, '0'), trend: [2, 3, 5, 4, 7, 8, counts.activitiesCount] },
+        { label: 'Latency', value: '12ms', trend: [18, 16, 15, 14, 13, 12, 12] },
+        { label: 'Confidence', value: '98%', trend: [88, 91, 93, 95, 96, 97, 98] },
+      ],
+      previewTitle: 'Workspace pulse nominal',
+      previewText: `${counts.wordsGenerated.toLocaleString()} words generated in current session.`,
+    },
+    diff: {
+      nodes: [
+        `${String(counts.urgentTasks).padStart(2, '0')} urgent`,
+        `${String(counts.completedTasks).padStart(2, '0')} shipped`,
+        `${counts.completionRate}% rate`,
+      ],
+      metrics: [
+        { label: 'Urgent', value: String(counts.urgentTasks).padStart(2, '0'), trend: [3, 2, 2, 1, 2, 1, counts.urgentTasks] },
+        { label: 'Shipped', value: String(counts.completedTasks).padStart(2, '0'), trend: [1, 1, 2, 2, 3, 3, counts.completedTasks] },
+        { label: 'Threads', value: String(counts.savedThreads).padStart(2, '0'), trend: [1, 2, 1, 2, 3, 3, counts.savedThreads] },
+      ],
+      previewTitle: 'Queue delta synchronized',
+      previewText: `${counts.openTasks} active deliverables remaining in execution queue.`,
+    },
+  }[lens];
+
   const nodes = [
-    { label: 'Documents', detail: view.nodes[0], Icon: FileText },
-    { label: 'Task queue', detail: view.nodes[1], Icon: ListTodo },
-    { label: 'AI synthesis', detail: view.nodes[2], Icon: Sparkles },
+    { label: 'Documents', detail: views.nodes[0], Icon: FileText },
+    { label: 'Task queue', detail: views.nodes[1], Icon: ListTodo },
+    { label: 'AI synthesis', detail: views.nodes[2], Icon: Sparkles },
   ] as const;
 
   return (
     <section
       aria-label="Interactive Nexa signal-to-structure preview"
-      className="signal-stage signal-stage-tilt relative overflow-hidden rounded-[26px] border border-[#E8DFC8]/[0.18] bg-[linear-gradient(145deg,rgba(14,14,14,0.96),rgba(10,10,10,0.96))] p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_70px_rgba(0,0,0,0.42)] sm:p-5"
-      onPointerMove={(event) => {
-        if (event.pointerType !== 'mouse') return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-        const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-        event.currentTarget.style.setProperty('--stage-tilt-x', `${-y * 2.2}deg`);
-        event.currentTarget.style.setProperty('--stage-tilt-y', `${x * 3.2}deg`);
-      }}
-      onPointerLeave={(event) => {
-        event.currentTarget.style.setProperty('--stage-tilt-x', '0deg');
-        event.currentTarget.style.setProperty('--stage-tilt-y', '0deg');
-      }}
+      className="signal-stage relative min-w-0 overflow-hidden rounded-xl border border-white/[0.06] bg-[#12151a] p-4 sm:p-5"
     >
-      <svg
-        className="pointer-events-none absolute inset-0 z-0 h-full w-full opacity-50"
-        viewBox="0 0 640 360"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="signal-beam" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="#E8DFC8" stopOpacity="0" />
-            <stop offset="50%" stopColor="#E8DFC8" stopOpacity="0.55" />
-            <stop offset="100%" stopColor="#E8DFC8" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          className="signal-flow-line"
-          d="M24 128 C150 82 206 174 320 128 S500 82 616 128"
-          fill="none"
-          stroke="url(#signal-beam)"
-          strokeWidth="1.5"
-          strokeDasharray="5 8"
-        />
-        <path
-          d="M44 300 C180 264 420 340 596 282"
-          fill="none"
-          stroke="#E8DFC8"
-          strokeOpacity="0.1"
-          strokeWidth="1"
-        />
-      </svg>
-
-      <div className="relative z-10">
-        <header className="flex flex-wrap items-center justify-between gap-3">
+      <div className="relative z-10 min-w-0">
+        <header className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#E8DFC8]/20 bg-[#E8DFC8]/[0.08] text-[#E8DFC8]">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-white/[0.08] bg-[#0d0f12] text-[#E8DFC8]">
               <Activity className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#E8DFC8]">
                 Signal to structure
               </p>
-              <p className="mt-0.5 text-[10px] text-[#B9AC98]">Interactive workspace preview</p>
+              <p className="truncate text-[11px] text-[#8E95A2]">Live telemetry routing</p>
             </div>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#E8DFC8]/15 bg-[#0A0A0A]/50 px-2 py-1 font-mono text-[8px] uppercase tracking-[0.12em] text-[#C8B99F]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#E8DFC8]" />
-            Demo environment
-          </span>
+
+          <div
+            className="flex items-center gap-0.5 rounded-lg border border-white/[0.06] bg-[#08090a] p-0.5"
+            role="group"
+            aria-label="Preview lens"
+          >
+            {LENSES.map((item) => {
+              const active = lens === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setLens(item.id)}
+                  aria-pressed={active}
+                  className={cn(
+                    'relative cursor-pointer rounded-md px-2.5 py-1 font-mono text-[10px] transition-colors',
+                    active ? 'text-[#08090a]' : 'text-[#8E95A2] hover:text-[#F5F5F2]',
+                  )}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="signal-lens-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-md bg-[#E8DFC8]"
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
         </header>
 
-        <div
-          className="mt-4 flex w-full items-center gap-1 rounded-xl border border-white/[0.08] bg-[#0A0A0A]/65 p-1 sm:mt-3 sm:w-fit"
-          role="group"
-          aria-label="Preview lens"
-        >
-          {LENSES.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setLens(item.id)}
-              aria-pressed={lens === item.id}
-              className={cn(
-                'flex-1 rounded-lg px-2.5 py-1.5 font-mono text-[9px] transition-colors sm:flex-none',
-                lens === item.id
-                  ? 'bg-[#E8DFC8] text-[#0A0A0A] shadow-[0_1px_0_rgba(255,255,255,0.35)_inset]'
-                  : 'text-[#AFA28D] hover:bg-white/[0.06] hover:text-[#F4ECE0]',
-              )}
-            >
-              {item.label}
-            </button>
-          ))}
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={lens}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -4 }}
+            transition={{ duration: 0.16, ease: 'easeOut' }}
+            className="mt-3.5 space-y-2.5 min-w-0"
+          >
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
+              {nodes.map(({ label, detail, Icon }, index) => (
+                <Fragment key={label}>
+                  <article className="min-w-0 rounded-lg border border-white/[0.06] bg-[#0d0f12] p-2.5">
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <Icon className="h-3 w-3 shrink-0 text-[#E8DFC8]" aria-hidden="true" />
+                      <span className="truncate text-[10px] font-medium text-[#F5F5F2]">
+                        {label}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 truncate font-mono text-[10px] tabular-nums text-[#8E95A2]">
+                      {detail}
+                    </p>
+                  </article>
+                  {index < 2 && (
+                    <ArrowRight
+                      className="h-3 w-3 shrink-0 text-[#646B78]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </Fragment>
+              ))}
+            </div>
 
-        <div className="mt-3 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
-          {nodes.map(({ label, detail, Icon }, index) => (
-            <Fragment key={label}>
-              <article className="min-w-0 rounded-xl border border-white/[0.09] bg-[#0A0A0A]/75 p-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.045)] sm:p-3">
-                  <div className="flex items-center gap-1.5">
-                    <Icon className="h-3 w-3 shrink-0 text-[#E8DFC8]" aria-hidden="true" />
-                    <span className="truncate text-[8px] font-medium text-[#F1EBDD] sm:text-[10px]">
-                      {label}
+            <div className="grid min-w-0 grid-cols-3 gap-2">
+              {views.metrics.map((metric, index) => (
+                <article
+                  key={metric.label}
+                  className="min-w-0 rounded-lg border border-white/[0.06] bg-[#0d0f12] px-2.5 py-2"
+                >
+                  <div className="flex items-center justify-between gap-1 min-w-0">
+                    <span className="truncate font-mono text-[9px] uppercase tracking-[0.08em] text-[#8E95A2]">
+                      {metric.label}
                     </span>
+                    <MiniSparkline values={metric.trend} color={SPARKLINE_COLORS[index]} />
                   </div>
-                  <p className="mt-2 truncate font-mono text-[8px] text-[#AFA28D] sm:text-[9px]">
-                    {detail}
+                  <p className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#F5F5F2]">
+                    {metric.value}
                   </p>
-              </article>
-              {index < 2 && (
-                <ArrowRight
-                  className="signal-flow-arrow h-3 w-3 text-[#E8DFC8]/80 sm:h-3.5 sm:w-3.5"
-                  aria-hidden="true"
-                />
-              )}
-            </Fragment>
-          ))}
-        </div>
+                </article>
+              ))}
+            </div>
 
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          {view.metrics.map((metric, index) => (
-            <article
-              key={metric.label}
-              className="min-w-0 rounded-xl border border-white/[0.08] bg-white/[0.025] px-2.5 py-2 sm:px-3"
+            <div
+              aria-live="polite"
+              aria-atomic="true"
+              className="flex min-w-0 items-center gap-2.5 rounded-lg border border-white/[0.06] bg-[#0d0f12] px-3 py-2"
             >
-              <div className="flex items-center justify-between gap-1">
-                <span className="truncate font-mono text-[8px] uppercase tracking-[0.1em] text-[#AFA28D] sm:text-[9px]">
-                  {metric.label}
-                </span>
-                <MiniSparkline values={metric.trend} color={SPARKLINE_COLORS[index]} />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#78B89A]" aria-hidden="true" />
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-[11px] font-medium text-[#F5F5F2]">{views.previewTitle}</p>
+                <p className="truncate text-[10px] text-[#8E95A2]">{views.previewText}</p>
               </div>
-              <p className="mt-1 font-display text-sm font-semibold tabular-nums text-[#F4ECE0] sm:text-base">
-                {metric.value}
-              </p>
-            </article>
-          ))}
-        </div>
-
-        <div
-          aria-live="polite"
-          aria-atomic="true"
-          className="mt-2.5 flex items-center gap-2.5 rounded-xl border border-[#E8DFC8]/[0.12] bg-[#E8DFC8]/[0.04] px-3 py-2"
-        >
-          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#E8DFC8]/[0.1] text-[#E8DFC8]">
-            <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[10px] font-medium text-[#F4ECE0]">{view.previewTitle}</p>
-            <p className="truncate text-[9px] text-[#AFA28D]">{view.previewText}</p>
-          </div>
-          <span className="hidden shrink-0 font-mono text-[8px] uppercase tracking-[0.12em] text-[#E8DFC8] sm:inline">
-            Preview
-          </span>
-        </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );

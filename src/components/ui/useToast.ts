@@ -2,11 +2,17 @@ import { createContext, useContext } from 'react';
 
 export type ToastTone = 'success' | 'error' | 'info';
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 export interface ToastItem {
   id: string;
   title: string;
   description?: string;
   tone: ToastTone;
+  action?: ToastAction;
 }
 
 export interface ToastContextValue {
