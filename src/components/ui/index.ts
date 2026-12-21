@@ -5,6 +5,7 @@ export { EmptyState } from './EmptyState';
 export { Input, Textarea } from './Input';
 export { Modal } from './Modal';
 export { Skeleton } from './Skeleton';
+export { StarBorder } from './StarBorder';
 export { ToastProvider } from './Toast';
 export { useToast, type ToastTone } from './useToast';
 export { VellumLogo } from './VellumLogo';

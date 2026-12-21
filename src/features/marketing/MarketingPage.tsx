@@ -1,7 +1,17 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  BarChart3,
+  Bot,
+  CheckSquare,
+  FileText,
+  PenLine,
+  Workflow,
+} from 'lucide-react';
 import type { NavRoute } from '@/app/workspaceTypes';
 import { Button, VellumLogo } from '@/components/ui';
+import AnimatedList, { type AnimatedListItem } from '@/components/ui/AnimatedList';
+import CursorGrid from '@/components/ui/CursorGrid';
 import { HeroPreview } from './components/HeroPreview';
 import { MarketingNavbar } from './components/MarketingNavbar';
 import { PrecisionCoreVisual } from './components/PrecisionCoreVisual';
@@ -19,8 +29,63 @@ interface MarketingPageProps {
 const HEADLINE_PRIMARY = ['Engineered', 'for', 'clarity.'];
 const HEADLINE_SECONDARY = ['Built', 'for', 'execution.'];
 
+interface ServiceListItem extends AnimatedListItem {
+  route: NavRoute;
+}
+
+const COMPANY_SERVICES: ServiceListItem[] = [
+  {
+    id: 'svc-writer',
+    route: 'writer',
+    icon: <PenLine className="h-4 w-4 text-[#7C5CFF]" />,
+    title: 'AI Content Studio',
+    description: 'Proposals, executive briefs, and specs with tone calibration',
+    meta: 'WRITER',
+  },
+  {
+    id: 'svc-docs',
+    route: 'documents',
+    icon: <FileText className="h-4 w-4 text-[#38BDF8]" />,
+    title: 'Document Intelligence',
+    description: 'Extract summaries, key insights, and tracked action items',
+    meta: 'INTEL',
+  },
+  {
+    id: 'svc-tasks',
+    route: 'tasks',
+    icon: <CheckSquare className="h-4 w-4 text-[#10B981]" />,
+    title: 'Smart Task Routing',
+    description: 'Priority queues, deadlines, and List/Board execution views',
+    meta: 'TASKS',
+  },
+  {
+    id: 'svc-analytics',
+    route: 'analytics',
+    icon: <BarChart3 className="h-4 w-4 text-[#F59E0B]" />,
+    title: 'Operational Telemetry',
+    description: 'Velocity curves, completion rates, and CSV exports',
+    meta: 'METRICS',
+  },
+  {
+    id: 'svc-assistant',
+    route: 'assistant',
+    icon: <Bot className="h-4 w-4 text-[#7C5CFF]" />,
+    title: 'Contextual AI Assistant',
+    description: 'Workspace-aware threads connected to your active queue',
+    meta: 'COPILOT',
+  },
+  {
+    id: 'svc-flows',
+    route: 'automation',
+    icon: <Workflow className="h-4 w-4 text-[#38BDF8]" />,
+    title: 'Workflow Automation',
+    description: 'Automated triggers from document intake to task review',
+    meta: 'FLOWS',
+  },
+];
+
 /**
- * Luxury performance marketing experience for Nexa with cinematic motion choreography.
+ * Luxury performance marketing experience for Vellum with full-hero CursorGrid and AnimatedList.
  */
 export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -39,9 +104,90 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
 
       <MarketingNavbar onLaunchApp={() => onLaunchApp('dashboard')} />
 
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
-        {/* Asymmetric Cinematic Hero */}
-        <section className="pt-14 sm:pt-20 pb-20">
+      <main className="relative z-10">
+        {/* Full Hero Wrapper with CursorGrid */}
+        <CursorGrid
+          color="#7C5CFF"
+          gridColor="#5C626E"
+          cellSize={64}
+          radius={160}
+          lineWidth={1}
+          maxOpacity={0.26}
+          gridOpacity={0.035}
+          fillOpacity={0.02}
+          spotlight={0.22}
+          edgeFade={0.25}
+          clickPulse
+        >
+          {/* Hero 1: Company & Services Introduction */}
+          <section
+            aria-label="Company introduction and services"
+            className="relative border-b border-white/[0.085]"
+          >
+            <div className="max-w-7xl mx-auto px-4 sm:px-8 py-16 sm:py-24">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div className="lg:col-span-6 space-y-6">
+                  <div className="flex items-center gap-3">
+                    <span className="h-[2px] w-8 bg-[#7C5CFF]" />
+                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9EA3AE]">
+                      About Vellum // AI Operations Studio
+                    </span>
+                  </div>
+
+                  <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold text-[#F6F5F1] font-display tracking-[-0.03em] leading-[1.05]">
+                    One intelligent platform for modern teams &amp; studios.
+                  </h1>
+
+                  <p className="text-base text-[#9EA3AE] max-w-xl leading-relaxed">
+                    Vellum is an AI-native productivity studio built for startups,
+                    freelancers, and boutique agencies. We unify content generation,
+                    document analysis, task orchestration, and operational analytics
+                    into a single calm command center.
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-2">
+                    <Button
+                      size="lg"
+                      rightIcon={<ArrowRight className="h-4 w-4" />}
+                      onClick={() => onLaunchApp('dashboard')}
+                    >
+                      Launch Control Center
+                    </Button>
+                    <a
+                      href="#engineered-hero"
+                      className="inline-flex items-center justify-center h-10 px-5 text-sm font-medium rounded bg-[#0F1116] text-[#F6F5F1] hover:bg-[#141821] border border-white/[0.12] transition-colors"
+                    >
+                      Explore Architecture
+                    </a>
+                  </div>
+                </div>
+
+                <div className="lg:col-span-6 flex flex-col items-stretch lg:items-end">
+                  <div className="w-full max-w-[460px] space-y-2.5">
+                    <div className="flex items-center justify-between px-1">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9EA3AE]">
+                        Services &amp; Capabilities
+                      </span>
+                      <span className="font-mono text-[10px] text-[#38BDF8]">
+                        Click to open module
+                      </span>
+                    </div>
+                    <AnimatedList
+                      items={COMPANY_SERVICES}
+                      width="100%"
+                      maxHeight={360}
+                      animation="pop"
+                      accentColor="#7C5CFF"
+                      onItemSelect={(item) => onLaunchApp(item.route)}
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Hero 2: Asymmetric Cinematic Hero */}
+          <section id="engineered-hero" className="max-w-7xl mx-auto px-4 sm:px-8 pt-14 sm:pt-20 pb-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-7">
               <div className="flex items-center gap-3">
@@ -179,6 +325,8 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
             <HeroPreview onLaunchModule={(route) => onLaunchApp(route)} />
           </motion.div>
         </section>
+
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
 
         {/* Animated Section Divider */}
         <motion.div
@@ -384,6 +532,8 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
             </motion.div>
           </motion.div>
         </section>
+        </div>
+        </CursorGrid>
       </main>
 
       <footer className="border-t border-[#687482]/22 py-10 px-4 sm:px-8">

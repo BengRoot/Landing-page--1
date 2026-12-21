@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/cn';
 import type { NavRoute } from '@/app/workspaceTypes';
 import { NAV_ITEMS, type NavCounter, type NavCounters, type NavItemConfig } from './navConfig';
+import { StarBorder } from '@/components/ui';
 
 interface WorkspaceNavGridProps {
   activeRoute: NavRoute;
@@ -51,8 +52,15 @@ export function WorkspaceNavGrid({
                 const showCounter = item.id === 'tasks' && counter.value > 0;
 
                 return (
-                  <button
+                  <StarBorder
                     key={item.id}
+                    className="w-full"
+                    color="#9E87FF"
+                    trailColor="#86B9D5"
+                    radius={8}
+                    clickPulse
+                  >
+                  <button
                     id={`workspace-nav-${item.id}`}
                     type="button"
                     onClick={() => onSelect(item.id)}
@@ -71,7 +79,7 @@ export function WorkspaceNavGrid({
                     }
                     title={`${item.label} · ${item.shortcut}`}
                     className={cn(
-                      'group relative flex h-9 w-full cursor-pointer items-center justify-center rounded border transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C5CFF]',
+                      'group relative flex h-9 w-full cursor-pointer items-center justify-center rounded border border-transparent transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C5CFF]',
                       isActive
                         ? 'border-white/[0.1] bg-[#141821] text-[#F6F5F1]'
                         : 'border-transparent bg-transparent text-[#9EA3AE] hover:bg-[#141821] hover:text-[#F6F5F1]',
@@ -97,6 +105,7 @@ export function WorkspaceNavGrid({
                       />
                     )}
                   </button>
+                  </StarBorder>
                 );
               })}
             </div>
@@ -124,8 +133,15 @@ export function WorkspaceNavGrid({
                 const showCounter = item.id === 'tasks' && counter.value > 0;
 
                 return (
-                  <button
+                  <StarBorder
                     key={item.id}
+                    className="w-full"
+                    color="#9E87FF"
+                    trailColor="#86B9D5"
+                    radius={8}
+                    clickPulse
+                  >
+                  <button
                     id={`workspace-nav-${item.id}`}
                     type="button"
                     onClick={() => onSelect(item.id)}
@@ -143,7 +159,7 @@ export function WorkspaceNavGrid({
                       peekedItemId === item.id ? `workspace-nav-peek-${item.id}` : undefined
                     }
                     className={cn(
-                      'group relative flex w-full cursor-pointer items-center justify-between gap-2.5 rounded border px-2.5 py-2 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C5CFF]',
+                      'group relative flex w-full cursor-pointer items-center justify-between gap-2.5 rounded border border-transparent px-2.5 py-2 text-left transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C5CFF]',
                       isActive
                         ? 'border-white/[0.1] bg-[#141821] text-[#F6F5F1]'
                         : 'border-transparent bg-transparent text-[#9EA3AE] hover:bg-[#141821] hover:text-[#F6F5F1]',
@@ -189,6 +205,7 @@ export function WorkspaceNavGrid({
                       </span>
                     )}
                   </button>
+                  </StarBorder>
                 );
               })}
             </div>

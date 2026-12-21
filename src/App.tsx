@@ -5,6 +5,7 @@ import { useWorkspace } from '@/app/useWorkspace';
 import { AppShell } from '@/components/layout';
 import { Skeleton } from '@/components/ui';
 import { DashboardView } from '@/features/dashboard/DashboardView';
+import { ScrollRevealScope } from '@/components/layout/ScrollRevealScope';
 
 const WriterView = lazy(() =>
   import('@/features/writer/WriterView').then((m) => ({ default: m.WriterView })),
@@ -116,7 +117,9 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <WorkspaceProvider>
-        <NexaRoot />
+        <ScrollRevealScope>
+          <NexaRoot />
+        </ScrollRevealScope>
       </WorkspaceProvider>
     </MotionConfig>
   );

@@ -66,6 +66,65 @@ body {
   margin: 0;
 }
 
+.star-border {
+  --star-angle: 0deg;
+  border-radius: var(--star-radius);
+  padding: var(--star-thickness);
+  transition: filter 180ms ease, transform 180ms ease;
+}
+
+.star-border::before,
+.star-border::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--star-angle),
+    transparent 0deg,
+    transparent calc(360deg * (1 - var(--star-trail-length))),
+    color-mix(in srgb, var(--star-trail-color) 22%, transparent) calc(360deg * (1 - var(--star-trail-length)) + 1deg),
+    var(--star-color) 360deg
+  );
+  animation: star-border-spin var(--star-duration) linear infinite var(--star-direction);
+}
+
+.star-border::after {
+  filter: blur(calc(10px * var(--star-glow)));
+  opacity: calc(0.7 * var(--star-glow));
+}
+
+.star-border-content {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--star-radius) - var(--star-thickness));
+}
+
+.star-border-hover-lap:not(:hover)::before,
+.star-border-hover-lap:not(:hover)::after {
+  animation-play-state: paused;
+  opacity: 0.35;
+}
+
+.star-border-click-pulse:active {
+  transform: scale(0.985);
+  filter: brightness(1.18);
+}
+
+@keyframes star-border-spin {
+  to { --star-angle: 360deg; }
+}
+
+@property --star-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
 h1,
 h2 {
   font-family: var(--heading);

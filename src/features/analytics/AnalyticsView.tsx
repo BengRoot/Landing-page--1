@@ -32,6 +32,7 @@ import {
   useToast,
 } from '@/components/ui';
 import { cn } from '@/lib/cn';
+import { CountUp } from './components/CountUp';
 import {
   ANALYTICS_SERIES,
   type DateRangeKey,
@@ -195,8 +196,8 @@ export function AnalyticsView() {
       </div>
 
       {/* Telemetry Readout Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <Card padding="md">
+      <div className="grid grid-cols-1 sm:grid-cols-3 divide-y divide-white/[0.09] sm:divide-y-0 sm:divide-x sm:divide-white/[0.09]">
+        <div className="py-4 sm:py-1 sm:pr-6">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
               Execution Rate (Live)
@@ -204,14 +205,14 @@ export function AnalyticsView() {
             <CheckCircle2 className="h-4 w-4 text-[#10B981]" />
           </div>
           <p className="text-3xl font-bold text-[#F6F5F1] font-display tabular-nums mt-2">
-            {taskStatusSummary.rate}%
+            <CountUp value={taskStatusSummary.rate} suffix="%" />
           </p>
           <p className="font-mono text-[11px] text-[#9EA3AE] mt-1 tabular-nums">
             {taskStatusSummary.done} of {taskStatusSummary.total} tasks completed
           </p>
-        </Card>
+        </div>
 
-        <Card padding="md">
+        <div className="py-4 sm:py-1 sm:px-6">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
               AI Drafts Compiled
@@ -219,14 +220,14 @@ export function AnalyticsView() {
             <PenLine className="h-4 w-4 text-[#7C5CFF]" />
           </div>
           <p className="text-3xl font-bold text-[#F6F5F1] font-display tabular-nums mt-2">
-            {stats.draftsCount}
+            <CountUp value={stats.draftsCount} />
           </p>
           <p className="font-mono text-[11px] text-[#9EA3AE] mt-1 tabular-nums">
-            {stats.wordsGenerated.toLocaleString()} words generated
+            <CountUp value={stats.wordsGenerated} /> words generated
           </p>
-        </Card>
+        </div>
 
-        <Card padding="md">
+        <div className="py-4 sm:py-1 sm:pl-6">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
               Docs Indexed
@@ -234,12 +235,12 @@ export function AnalyticsView() {
             <FileText className="h-4 w-4 text-[#38BDF8]" />
           </div>
           <p className="text-3xl font-bold text-[#F6F5F1] font-display tabular-nums mt-2">
-            {stats.docsAnalyzed}
+            <CountUp value={stats.docsAnalyzed} />
           </p>
           <p className="font-mono text-[11px] text-[#9EA3AE] mt-1">
             Summaries & action items extracted
           </p>
-        </Card>
+        </div>
       </div>
 
       {series.length === 0 ? (
