@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Bell, CheckCheck } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import { cn } from '@/lib/cn';
 
 /**
- * CARBON VELOCITY topbar notification bell with racing-red unread indicator.
+ * Topbar notification bell with animated telemetry alerts popover.
  */
 export function NotificationPopover() {
   const {
@@ -42,76 +43,82 @@ export function NotificationPopover() {
         onClick={() => setOpen((v) => !v)}
         aria-label={`Notifications (${unreadCount} unread)`}
         aria-expanded={open}
-        className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-[#747982]/25 bg-[#0A0A0A] text-[#A5A7AC] hover:border-[#747982]/50 hover:bg-[#0E0E0E] hover:text-[#F5F5F2] transition-colors cursor-pointer"
+        className="relative flex h-8 w-8 items-center justify-center rounded border border-white/[0.085] bg-[#0F1116] text-[#9EA3AE] hover:border-white/[0.18] hover:bg-[#141821] hover:text-[#F6F5F1] transition-colors cursor-pointer"
       >
-        <Bell className="h-4 w-4" />
+        <Bell className="h-3.5 w-3.5" />
         {unreadCount > 0 && (
           <span
             aria-hidden="true"
-            className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-[#E8DFC8] ring-2 ring-[#0A0A0A] shadow-[0_0_8px_#E8DFC8]"
+            className="absolute top-1.5 right-1.5 h-1.5 w-1.5 rounded-full bg-[#7C5CFF] ring-2 ring-[#0A0C10]"
           />
         )}
       </button>
 
-      {open && (
-        <div
-          role="region"
-          aria-label="Workspace notifications"
-          className="absolute right-0 mt-2 w-80 bg-[#0A0A0A] border border-[#747982]/35 rounded-xl shadow-[0_20px_50px_rgba(0,0,0,0.75)] z-40 overflow-hidden"
-        >
-          <div className="flex items-center justify-between px-4 py-3 border-b border-[#747982]/20">
-            <span className="font-mono text-[11px] uppercase tracking-wider font-semibold text-[#F5F5F2]">
-              Telemetry Alerts {unreadCount > 0 && `(${unreadCount})`}
-            </span>
-            {unreadCount > 0 && (
-              <button
-                type="button"
-                onClick={markAllNotificationsRead}
-                className="inline-flex items-center gap-1 text-[11px] text-[#86B9D5] hover:text-[#F5F5F2] cursor-pointer"
-              >
-                <CheckCheck className="h-3 w-3" />
-                Clear all
-              </button>
-            )}
-          </div>
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            role="region"
+            aria-label="Workspace notifications"
+            initial={{ opacity: 0, y: 6, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.98 }}
+            transition={{ duration: 0.14, ease: 'easeOut' }}
+            className="absolute right-0 mt-2 w-80 bg-[#0F1116] border border-white/[0.12] rounded shadow-[0_20px_50px_rgba(0,0,0,0.8)] z-40 overflow-hidden"
+          >
+            <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.085]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold text-[#F6F5F1] tabular-nums">
+                Telemetry Alerts {unreadCount > 0 && `(${unreadCount})`}
+              </span>
+              {unreadCount > 0 && (
+                <button
+                  type="button"
+                  onClick={markAllNotificationsRead}
+                  className="inline-flex items-center gap-1 text-[11px] text-[#38BDF8] hover:text-[#F6F5F1] cursor-pointer"
+                >
+                  <CheckCheck className="h-3 w-3" />
+                  Clear all
+                </button>
+              )}
+            </div>
 
-          <div className="max-h-72 overflow-y-auto divide-y divide-[#747982]/15">
-            {notifications.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  markNotificationRead(item.id);
-                  setActiveRoute(item.route);
-                  setOpen(false);
-                }}
-                className={cn(
-                  'w-full text-left px-4 py-3 hover:bg-[#0E0E0E] transition-colors flex items-start gap-2.5 cursor-pointer',
-                  !item.read && 'bg-[#E8DFC8]/[0.05]',
-                )}
-              >
-                <span
+            <div className="max-h-72 overflow-y-auto divide-y divide-white/[0.06]">
+              {notifications.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => {
+                    markNotificationRead(item.id);
+                    setActiveRoute(item.route);
+                    setOpen(false);
+                  }}
                   className={cn(
-                    'mt-1.5 h-1.5 w-1.5 rounded-full shrink-0',
-                    item.read ? 'bg-transparent' : 'bg-[#E8DFC8]',
+                    'w-full text-left px-4 py-3 hover:bg-[#141821] transition-colors flex items-start gap-2.5 cursor-pointer',
+                    !item.read && 'bg-[#7C5CFF]/[0.06]',
                   )}
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-medium text-[#F5F5F2] truncate">{item.title}</p>
-                    <span className="text-[10px] font-mono text-[#747982] shrink-0">
-                      {item.time}
-                    </span>
+                >
+                  <span
+                    className={cn(
+                      'mt-1.5 h-1.5 w-1.5 rounded-full shrink-0',
+                      item.read ? 'bg-transparent' : 'bg-[#7C5CFF]',
+                    )}
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-xs font-medium text-[#F6F5F1] truncate">{item.title}</p>
+                      <span className="text-[10px] font-mono tabular-nums text-[#5C626E] shrink-0">
+                        {item.time}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-[#9EA3AE] mt-0.5 line-clamp-2">
+                      {item.description}
+                    </p>
                   </div>
-                  <p className="text-[11px] text-[#A5A7AC] mt-0.5 line-clamp-2">
-                    {item.description}
-                  </p>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

@@ -32,7 +32,7 @@ const INITIAL_FLOWS: WorkflowItem[] = [
     id: 'wf-1',
     name: 'Document Intake → Executive Brief',
     trigger: 'File Uploaded (.md / .txt)',
-    action: 'Nexa Intelligence Extractor',
+    action: 'Vellum Intelligence Extractor',
     output: 'Queue Candidate Tasks',
     active: true,
     runs: 48,

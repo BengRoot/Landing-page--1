@@ -38,6 +38,7 @@ const FILTERS: { id: TaskFilter; label: string }[] = [
 export function PendingTasksCard() {
   const {
     tasks,
+    counts: workspaceCounts,
     addTask,
     updateTask,
     toggleTaskDone,
@@ -55,16 +56,12 @@ export function PendingTasksCard() {
 
   const counts = useMemo(
     () => ({
-      open: tasks.filter((task) => task.status !== 'done').length,
-      urgent: tasks.filter(
-        (task) => task.status !== 'done' && task.priority === 'urgent',
-      ).length,
-      high: tasks.filter(
-        (task) => task.status !== 'done' && task.priority === 'high',
-      ).length,
-      completed: tasks.filter((task) => task.status === 'done').length,
+      open: workspaceCounts.openTasks,
+      urgent: workspaceCounts.urgentTasks,
+      high: workspaceCounts.highTasks,
+      completed: workspaceCounts.completedTasks,
     }),
-    [tasks],
+    [workspaceCounts],
   );
 
   const visibleTasks = useMemo(() => {
@@ -211,6 +208,10 @@ export function PendingTasksCard() {
                             title: isDone ? 'Task reopened' : 'Task completed',
                             description: task.title,
                             tone: isDone ? 'info' : 'success',
+                            action: {
+                              label: 'Undo',
+                              onClick: () => toggleTaskDone(task.id),
+                            },
                           });
                         }}
                         aria-label={isDone ? `Reopen ${task.title}` : `Complete ${task.title}`}

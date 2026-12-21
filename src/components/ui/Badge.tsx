@@ -15,23 +15,23 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const badgeClasses: Record<BadgeVariant, string> = {
-  default: 'bg-[#0E0E0E] text-[#D8CCB9] border-[#747982]/30',
-  violet: 'bg-[#86B9D5]/12 text-[#86B9D5] border-[#86B9D5]/30',
-  cyan: 'bg-[#86B9D5]/12 text-[#86B9D5] border-[#86B9D5]/30',
-  success: 'bg-[#78B89A]/12 text-[#78B89A] border-[#78B89A]/30',
-  warning: 'bg-[#D9A96C]/14 text-[#D9A96C] border-[#D9A96C]/30',
-  danger: 'bg-[#E8DFC8]/14 text-[#D77C78] border-[#E8DFC8]/35',
-  demo: 'bg-[#0E0E0E] text-[#78B89A] border-[#78B89A]/30 font-mono uppercase tracking-wider',
+  default: 'bg-[#141821] text-[#9EA3AE] border-white/[0.1]',
+  violet: 'bg-[#7C5CFF]/14 text-[#B4A2FF] border-[#7C5CFF]/35',
+  cyan: 'bg-[#38BDF8]/12 text-[#7DD3FC] border-[#38BDF8]/30',
+  success: 'bg-[#10B981]/12 text-[#6EE7B7] border-[#10B981]/30',
+  warning: 'bg-[#F59E0B]/14 text-[#FCD34D] border-[#F59E0B]/30',
+  danger: 'bg-[#EF4444]/14 text-[#FCA5A5] border-[#EF4444]/30',
+  demo: 'bg-[#0F1116] text-[#7DD3FC] border-[#38BDF8]/30 font-mono uppercase tracking-wider',
 };
 
 /**
- * Precision status & telemetry badge.
+ * Precision status & telemetry badge with 4px architectural corners.
  */
 export function Badge({ variant = 'default', className, children, ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium rounded-md border leading-4 whitespace-nowrap',
+        'inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-medium rounded border leading-4 whitespace-nowrap tabular-nums',
         badgeClasses[variant],
         className,
       )}

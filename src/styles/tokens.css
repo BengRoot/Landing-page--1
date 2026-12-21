@@ -1,46 +1,46 @@
 :root {
-  /* CARBON VELOCITY — Primary Dark Surfaces */
-  --bg-obsidian: #0A0A0A;
-  --bg-carbon: #0A0A0A;
-  --bg-graphite: #0E0E0E;
-  --bg-slate: #191D26;
-  --titanium-grey: #747982;
+  /* Deep Obsidian & Rich Graphite Surfaces */
+  --bg-obsidian: #07080A;
+  --bg-shell: #0A0C10;
+  --bg-card: #0F1116;
+  --bg-elevated: #141821;
+  --bg-hover: #191E2A;
 
-  /* Semantic Surface Aliases */
-  --bg-canvas: #0A0A0A;
-  --bg-surface: #0A0A0A;
-  --bg-surface-elevated: #0E0E0E;
-  --bg-surface-hover: #191D26;
-  --bg-glass: rgba(10, 10, 10, 0.92);
+  /* Compatibility Surface Aliases */
+  --bg-canvas: #07080A;
+  --bg-surface: #0F1116;
+  --bg-surface-elevated: #141821;
+  --bg-surface-hover: #191E2A;
+  --bg-glass: rgba(10, 12, 16, 0.88);
 
-  /* Precision Titanium Borders */
-  --border-subtle: rgba(165, 167, 172, 0.18);
-  --border-strong: rgba(232, 223, 200, 0.34);
-  --border-accent: rgba(232, 223, 200, 0.58);
+  /* Precision 1px Hairline Borders */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-accent: rgba(124, 92, 255, 0.48);
 
-  /* Light & Text Colors */
-  --text-primary: #F5F5F2;
-  --text-secondary: #D8CCB9;
-  --text-muted: #A5A7AC;
-  --text-subtle: #747982;
+  /* Warm White & Muted Silver Ink */
+  --text-primary: #F6F5F1;
+  --text-secondary: #9EA3AE;
+  --text-muted: #9EA3AE;
+  --text-subtle: #5C626E;
 
-  /* Signature Accents */
-  --accent-racing: #E8DFC8;
-  --accent-racing-deep: #D5BD96;
-  --accent-acid: #78B89A;
-  --accent-telemetry: #86B9D5;
+  /* Performance Accents */
+  --accent-racing: #7C5CFF;
+  --accent-racing-deep: #6846F5;
+  --accent-acid: #10B981;
+  --accent-telemetry: #38BDF8;
 
   /* Compatibility Aliases */
-  --accent-primary: #E8DFC8;
-  --accent-primary-hover: #D5BD96;
-  --accent-primary-muted: rgba(232, 223, 200, 0.14);
-  --accent-secondary: #86B9D5;
-  --accent-secondary-muted: rgba(134, 185, 213, 0.12);
+  --accent-primary: #7C5CFF;
+  --accent-primary-hover: #8D71FF;
+  --accent-primary-muted: rgba(124, 92, 255, 0.14);
+  --accent-secondary: #38BDF8;
+  --accent-secondary-muted: rgba(56, 189, 248, 0.12);
 
   /* Semantic Status */
-  --status-success: #78B89A;
-  --status-warning: #D9A96C;
-  --status-danger: #D77C78;
+  --status-success: #10B981;
+  --status-warning: #F59E0B;
+  --status-danger: #EF4444;
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;

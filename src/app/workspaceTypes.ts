@@ -44,3 +44,18 @@ export interface WorkspaceStats {
   wordsGenerated: number;
   draftsCount: number;
 }
+
+export interface WorkspaceCounts {
+  totalTasks: number;
+  openTasks: number;
+  completedTasks: number;
+  urgentTasks: number;
+  highTasks: number;
+  highPriorityOpen: number;
+  completionRate: number;
+  docsAnalyzed: number;
+  wordsGenerated: number;
+  draftsCount: number;
+  savedThreads: number;
+  activitiesCount: number;
+}

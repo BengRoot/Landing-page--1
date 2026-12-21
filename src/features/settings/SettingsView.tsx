@@ -33,7 +33,7 @@ export function SettingsView() {
   const [activeTab, setActiveTab] = useState<SettingsTab>('profile');
 
   const [displayName, setDisplayName] = useState('Alex Studio');
-  const [email, setEmail] = useState('alex@nexa.studio');
+  const [email, setEmail] = useState('alex@vellum.work');
   const [roleTitle, setRoleTitle] = useState('Principal Systems Architect');
   const [notifyAlerts, setNotifyAlerts] = useState(true);
   const [notifyDigest, setNotifyDigest] = useState(true);
@@ -61,11 +61,11 @@ export function SettingsView() {
       transition={{ duration: 0.18, ease: 'easeOut' }}
       className="space-y-6"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-[#747982]/22">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-white/[0.085]">
         <div>
           <div className="flex items-center gap-2.5">
-            <span className="h-2 w-2 rounded-full bg-[#E8DFC8]" />
-            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
+            <span className="h-2 w-2 rounded-full bg-[#7C5CFF]" />
+            <h2 className="text-xl font-bold text-[#F6F5F1] font-display tracking-tight">
               Workspace Configuration
             </h2>
             <Badge variant="demo">GT3-PRO</Badge>

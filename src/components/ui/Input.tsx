@@ -11,7 +11,7 @@ type InputProps = BaseFieldProps & InputHTMLAttributes<HTMLInputElement>;
 type TextareaProps = BaseFieldProps & TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 const fieldBaseClass =
-  'w-full bg-[#0E0E0E] border border-[#747982]/30 rounded-lg px-3 py-2 text-sm text-[#F5F5F2] placeholder:text-[#747982] transition-colors duration-150 focus:outline-none focus:border-[#E8DFC8] focus:ring-1 focus:ring-[#E8DFC8]/35 disabled:opacity-50';
+  'w-full bg-[#07080A] border border-white/[0.1] rounded px-3 py-2 text-sm text-[#F6F5F1] placeholder:text-[#5C626E] transition-colors duration-150 focus:outline-none focus:border-[#7C5CFF] focus:ring-1 focus:ring-[#7C5CFF]/35 disabled:opacity-50';
 
 /**
  * Precision input field with titanium border and racing-red focus state.
@@ -23,7 +23,7 @@ export function Input({ label, error, hint, id, className, ...props }: InputProp
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={fieldId} className="block font-mono text-[11px] uppercase tracking-wider text-[#A5A7AC]">
+        <label htmlFor={fieldId} className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
           {label}
         </label>
       )}
@@ -62,7 +62,7 @@ export function Textarea({ label, error, hint, id, className, ...props }: Textar
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={fieldId} className="block font-mono text-[11px] uppercase tracking-wider text-[#A5A7AC]">
+        <label htmlFor={fieldId} className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#9EA3AE]">
           {label}
         </label>
       )}

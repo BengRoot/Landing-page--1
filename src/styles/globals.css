@@ -26,11 +26,12 @@
 
   code, pre, kbd, .font-mono {
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
   }
 
-  /* Restrained champagne focus ring */
+  /* Precision electric-violet focus ring */
   *:focus-visible {
-    outline: 2px solid var(--accent-racing);
+    outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
 
@@ -43,11 +44,11 @@
     background: var(--bg-obsidian);
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(165, 167, 172, 0.3);
+    background: rgba(255, 255, 255, 0.12);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: rgba(232, 223, 200, 0.55);
+    background: rgba(124, 92, 255, 0.45);
   }
 }
 
@@ -55,22 +56,11 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle carbon-fibre micro-weave for selective performance accents */
-.carbon-weave {
-  background-image:
-    linear-gradient(45deg, rgba(255, 255, 255, 0.018) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(255, 255, 255, 0.018) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.25) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.25) 75%);
-  background-size: 8px 8px;
-  background-position: 0 0, 0 4px, 4px -4px, -4px 0;
-}
-
 .app-canvas {
   background-color: var(--bg-obsidian);
   background-image:
-    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(232, 223, 200, 0.055), transparent 65%),
-    radial-gradient(ellipse 60% 35% at 85% 0%, rgba(134, 185, 213, 0.035), transparent 55%);
+    radial-gradient(ellipse 80% 38% at 50% -12%, rgba(124, 92, 255, 0.05), transparent 65%),
+    radial-gradient(ellipse 55% 28% at 85% 0%, rgba(56, 189, 248, 0.035), transparent 55%);
 }
 
 .dashboard-ambient {
@@ -79,12 +69,12 @@
   top: -3rem;
   left: -1.5rem;
   right: -1.5rem;
-  height: 30rem;
+  height: 22rem;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 18% 0%, rgba(232, 223, 200, 0.08), transparent 44%),
-    radial-gradient(ellipse at 78% 4%, rgba(134, 185, 213, 0.05), transparent 40%),
-    linear-gradient(180deg, rgba(10, 10, 10, 0.25), rgba(10, 10, 10, 0));
+    radial-gradient(ellipse at 18% 0%, rgba(124, 92, 255, 0.055), transparent 44%),
+    radial-gradient(ellipse at 78% 4%, rgba(56, 189, 248, 0.04), transparent 40%),
+    linear-gradient(180deg, rgba(7, 8, 10, 0.2), rgba(7, 8, 10, 0));
   mask-image: linear-gradient(180deg, #000 0%, transparent 92%);
 }
 
@@ -97,8 +87,8 @@
   z-index: -1;
   inset: -35%;
   background:
-    radial-gradient(ellipse at 24% 40%, rgba(232, 223, 200, 0.1), transparent 36%),
-    radial-gradient(ellipse at 78% 55%, rgba(134, 185, 213, 0.08), transparent 38%);
+    radial-gradient(ellipse at 24% 40%, rgba(232, 223, 200, 0.08), transparent 36%),
+    radial-gradient(ellipse at 78% 55%, rgba(134, 185, 213, 0.07), transparent 38%);
   content: '';
   filter: blur(28px);
   pointer-events: none;
@@ -111,8 +101,8 @@
   z-index: 0;
   inset: 0;
   background-image:
-    linear-gradient(rgba(165, 167, 172, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(165, 167, 172, 0.05) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 28px 28px;
   content: '';
   mask-image: radial-gradient(ellipse at center, #000 0%, transparent 80%);
@@ -177,6 +167,6 @@
   .dashboard-ambient {
     left: -1rem;
     right: -1rem;
-    height: 24rem;
+    height: 20rem;
   }
 }

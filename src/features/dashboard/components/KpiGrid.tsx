@@ -21,14 +21,15 @@ interface KpiCell {
 }
 
 function useCountUp(target: number): number {
-  const [value, setValue] = useState(0);
-  const valueRef = useRef(0);
+  const [value, setValue] = useState(target);
+  const valueRef = useRef(target);
 
   useEffect(() => {
     let frame = 0;
     let startTime = 0;
     const startValue = valueRef.current;
-    const duration = 680;
+    if (startValue === target) return;
+    const duration = 520;
 
     const tick = (time: number) => {
       if (!startTime) startTime = time;
@@ -47,36 +48,73 @@ function useCountUp(target: number): number {
   return value;
 }
 
-function Sparkline({ values, color }: { values: number[]; color: string }) {
+function Sparkline({
+  values,
+  color,
+  label,
+}: {
+  values: number[];
+  color: string;
+  label: string;
+}) {
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null);
   const min = Math.min(...values);
   const range = Math.max(...values) - min || 1;
-  const points = values.map((value, index) => {
-    const x = (index / (values.length - 1)) * 84;
-    const y = 27 - ((value - min) / range) * 21;
-    return `${x},${y}`;
-  });
+  const coords = values.map((value, index) => ({
+    x: (index / (values.length - 1)) * 84,
+    y: 26 - ((value - min) / range) * 20,
+    value,
+  }));
+  const path = coords.map((p) => `${p.x},${p.y}`).join(' L ');
+  const activePoint = hoverIndex !== null ? coords[hoverIndex] : null;
 
   return (
-    <svg
-      viewBox="0 0 84 32"
-      className="h-8 w-[84px] shrink-0 overflow-visible"
-      aria-hidden="true"
-    >
-      <path
-        d={`M ${points.join(' L ')}`}
-        fill="none"
-        stroke={color}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle
-        cx={points[points.length - 1].split(',')[0]}
-        cy={points[points.length - 1].split(',')[1]}
-        r="2.4"
-        fill={color}
-      />
-    </svg>
+    <div className="relative h-8 w-[84px] shrink-0">
+      {activePoint && (
+        <span
+          role="tooltip"
+          className="pointer-events-none absolute -top-6 right-0 rounded border border-white/[0.1] bg-[#08090a] px-1.5 py-0.5 font-mono text-[9px] tabular-nums text-[#F5F5F2] shadow-lg"
+        >
+          {activePoint.value}
+        </span>
+      )}
+      <svg
+        viewBox="0 0 84 32"
+        className="h-full w-full overflow-visible"
+        aria-label={`${label} trend`}
+      >
+        <path
+          d={`M ${path}`}
+          fill="none"
+          stroke={color}
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        {coords.map((pt, idx) => (
+          <circle
+            key={idx}
+            cx={pt.x}
+            cy={pt.y}
+            r={hoverIndex === idx ? 3.2 : idx === coords.length - 1 ? 2.2 : 0}
+            fill={color}
+          />
+        ))}
+        {coords.map((pt, idx) => (
+          <rect
+            key={`hit-${idx}`}
+            x={pt.x - 6}
+            y={0}
+            width={12}
+            height={32}
+            fill="transparent"
+            className="cursor-crosshair"
+            onMouseEnter={() => setHoverIndex(idx)}
+            onMouseLeave={() => setHoverIndex(null)}
+          />
+        ))}
+      </svg>
+    </div>
   );
 }
 
@@ -88,35 +126,39 @@ function KpiCard({ item }: { item: KpiCell }) {
     <article
       title={item.detail}
       aria-label={`${item.label}: ${item.format(item.value)}. ${item.detail}`}
-      className="group relative flex min-h-[154px] flex-col justify-between overflow-hidden rounded-xl border border-[#747982]/25 bg-[#0A0A0A] p-4 shadow-[inset_0_1px_0_rgba(240,242,244,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#747982]/50 hover:bg-[#0E0E0E] sm:p-5"
+      className="group relative flex h-full min-h-[144px] flex-col justify-between overflow-hidden bg-[#0F1116] p-5 transition-colors duration-150 hover:bg-[#141821]"
     >
-      <div className="relative flex items-center justify-between gap-2">
-        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#A5A7AC]">
+      <div className="flex items-center justify-between gap-2">
+        <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#9EA3AE]">
           {item.label}
         </span>
         <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#747982]/25 bg-[#0E0E0E]"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-white/[0.085] bg-[#07080A]"
           style={{ color: item.accent }}
         >
-          <Icon className="h-4 w-4" aria-hidden="true" />
+          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
         </span>
       </div>
 
-      <div className="relative mt-3 flex items-end justify-between gap-3">
+      <div className="mt-3 flex items-end justify-between gap-3">
         <div className="min-w-0">
-          <p className="font-display text-[30px] font-bold leading-none tracking-tight text-[#F5F5F2] tabular-nums sm:text-[34px]">
+          <p className="font-mono text-[28px] font-bold leading-none tracking-tight text-[#F6F5F1] tabular-nums">
             {item.format(count)}
           </p>
-          <p className="mt-2 truncate font-mono text-[10px] text-[#A5A7AC]">{item.meta}</p>
+          <p className="mt-2 truncate font-mono text-[10px] tabular-nums text-[#9EA3AE]">
+            {item.meta}
+          </p>
         </div>
-        <Sparkline values={item.trend} color={item.accent} />
+        <Sparkline values={item.trend} color={item.accent} label={item.label} />
       </div>
 
-      {/* Horizontal telemetry bar */}
-      <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[#0E0E0E]">
+      <div className="mt-3.5 h-0.5 w-full overflow-hidden rounded-full bg-[#07080A]">
         <div
           className="h-full rounded-full transition-all duration-500"
-          style={{ width: `${Math.min(100, Math.max(8, item.loadPercent))}%`, backgroundColor: item.accent }}
+          style={{
+            width: `${Math.min(100, Math.max(6, item.loadPercent))}%`,
+            backgroundColor: item.accent,
+          }}
         />
       </div>
     </article>
@@ -124,71 +166,62 @@ function KpiCard({ item }: { item: KpiCell }) {
 }
 
 /**
- * CARBON VELOCITY four-column performance telemetry strip.
+ * Four-cell hairline-divided performance instrument cluster backed by WorkspaceCounts.
  */
 export function KpiGrid() {
-  const { tasks, stats } = useWorkspace();
-  const completedTasks = tasks.filter((task) => task.status === 'done').length;
-  const totalTasks = tasks.length;
-  const completionRate =
-    totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
-  const highPriorityOpen = tasks.filter(
-    (task) =>
-      task.status !== 'done' &&
-      (task.priority === 'urgent' || task.priority === 'high'),
-  ).length;
+  const { counts } = useWorkspace();
 
   const cells: KpiCell[] = [
     {
       label: 'Execution Rate',
-      value: completedTasks,
-      format: (value) => `${value}/${totalTasks}`,
-      meta: `${completionRate}% completed`,
+      value: counts.completedTasks,
+      format: (value) => `${value}/${counts.totalTasks}`,
+      meta: `${counts.completionRate}% completed`,
       detail: 'Completed tasks out of the full workspace queue.',
-      loadPercent: completionRate,
+      loadPercent: counts.completionRate,
       icon: CheckCircle2,
-      accent: '#78B89A',
-      trend: [2, 3, 3, 4, 4, 5, Math.max(completedTasks, 5)],
+      accent: '#10B981',
+      trend: [2, 3, 3, 4, 4, 5, Math.max(counts.completedTasks, 1)],
     },
     {
       label: 'Docs Processed',
-      value: stats.docsAnalyzed,
+      value: counts.docsAnalyzed,
       format: (value) => value.toString().padStart(2, '0'),
       meta: 'AI extractions active',
       detail: 'Documents processed in this local workspace.',
-      loadPercent: Math.min(100, stats.docsAnalyzed * 8),
+      loadPercent: Math.min(100, counts.docsAnalyzed * 8),
       icon: FileText,
-      accent: '#86B9D5',
-      trend: [4, 5, 5, 7, 8, 10, stats.docsAnalyzed],
+      accent: '#38BDF8',
+      trend: [4, 5, 5, 7, 8, 10, counts.docsAnalyzed],
     },
     {
       label: 'AI Output',
-      value: stats.wordsGenerated,
+      value: counts.wordsGenerated,
       format: (value) => value.toLocaleString(),
-      meta: `${stats.draftsCount} studio drafts`,
+      meta: `${counts.draftsCount} studio drafts`,
       detail: 'Words generated across locally saved drafts.',
-      loadPercent: Math.min(100, Math.round(stats.wordsGenerated / 60)),
+      loadPercent: Math.min(100, Math.round(counts.wordsGenerated / 80)),
       icon: PenLine,
-      accent: '#86B9D5',
+      accent: '#7C5CFF',
       trend: [18, 22, 21, 29, 34, 39, 48],
     },
     {
       label: 'Priority Load',
-      value: highPriorityOpen,
+      value: counts.highPriorityOpen,
       format: (value) => value.toString().padStart(2, '0'),
-      meta: 'Urgent & high open',
+      meta: `${counts.urgentTasks} urgent · ${counts.highTasks} high`,
       detail: 'Open tasks marked urgent or high priority.',
-      loadPercent: Math.min(100, highPriorityOpen * 20),
+      loadPercent: Math.min(100, counts.highPriorityOpen * 20),
       icon: Flame,
-      accent: '#E8DFC8',
-      trend: [8, 7, 7, 5, 6, 4, highPriorityOpen],
+      accent: counts.urgentTasks > 0 ? '#EF4444' : '#F59E0B',
+      trend: [8, 7, 7, 5, 6, 4, counts.highPriorityOpen],
     },
   ];
 
   return (
     <section
       aria-label="Performance telemetry statistics"
-      className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-1 divide-y divide-white/[0.085] overflow-hidden rounded border border-white/[0.085] bg-[#0F1116] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.03)] sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4"
     >
       {cells.map((item) => (
         <KpiCard key={item.label} item={item} />
