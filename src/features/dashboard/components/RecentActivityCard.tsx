@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import type { ActivityItem, NavRoute } from '@/app/workspaceTypes';
+import AnimatedList from '@/components/ui/AnimatedList';
 import {
   Card,
   CardDescription,
@@ -244,39 +245,27 @@ export function RecentActivityCard() {
             />
           </div>
         ) : (
-          <ul className="space-y-1">
-            {visibleActivities.map((item) => {
+          <AnimatedList
+            items={visibleActivities.map((item) => {
               const Icon = moduleIcon[item.module];
-              return (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedItem(item)}
-                    aria-label={`Preview ${item.action}: ${item.detail}`}
-                    className="group flex w-full cursor-pointer items-start gap-3 rounded-xl border border-transparent p-2.5 text-left transition-all hover:border-[#747982]/30 hover:bg-[#0E0E0E]"
-                  >
-                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#747982]/25 bg-[#0E0E0E] text-[#86B9D5] transition-colors group-hover:border-[#86B9D5]/40">
-                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-xs font-medium text-[#F5F5F2]">
-                          {item.action}
-                        </p>
-                        <span className="shrink-0 font-mono text-[9px] text-[#747982]">
-                          {item.timestamp}
-                        </span>
-                      </div>
-                      <p className="mt-1 truncate text-[11px] text-[#A5A7AC]">
-                        {item.detail}
-                      </p>
-                    </div>
-                    <ArrowUpRight className="mt-2 h-3 w-3 shrink-0 text-[#A5A7AC] opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
-                  </button>
-                </li>
-              );
+              return {
+                id: item.id,
+                icon: <Icon className="h-3.5 w-3.5 text-[#38BDF8]" aria-hidden="true" />,
+                title: item.action,
+                description: item.detail,
+                meta: item.timestamp,
+                raw: item,
+              };
             })}
-          </ul>
+            frame={false}
+            width="100%"
+            maxHeight={320}
+            gap={6}
+            radius={4}
+            animation="pop"
+            accentColor="#7C5CFF"
+            onItemSelect={(entry) => setSelectedItem(entry.raw)}
+          />
         )}
       </Card>
 

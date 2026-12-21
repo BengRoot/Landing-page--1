@@ -12,7 +12,7 @@ import {
   Workflow,
   Zap,
 } from 'lucide-react';
-import { Badge, Button, Card, CardDescription, CardHeader, CardTitle, Input, Modal, useToast } from '@/components/ui';
+import { Badge, Button, Card, CardDescription, CardHeader, CardTitle, Input, Modal, StarBorder, useToast } from '@/components/ui';
 import { cn } from '@/lib/cn';
 
 interface WorkflowItem {
@@ -178,6 +178,13 @@ export function AutomationView() {
           {flows.map((flow) => {
             const isSelected = flow.id === selectedFlow.id;
             return (
+              <StarBorder
+                color="#E8DFC8"
+                trailColor="#86B9D5"
+                radius={12}
+                className="w-full"
+                clickPulse
+              >
               <div
                 key={flow.id}
                 onClick={() => setSelectedId(flow.id)}
@@ -204,6 +211,7 @@ export function AutomationView() {
                   <span>{flow.lastRun} · {flow.latency}</span>
                 </div>
               </div>
+              </StarBorder>
             );
           })}
         </Card>
