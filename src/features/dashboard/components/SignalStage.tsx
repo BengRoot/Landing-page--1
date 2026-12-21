@@ -114,15 +114,15 @@ export function SignalStage() {
               <Activity className="h-3.5 w-3.5" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#E8DFC8]">
+              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#E8DFC8]/80">
                 Signal to structure
               </p>
-              <p className="truncate text-[11px] text-[#8E95A2]">Live telemetry routing</p>
+              <p className="truncate font-mono text-[10px] uppercase tracking-wider text-[#E8DFC8]/50">Live telemetry routing</p>
             </div>
           </div>
 
           <div
-            className="flex items-center gap-0.5 rounded-lg border border-white/[0.06] bg-[#08090a] p-0.5"
+            className="flex items-center gap-1 rounded-full border border-[#E8DFC8]/20 bg-[#0E0E0E] p-1"
             role="group"
             aria-label="Preview lens"
           >
@@ -135,15 +135,15 @@ export function SignalStage() {
                   onClick={() => setLens(item.id)}
                   aria-pressed={active}
                   className={cn(
-                    'relative cursor-pointer rounded-md px-2.5 py-1 font-mono text-[10px] transition-colors',
-                    active ? 'text-[#08090a]' : 'text-[#8E95A2] hover:text-[#F5F5F2]',
+                    'relative cursor-pointer rounded-full px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors',
+                    active ? 'text-[#0A0A0A] font-medium' : 'text-[#E8DFC8]/65 hover:text-[#E8DFC8]',
                   )}
                 >
                   {active && (
                     <motion.span
                       layoutId="signal-lens-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-md bg-[#E8DFC8]"
+                      className="absolute inset-0 rounded-full bg-[#E8DFC8]"
                     />
                   )}
                   <span className="relative z-10">{item.label}</span>
@@ -162,23 +162,23 @@ export function SignalStage() {
             transition={{ duration: 0.16, ease: 'easeOut' }}
             className="mt-3.5 space-y-2.5 min-w-0"
           >
-            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1.5 sm:gap-2">
+            <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-3">
               {nodes.map(({ label, detail, Icon }, index) => (
                 <Fragment key={label}>
-                  <article className="min-w-0 rounded-lg border border-white/[0.06] bg-[#0d0f12] p-2.5">
+                  <article className="min-w-0 rounded-xl border border-[#E8DFC8]/15 bg-[#0E0E0E] p-3 transition-colors hover:border-[#E8DFC8]/35">
                     <div className="flex items-center gap-1.5 min-w-0">
                       <Icon className="h-3 w-3 shrink-0 text-[#E8DFC8]" aria-hidden="true" />
                       <span className="truncate text-[10px] font-medium text-[#F5F5F2]">
                         {label}
                       </span>
                     </div>
-                    <p className="mt-1.5 truncate font-mono text-[10px] tabular-nums text-[#8E95A2]">
+                    <p className="mt-1.5 truncate font-mono text-[10px] tabular-nums text-[#E8DFC8]/65">
                       {detail}
                     </p>
                   </article>
                   {index < 2 && (
                     <ArrowRight
-                      className="h-3 w-3 shrink-0 text-[#646B78]"
+                      className="h-3 w-3 shrink-0 text-[#E8DFC8]/40"
                       aria-hidden="true"
                     />
                   )}
@@ -186,19 +186,19 @@ export function SignalStage() {
               ))}
             </div>
 
-            <div className="grid min-w-0 grid-cols-3 gap-2">
+            <div className="grid min-w-0 grid-cols-3 gap-2.5">
               {views.metrics.map((metric, index) => (
                 <article
                   key={metric.label}
-                  className="min-w-0 rounded-lg border border-white/[0.06] bg-[#0d0f12] px-2.5 py-2"
+                  className="min-w-0 rounded-xl border border-[#E8DFC8]/15 bg-[#0E0E0E] px-3 py-2.5 transition-colors hover:border-[#E8DFC8]/30"
                 >
                   <div className="flex items-center justify-between gap-1 min-w-0">
-                    <span className="truncate font-mono text-[9px] uppercase tracking-[0.08em] text-[#8E95A2]">
+                    <span className="truncate font-mono text-[9px] uppercase tracking-[0.14em] text-[#E8DFC8]/65">
                       {metric.label}
                     </span>
                     <MiniSparkline values={metric.trend} color={SPARKLINE_COLORS[index]} />
                   </div>
-                  <p className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#F5F5F2]">
+                  <p className="mt-1 font-mono text-sm font-semibold tabular-nums text-[#E8DFC8]">
                     {metric.value}
                   </p>
                 </article>
@@ -208,12 +208,12 @@ export function SignalStage() {
             <div
               aria-live="polite"
               aria-atomic="true"
-              className="flex min-w-0 items-center gap-2.5 rounded-lg border border-white/[0.06] bg-[#0d0f12] px-3 py-2"
+              className="flex min-w-0 items-center gap-2.5 rounded-xl border border-[#E8DFC8]/15 border-l-2 border-l-[#E8DFC8] bg-[#0E0E0E] px-3 py-2.5"
             >
-              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#78B89A]" aria-hidden="true" />
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#E8DFC8]" aria-hidden="true" />
               <div className="min-w-0 flex-1">
-                <p className="truncate text-[11px] font-medium text-[#F5F5F2]">{views.previewTitle}</p>
-                <p className="truncate text-[10px] text-[#8E95A2]">{views.previewText}</p>
+                <p className="truncate text-[11px] font-medium text-[#E8DFC8]">{views.previewTitle}</p>
+                <p className="truncate text-[10px] text-[#E8DFC8]/65">{views.previewText}</p>
               </div>
             </div>
           </motion.div>
