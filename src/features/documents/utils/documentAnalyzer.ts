@@ -121,6 +121,8 @@ export const SAMPLE_DOCUMENTS: WorkspaceDocument[] = [
       '',
       '## Immediate Next Steps',
       '- Finalize Q1 retainer proposal with 3 milestone phases.',
+      '- Schedule architecture review with engineering lead.',
+      '- Confirm API rate-limit and privacy requirements before Phase 7.',
     ].join('\n'),
     analysis: {
       summary:

@@ -27,22 +27,22 @@ export function AppShell({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div className="app-canvas flex min-h-screen flex-col text-[#F5F5F2]">
-      <Topbar
-        sidebarCollapsed={sidebarCollapsed}
-        onToggleSidebar={() => setSidebarCollapsed((collapsed) => !collapsed)}
-        onOpenMobileNav={() => setMobileNavOpen(true)}
-        onOpenCommandPalette={() => setPaletteOpen(true)}
+    <div className="app-canvas flex min-h-screen text-[#F5F5F2]">
+      <Sidebar
+        collapsed={sidebarCollapsed}
+        onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
       />
+      <MobileNav open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
 
-      <div className="flex min-h-[calc(100vh-2.75rem)] flex-1">
-        <Sidebar collapsed={sidebarCollapsed} />
-        <MobileNav open={mobileNavOpen} onClose={() => setMobileNavOpen(false)} />
-
+      <div className="flex-1 flex flex-col min-w-0">
+        <Topbar
+          onOpenMobileNav={() => setMobileNavOpen(true)}
+          onOpenCommandPalette={() => setPaletteOpen(true)}
+        />
         <main
           className={cn(
-            'mx-auto flex w-full max-w-[1440px] flex-1 px-4 sm:px-6 lg:pl-[21px] lg:pr-[14px]',
-            compactDensity ? 'pt-4 pb-3' : 'pt-7 pb-4',
+            'flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8',
+            compactDensity ? 'py-4' : 'py-6 sm:py-8',
           )}
         >
           {children}

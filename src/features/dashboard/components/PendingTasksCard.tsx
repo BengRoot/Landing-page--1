@@ -14,6 +14,12 @@ import {
 import { TaskModal } from '@/features/tasks/components/TaskModal';
 
 const PRIORITIES: TaskPriority[] = ['urgent', 'high', 'medium', 'low'];
+const PRIORITY_STYLES: Record<TaskPriority, string> = {
+  urgent: 'border-rose-400/25 bg-rose-400/[0.08] text-rose-300',
+  high: 'border-amber-400/25 bg-amber-400/[0.08] text-amber-300',
+  medium: 'border-[#86B9D5]/25 bg-[#86B9D5]/[0.07] text-[#86B9D5]',
+  low: 'border-white/10 bg-white/[0.03] text-[#A5A7AC]',
+};
 const DUE_DATE_OPTIONS = [
   'Today, 5:00 PM',
   'Tomorrow',
@@ -38,6 +44,7 @@ const FILTERS: { id: TaskFilter; label: string }[] = [
 export function PendingTasksCard() {
   const {
     tasks,
+    counts: workspaceCounts,
     addTask,
     updateTask,
     toggleTaskDone,
@@ -55,16 +62,12 @@ export function PendingTasksCard() {
 
   const counts = useMemo(
     () => ({
-      open: tasks.filter((task) => task.status !== 'done').length,
-      urgent: tasks.filter(
-        (task) => task.status !== 'done' && task.priority === 'urgent',
-      ).length,
-      high: tasks.filter(
-        (task) => task.status !== 'done' && task.priority === 'high',
-      ).length,
-      completed: tasks.filter((task) => task.status === 'done').length,
+      open: workspaceCounts.openTasks,
+      urgent: workspaceCounts.urgentTasks,
+      high: workspaceCounts.highTasks,
+      completed: workspaceCounts.completedTasks,
     }),
-    [tasks],
+    [workspaceCounts],
   );
 
   const visibleTasks = useMemo(() => {
@@ -93,12 +96,15 @@ export function PendingTasksCard() {
 
   return (
     <>
-      <Card padding="lg" className="flex flex-col min-h-[340px]">
-        <CardHeader className="mb-4">
+      <Card
+        padding="sm"
+        className="relative flex min-h-[340px] flex-col overflow-hidden border-white/[0.1] bg-[radial-gradient(ellipse_at_top_left,rgba(134,185,213,0.07),transparent_42%),#0F1116] shadow-[0_16px_40px_rgba(0,0,0,0.16)]"
+      >
+        <CardHeader className="mb-3">
           <div>
             <div className="flex items-center gap-2">
-              <CardTitle>Execution Queue</CardTitle>
-              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded border border-[#747982]/30 bg-[#0E0E0E] px-1.5 font-mono text-[10px] text-[#F5F5F2]">
+              <CardTitle className="text-[15px]">Execution Queue</CardTitle>
+              <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-md border border-[#86B9D5]/25 bg-[#86B9D5]/[0.08] px-1.5 font-mono text-[10px] font-semibold tabular-nums text-[#86B9D5]">
                 {counts.open}
               </span>
             </div>
@@ -106,7 +112,7 @@ export function PendingTasksCard() {
               Prioritize, adjust deadlines, or complete deliverables inline.
             </CardDescription>
           </div>
-          <div className="flex shrink-0 items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
             <Button
               variant="secondary"
               size="sm"
@@ -126,7 +132,7 @@ export function PendingTasksCard() {
           </div>
         </CardHeader>
 
-        <div className="mb-3 flex flex-wrap items-center gap-1.5" aria-label="Task filters">
+        <div className="mb-2.5 flex flex-wrap items-center gap-1.5" aria-label="Task filters">
           {FILTERS.map((item) => (
             <button
               key={item.id}
@@ -135,8 +141,8 @@ export function PendingTasksCard() {
               onClick={() => setFilter(item.id)}
               className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
                 filter === item.id
-                  ? 'border-[#E8DFC8] bg-[#E8DFC8] text-[#0A0A0A]'
-                  : 'border-[#747982]/25 bg-[#0E0E0E] text-[#A5A7AC] hover:border-[#747982]/45 hover:text-[#F5F5F2]'
+                  ? 'border-[#E8DFC8] bg-[#E8DFC8] text-[#0A0A0A] shadow-[0_2px_10px_rgba(232,223,200,0.12)]'
+                    : 'border-white/[0.08] bg-white/[0.025] text-[#A5A7AC] hover:border-white/[0.16] hover:bg-white/[0.05] hover:text-[#F5F5F2]'
               }`}
             >
               {item.label}
@@ -145,8 +151,8 @@ export function PendingTasksCard() {
           ))}
         </div>
 
-        <div className="-mt-1 mb-3 flex flex-wrap items-center gap-1.5" aria-label="Filter tasks by tag">
-          <span className="mr-0.5 font-mono text-[9px] uppercase tracking-wider text-[#747982]">
+        <div className="mb-2.5 flex flex-wrap items-center gap-1.5 border-t border-white/[0.06] pt-2.5" aria-label="Filter tasks by tag">
+          <span className="mr-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.14em] text-[#747982]">
             Stream
           </span>
           {['all', ...tagOptions].map((tag) => (
@@ -157,8 +163,8 @@ export function PendingTasksCard() {
               onClick={() => setTagFilter(tag)}
               className={`rounded border px-2 py-0.5 font-mono text-[10px] transition-colors cursor-pointer ${
                 tagFilter === tag
-                  ? 'border-[#86B9D5]/60 bg-[#86B9D5]/15 text-[#86B9D5]'
-                  : 'border-[#747982]/20 text-[#A5A7AC] hover:border-[#747982]/40 hover:text-[#F5F5F2]'
+                  ? 'border-[#86B9D5]/50 bg-[#86B9D5]/[0.12] text-[#A8D4EC]'
+                  : 'border-white/[0.08] bg-white/[0.015] text-[#8F949E] hover:border-[#86B9D5]/30 hover:text-[#D8CCB9]'
               }`}
             >
               {tag === 'all' ? 'All' : tag}
@@ -186,14 +192,14 @@ export function PendingTasksCard() {
             }
           />
         ) : (
-          <ul className="space-y-2.5">
+          <ul className="space-y-2">
             {visibleTasks.map((task) => {
               const isDone = task.status === 'done';
               const dueDates = [...new Set([task.dueDate, ...DUE_DATE_OPTIONS])];
               return (
                 <li key={task.id}>
                   <div
-                    className={`group relative overflow-hidden rounded-xl border border-white/5 bg-[#0E0E0E]/70 px-4 py-3 pl-5 transition-all hover:border-[#E8DFC8]/30 hover:bg-[#0E0E0E] ${
+                    className={`group relative overflow-hidden rounded-lg border border-white/[0.07] bg-gradient-to-r from-white/[0.035] to-white/[0.012] px-3 py-2.5 pl-4 shadow-[0_2px_10px_rgba(0,0,0,0.12)] transition-all duration-200 hover:-translate-y-px hover:border-white/[0.14] hover:from-white/[0.055] hover:to-white/[0.02] ${
                       task.priority === 'urgent'
                         ? 'before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-full before:bg-rose-400/80'
                         : task.priority === 'high'
@@ -201,7 +207,7 @@ export function PendingTasksCard() {
                           : 'before:absolute before:inset-y-2.5 before:left-0 before:w-0.5 before:rounded-full before:bg-white/25'
                     }`}
                   >
-                    <div className="flex min-w-0 items-start gap-3">
+                    <div className="flex min-w-0 items-start gap-2.5">
                       <input
                         type="checkbox"
                         checked={isDone}
@@ -211,15 +217,19 @@ export function PendingTasksCard() {
                             title: isDone ? 'Task reopened' : 'Task completed',
                             description: task.title,
                             tone: isDone ? 'info' : 'success',
+                            action: {
+                              label: 'Undo',
+                              onClick: () => toggleTaskDone(task.id),
+                            },
                           });
                         }}
                         aria-label={isDone ? `Reopen ${task.title}` : `Complete ${task.title}`}
-                        className="mt-1 h-4 w-4 shrink-0 cursor-pointer accent-[#E8DFC8]"
+                        className="mt-0.5 h-3.5 w-3.5 shrink-0 cursor-pointer accent-[#E8DFC8]"
                       />
                       <div className="min-w-0 flex-1">
-                        <div className="flex items-start justify-between gap-3">
+                        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_64px_90px] items-center gap-2">
                           <p
-                            className={`min-w-0 text-xs font-medium leading-5 ${
+                            className={`min-w-0 text-xs font-medium leading-4 ${
                               isDone
                                 ? 'text-[#747982] line-through'
                                 : 'text-[#F5F5F2]'
@@ -227,12 +237,17 @@ export function PendingTasksCard() {
                           >
                             {task.title}
                           </p>
-                          <span className="hidden shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-[#A5A7AC] sm:inline">
+                          <span
+                            className={`inline-flex w-16 justify-center rounded border px-1.5 py-0.5 font-mono text-[9px] font-medium uppercase tracking-[0.08em] ${PRIORITY_STYLES[task.priority]}`}
+                          >
+                            {task.priority}
+                          </span>
+                          <span className="w-[90px] whitespace-nowrap rounded border border-white/[0.07] bg-black/10 px-1.5 py-0.5 text-right font-mono text-[9px] uppercase tracking-[0.08em] text-[#9297A1]">
                             {task.tag}
                           </span>
                         </div>
 
-                        <div className="mt-2 grid grid-cols-2 gap-2 sm:max-w-[330px]">
+                        <div className="mt-2 grid grid-cols-2 gap-1.5 sm:max-w-[330px]">
                           <label className="sr-only" htmlFor={`priority-${task.id}`}>
                             Priority for {task.title}
                           </label>
@@ -249,7 +264,7 @@ export function PendingTasksCard() {
                                 tone: 'info',
                               });
                             }}
-                            className="h-7 min-w-0 cursor-pointer rounded border border-[#747982]/30 bg-[#0A0A0A] px-2 text-[10px] text-[#D8CCB9] outline-none transition-colors hover:border-[#747982]/55 focus:border-[#E8DFC8] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-7 min-w-0 cursor-pointer rounded-md border border-white/[0.09] bg-[#0A0A0A]/80 px-2 text-[10px] text-[#D8CCB9] outline-none transition-colors hover:border-[#747982]/55 focus:border-[#E8DFC8] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {PRIORITIES.map((priority) => (
                               <option key={priority} value={priority}>
@@ -273,7 +288,7 @@ export function PendingTasksCard() {
                                 tone: 'info',
                               });
                             }}
-                            className="h-7 min-w-0 cursor-pointer rounded border border-[#747982]/30 bg-[#0A0A0A] px-2 font-mono text-[10px] text-[#D8CCB9] outline-none transition-colors hover:border-[#747982]/55 focus:border-[#E8DFC8] disabled:cursor-not-allowed disabled:opacity-50"
+                            className="h-7 min-w-0 cursor-pointer rounded-md border border-white/[0.09] bg-[#0A0A0A]/80 px-2 font-mono text-[10px] text-[#D8CCB9] outline-none transition-colors hover:border-[#747982]/55 focus:border-[#E8DFC8] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {dueDates.map((dueDate) => (
                               <option key={dueDate} value={dueDate}>
@@ -283,18 +298,12 @@ export function PendingTasksCard() {
                           </select>
                         </div>
 
-                        <div className="mt-2 flex items-center gap-2">
-                          <span className="rounded border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-[#E8DFC8]/90">
-                            {task.priority}
-                          </span>
-                          <span className="font-mono text-[10px] text-[#747982]">· {task.tag}</span>
-                          {isDone && (
-                            <span className="inline-flex items-center gap-1 text-[10px] text-[#78B89A]">
-                              <Circle className="h-2.5 w-2.5 fill-current" />
-                              Complete
-                            </span>
-                          )}
-                        </div>
+                        {isDone && (
+                          <div className="mt-1 flex items-center gap-1 text-[10px] text-[#78B89A]">
+                            <Circle className="h-2.5 w-2.5 fill-current" />
+                            Complete
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>
