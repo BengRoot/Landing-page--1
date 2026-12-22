@@ -1,50 +1,50 @@
 :root {
-  /* Deep Obsidian & Rich Graphite Surfaces */
-  --bg-obsidian: #07080A;
-  --bg-shell: #0A0C10;
-  --bg-card: #0F1116;
-  --bg-elevated: #141821;
-  --bg-hover: #191E2A;
+  /* Luminous Dusk Obsidian & Frosted Glass Surfaces */
+  --bg-obsidian: #0B0A10;
+  --bg-shell: rgba(16, 15, 24, 0.72);
+  --bg-card: rgba(255, 255, 255, 0.045);
+  --bg-elevated: rgba(255, 255, 255, 0.075);
+  --bg-hover: rgba(255, 255, 255, 0.09);
 
   /* Compatibility Surface Aliases */
-  --bg-canvas: #07080A;
-  --bg-surface: #0F1116;
-  --bg-surface-elevated: #141821;
-  --bg-surface-hover: #191E2A;
-  --bg-glass: rgba(10, 12, 16, 0.88);
+  --bg-canvas: #0B0A10;
+  --bg-surface: rgba(255, 255, 255, 0.045);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.075);
+  --bg-surface-hover: rgba(255, 255, 255, 0.09);
+  --bg-glass: rgba(16, 15, 24, 0.78);
 
-  /* Precision 1px Hairline Borders */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --border-accent: rgba(124, 92, 255, 0.48);
+  /* Frosted Specular Borders */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-accent: rgba(124, 108, 246, 0.5);
 
-  /* Warm White & Muted Silver Ink */
-  --text-primary: #F6F5F1;
-  --text-secondary: #9EA3AE;
-  --text-muted: #9EA3AE;
-  --text-subtle: #5C626E;
+  /* Ink */
+  --text-primary: #F8F7F4;
+  --text-secondary: #B4B2BE;
+  --text-muted: #9896A6;
+  --text-subtle: #6E6C7C;
 
-  /* Performance Accents */
-  --accent-racing: #7C5CFF;
-  --accent-racing-deep: #6846F5;
-  --accent-acid: #10B981;
-  --accent-telemetry: #38BDF8;
+  /* Signature Violet-to-Amber Dusk Accents */
+  --accent-racing: #7C6CF6;
+  --accent-racing-deep: #F39C6B;
+  --accent-acid: #34D399;
+  --accent-telemetry: #F39C6B;
 
   /* Compatibility Aliases */
-  --accent-primary: #7C5CFF;
-  --accent-primary-hover: #8D71FF;
-  --accent-primary-muted: rgba(124, 92, 255, 0.14);
-  --accent-secondary: #38BDF8;
-  --accent-secondary-muted: rgba(56, 189, 248, 0.12);
+  --accent-primary: #7C6CF6;
+  --accent-primary-hover: #9082FA;
+  --accent-primary-muted: rgba(124, 108, 246, 0.18);
+  --accent-secondary: #F39C6B;
+  --accent-secondary-muted: rgba(243, 156, 107, 0.16);
 
   /* Semantic Status */
-  --status-success: #10B981;
-  --status-warning: #F59E0B;
-  --status-danger: #EF4444;
+  --status-success: #34D399;
+  --status-warning: #FBBF24;
+  --status-danger: #FB7185;
 
   /* Typography */
-  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  --font-editorial: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Space Grotesk', 'Inter', system-ui, sans-serif;
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }

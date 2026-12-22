@@ -25,6 +25,7 @@ import {
   Textarea,
   useToast,
 } from '@/components/ui';
+import GradientText from '@/components/ui/GradientText';
 import { cn } from '@/lib/cn';
 import {
   generateWriterDraft,
@@ -191,8 +192,15 @@ export function WriterView() {
         <div>
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 rounded-full bg-[#7C5CFF]" />
-            <h2 className="text-xl font-bold text-[#F6F5F1] font-display tracking-tight">
-              Creative Engine
+            <h2 className="text-2xl font-bold text-[#F6F5F1] font-display tracking-tight">
+              <GradientText
+                colors={['#7C5CFF', '#B497CF', '#38BDF8', '#F6F5F1']}
+                variant="flow"
+                animationSpeed={14}
+                followPointer
+              >
+                Creative Engine
+              </GradientText>
             </h2>
             <Badge variant="cyan">AI Writer</Badge>
           </div>

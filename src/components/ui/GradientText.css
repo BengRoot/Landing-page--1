@@ -1,0 +1,27 @@
+.gradient-text {
+  --gt-gradient: linear-gradient(90deg, #5227ff, #ff9ffc, #5227ff);
+  --gt-border: 1.5px;
+  --gt-glow: 0;
+  display: inline-block;
+  color: transparent;
+  background-image: var(--gt-gradient);
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 calc(18px * var(--gt-glow)) rgba(124, 92, 255, calc(0.65 * var(--gt-glow))));
+}
+
+.gradient-text--border {
+  -webkit-text-fill-color: unset;
+  color: transparent;
+  -webkit-text-stroke: var(--gt-border) transparent;
+  background-origin: border-box;
+  background-clip: text;
+}
+
+.gradient-text__inner,
+.gradient-text__content {
+  display: inline;
+}

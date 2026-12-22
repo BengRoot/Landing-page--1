@@ -15,23 +15,23 @@ interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 const badgeClasses: Record<BadgeVariant, string> = {
-  default: 'bg-[#141821] text-[#9EA3AE] border-white/[0.1]',
-  violet: 'bg-[#7C5CFF]/14 text-[#B4A2FF] border-[#7C5CFF]/35',
-  cyan: 'bg-[#38BDF8]/12 text-[#7DD3FC] border-[#38BDF8]/30',
-  success: 'bg-[#10B981]/12 text-[#6EE7B7] border-[#10B981]/30',
-  warning: 'bg-[#F59E0B]/14 text-[#FCD34D] border-[#F59E0B]/30',
-  danger: 'bg-[#EF4444]/14 text-[#FCA5A5] border-[#EF4444]/30',
-  demo: 'bg-[#0F1116] text-[#7DD3FC] border-[#38BDF8]/30 font-mono uppercase tracking-wider',
+  default: 'bg-white/[0.06] text-[#B4B2BE] border-white/[0.1]',
+  violet: 'bg-[#7C6CF6]/18 text-[#C4B5FD] border-[#7C6CF6]/35',
+  cyan: 'bg-[#F39C6B]/16 text-[#FDBA74] border-[#F39C6B]/35',
+  success: 'bg-[#34D399]/14 text-[#6EE7B7] border-[#34D399]/30',
+  warning: 'bg-[#FBBF24]/15 text-[#FDE68A] border-[#FBBF24]/30',
+  danger: 'bg-[#FB7185]/16 text-[#FDA4AF] border-[#FB7185]/35',
+  demo: 'bg-white/[0.06] text-[#FDBA74] border-[#F39C6B]/35 font-mono uppercase tracking-wider',
 };
 
 /**
- * Precision status & telemetry badge with 4px architectural corners.
+ * Frosted glass status & telemetry pill badge.
  */
 export function Badge({ variant = 'default', className, children, ...props }: BadgeProps) {
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-medium rounded border leading-4 whitespace-nowrap tabular-nums',
+        'inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[10px] font-medium rounded-full border leading-4 whitespace-nowrap tabular-nums backdrop-blur-md',
         badgeClasses[variant],
         className,
       )}

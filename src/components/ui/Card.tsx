@@ -15,7 +15,7 @@ const paddingClasses = {
 };
 
 /**
- * Architectural graphite surface (#0F1116) with 4px corners and 1px hairline border.
+ * Luminous frosted glass card with specular top-edge highlight and soft ambient depth.
  */
 export function Card({
   interactive = false,
@@ -28,10 +28,10 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded border border-white/[0.085] bg-[#0F1116] shadow-[inset_0_1px_0_0_rgba(255,255,255,0.03)]',
-        carbon && 'bg-[#141821]',
+        'rounded-2xl border border-white/[0.1] bg-white/[0.045] backdrop-blur-xl shadow-[inset_0_1px_0_0_rgba(255,255,255,0.12),0_18px_45px_rgba(0,0,0,0.4)]',
+        carbon && 'bg-white/[0.06]',
         interactive &&
-          'transition-colors duration-150 hover:border-white/[0.16] hover:bg-[#141821]',
+          'transition-all duration-200 hover:border-white/[0.18] hover:bg-white/[0.075]',
         paddingClasses[padding],
         className,
       )}
@@ -62,7 +62,7 @@ export function CardTitle({
   children: ReactNode;
 }) {
   return (
-    <h3 className={cn('text-sm font-semibold text-[#F6F5F1] tracking-tight', className)}>
+    <h3 className={cn('font-display text-sm font-bold text-[#F8F7F4] tracking-tight', className)}>
       {children}
     </h3>
   );
@@ -75,5 +75,5 @@ export function CardDescription({
   className?: string;
   children: ReactNode;
 }) {
-  return <p className={cn('text-xs text-[#9EA3AE] mt-0.5', className)}>{children}</p>;
+  return <p className={cn('text-xs text-[#B4B2BE] mt-0.5', className)}>{children}</p>;
 }

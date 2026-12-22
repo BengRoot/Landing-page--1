@@ -43,7 +43,7 @@ export function NotificationPopover() {
         onClick={() => setOpen((v) => !v)}
         aria-label={`Notifications (${unreadCount} unread)`}
         aria-expanded={open}
-        className="relative flex h-8 w-8 items-center justify-center rounded border border-white/[0.085] bg-[#0F1116] text-[#9EA3AE] hover:border-white/[0.18] hover:bg-[#141821] hover:text-[#F6F5F1] transition-colors cursor-pointer"
+        className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.05] text-[#B4B2BE] backdrop-blur-md hover:border-white/[0.2] hover:bg-white/[0.1] hover:text-[#F8F7F4] transition-colors cursor-pointer"
       >
         <Bell className="h-3.5 w-3.5" />
         {unreadCount > 0 && (
@@ -63,7 +63,7 @@ export function NotificationPopover() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.14, ease: 'easeOut' }}
-            className="absolute right-0 mt-2 w-80 bg-[#0F1116] border border-white/[0.12] rounded shadow-[0_20px_50px_rgba(0,0,0,0.8)] z-40 overflow-hidden"
+            className="absolute right-0 mt-2 w-80 bg-[#14131D]/92 backdrop-blur-2xl border border-white/[0.12] rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.75)] z-40 overflow-hidden"
           >
             <div className="flex items-center justify-between px-4 py-3 border-b border-white/[0.085]">
               <span className="font-mono text-[10px] uppercase tracking-[0.18em] font-semibold text-[#F6F5F1] tabular-nums">

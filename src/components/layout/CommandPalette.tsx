@@ -213,7 +213,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.98, y: -8 }}
             transition={{ duration: 0.16, ease: 'easeOut' }}
-            className="relative z-10 w-full max-w-xl bg-[#0F1116] border border-white/[0.12] rounded shadow-[0_24px_70px_rgba(0,0,0,0.85)] overflow-hidden"
+            className="relative z-10 w-full max-w-xl bg-[#14131D]/92 backdrop-blur-2xl border border-white/[0.14] rounded-2xl shadow-[0_28px_80px_rgba(0,0,0,0.85)] overflow-hidden"
           >
             <div className="flex items-center gap-3 px-4 py-3 border-b border-white/[0.085]">
               <Search className="h-4 w-4 text-[#7C5CFF] shrink-0" />

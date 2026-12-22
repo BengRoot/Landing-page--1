@@ -139,10 +139,10 @@ export function PendingTasksCard() {
               type="button"
               aria-pressed={filter === item.id}
               onClick={() => setFilter(item.id)}
-              className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`rounded-full border px-3 py-1 text-[11px] font-medium transition-all cursor-pointer ${
                 filter === item.id
-                  ? 'border-[#E8DFC8] bg-[#E8DFC8] text-[#0A0A0A] shadow-[0_2px_10px_rgba(232,223,200,0.12)]'
-                    : 'border-white/[0.08] bg-white/[0.025] text-[#A5A7AC] hover:border-white/[0.16] hover:bg-white/[0.05] hover:text-[#F5F5F2]'
+                  ? 'border-white/20 bg-gradient-to-r from-[#7C6CF6] to-[#F39C6B] text-white shadow-[0_4px_14px_rgba(124,108,246,0.3)]'
+                  : 'border-white/[0.1] bg-white/[0.04] text-[#B4B2BE] hover:border-white/[0.2] hover:bg-white/[0.08] hover:text-[#F8F7F4]'
               }`}
             >
               {item.label}
@@ -163,8 +163,8 @@ export function PendingTasksCard() {
               onClick={() => setTagFilter(tag)}
               className={`rounded border px-2 py-0.5 font-mono text-[10px] transition-colors cursor-pointer ${
                 tagFilter === tag
-                  ? 'border-[#86B9D5]/50 bg-[#86B9D5]/[0.12] text-[#A8D4EC]'
-                  : 'border-white/[0.08] bg-white/[0.015] text-[#8F949E] hover:border-[#86B9D5]/30 hover:text-[#D8CCB9]'
+                  ? 'border-[#38BDF8]/55 bg-[#38BDF8]/15 text-[#7DD3FC]'
+                  : 'border-white/[0.085] bg-[#07080A] text-[#9EA3AE] hover:border-[#38BDF8]/35 hover:text-[#F6F5F1]'
               }`}
             >
               {tag === 'all' ? 'All' : tag}

@@ -60,7 +60,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
     <aside
       aria-label="Primary navigation"
       className={cn(
-        'sticky top-0 hidden h-screen shrink-0 flex-col border-r border-white/[0.085] bg-[#0A0C10] transition-[width] duration-200 ease-out lg:flex',
+        'sticky top-0 hidden h-screen shrink-0 flex-col border-r border-white/[0.08] bg-[#100F18]/65 backdrop-blur-2xl transition-[width] duration-200 ease-out lg:flex',
         collapsed ? 'w-[68px]' : 'w-[244px]',
       )}
     >
@@ -131,7 +131,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
           aria-label="Core Online, 12 milliseconds"
           title="Core Online · 12ms"
           className={cn(
-            'flex items-center rounded bg-[#0F1116] border border-white/[0.085]',
+            'flex items-center rounded-xl bg-white/[0.045] border border-white/[0.08]',
             collapsed ? 'h-8 justify-center gap-1 px-1' : 'justify-between px-3 py-1.5',
           )}
         >
@@ -178,7 +178,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
             onClick={() => setSurface('marketing')}
             aria-label="Open Marketing Site"
             title="Switch to Landing Page"
-            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded border border-white/[0.085] bg-[#0F1116] text-[#9EA3AE] transition-colors hover:bg-[#141821] hover:text-[#F6F5F1]"
+            className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.05] text-[#B4B2BE] transition-colors hover:bg-white/[0.1] hover:text-[#F8F7F4]"
           >
             {collapsed ? <ExternalLink className="h-3.5 w-3.5" /> : <ArrowUpRight className="h-3.5 w-3.5" />}
           </button>

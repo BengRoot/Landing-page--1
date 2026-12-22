@@ -11,7 +11,7 @@ type InputProps = BaseFieldProps & InputHTMLAttributes<HTMLInputElement>;
 type TextareaProps = BaseFieldProps & TextareaHTMLAttributes<HTMLTextAreaElement>;
 
 const fieldBaseClass =
-  'w-full bg-[#07080A] border border-white/[0.1] rounded px-3 py-2 text-sm text-[#F6F5F1] placeholder:text-[#5C626E] transition-colors duration-150 focus:outline-none focus:border-[#7C5CFF] focus:ring-1 focus:ring-[#7C5CFF]/35 disabled:opacity-50';
+  'w-full bg-white/[0.04] backdrop-blur-md border border-white/[0.12] rounded-xl px-3.5 py-2 text-sm text-[#F8F7F4] placeholder:text-[#6E6C7C] transition-colors duration-150 focus:outline-none focus:border-[#7C6CF6] focus:ring-1 focus:ring-[#7C6CF6]/40 disabled:opacity-50';
 
 /**
  * Precision input field with titanium border and racing-red focus state.
