@@ -20,6 +20,7 @@
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    font-weight: 700;
     letter-spacing: -0.025em;
   }
 
@@ -60,10 +61,12 @@
 }
 
 .app-canvas {
-  background-color: var(--bg-obsidian);
+  background-color: #0B0A10;
   background-image:
-    radial-gradient(ellipse 80% 38% at 50% -12%, rgba(124, 92, 255, 0.05), transparent 65%),
-    radial-gradient(ellipse 55% 28% at 85% 0%, rgba(56, 189, 248, 0.035), transparent 55%);
+    radial-gradient(ellipse 65% 48% at 78% 4%, rgba(243, 156, 107, 0.22), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 16% 14%, rgba(124, 108, 246, 0.20), transparent 64%),
+    radial-gradient(ellipse 55% 45% at 45% 88%, rgba(124, 108, 246, 0.14), transparent 65%);
+  background-attachment: fixed;
 }
 
 .dashboard-ambient {
@@ -72,12 +75,11 @@
   top: -3rem;
   left: -1.5rem;
   right: -1.5rem;
-  height: 22rem;
+  height: 24rem;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 18% 0%, rgba(124, 92, 255, 0.055), transparent 44%),
-    radial-gradient(ellipse at 78% 4%, rgba(56, 189, 248, 0.04), transparent 40%),
-    linear-gradient(180deg, rgba(7, 8, 10, 0.2), rgba(7, 8, 10, 0));
+    radial-gradient(ellipse at 76% 8%, rgba(243, 156, 107, 0.14), transparent 48%),
+    radial-gradient(ellipse at 22% 10%, rgba(124, 108, 246, 0.14), transparent 46%);
   mask-image: linear-gradient(180deg, #000 0%, transparent 92%);
 }
 

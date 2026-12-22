@@ -40,9 +40,9 @@ export function ProfileMenu() {
           onClick={() => setOpen((v) => !v)}
           aria-label="Workspace profile menu"
           aria-expanded={open}
-          className="flex h-8 items-center gap-2 pl-1 pr-2.5 rounded border border-white/[0.085] bg-[#0F1116] hover:bg-[#141821] hover:border-white/[0.18] transition-colors cursor-pointer"
+          className="flex h-9 items-center gap-2 pl-1.5 pr-3 rounded-full border border-white/[0.1] bg-white/[0.05] backdrop-blur-md hover:bg-white/[0.1] hover:border-white/[0.2] transition-colors cursor-pointer"
         >
-          <span className="h-6 w-6 rounded bg-[#7C5CFF]/15 border border-[#7C5CFF]/40 text-[#F6F5F1] font-mono text-[10px] font-bold flex items-center justify-center">
+          <span className="h-6 w-6 rounded-full bg-gradient-to-tr from-[#7C6CF6] to-[#F39C6B] text-white font-mono text-[10px] font-bold flex items-center justify-center">
             AS
           </span>
           <span className="hidden sm:inline text-xs font-medium text-[#F6F5F1]">
@@ -58,7 +58,7 @@ export function ProfileMenu() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 4, scale: 0.98 }}
               transition={{ duration: 0.14, ease: 'easeOut' }}
-              className="absolute right-0 mt-2 w-64 bg-[#0F1116] border border-white/[0.12] rounded shadow-[0_20px_50px_rgba(0,0,0,0.8)] z-40 overflow-hidden"
+              className="absolute right-0 mt-2 w-64 bg-[#14131D]/92 backdrop-blur-2xl border border-white/[0.12] rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.75)] z-40 overflow-hidden"
             >
               <div className="px-4 py-3 border-b border-white/[0.085]">
                 <div className="flex items-center justify-between gap-2">

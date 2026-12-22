@@ -212,8 +212,8 @@ export function RecentActivityCard() {
               Live event stream across documents, drafts, tasks, and AI.
             </CardDescription>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-md border border-[#78B89A]/30 bg-[#78B89A]/10 px-2 py-1 font-mono text-[9px] uppercase tracking-wider text-[#78B89A]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#78B89A]" />
+          <span className="inline-flex items-center gap-1.5 rounded border border-[#10B981]/35 bg-[#10B981]/12 px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-wider text-[#6EE7B7]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
             Live
           </span>
         </CardHeader>
@@ -225,10 +225,10 @@ export function RecentActivityCard() {
               type="button"
               aria-pressed={filter === item.id}
               onClick={() => setFilter(item.id)}
-              className={`rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors cursor-pointer ${
+              className={`rounded-full border px-3 py-1 text-[11px] font-medium transition-all cursor-pointer ${
                 filter === item.id
-                  ? 'border-[#E8DFC8] bg-[#E8DFC8] text-[#F5F5F2]'
-                  : 'border-[#747982]/25 bg-[#0E0E0E] text-[#A5A7AC] hover:border-[#747982]/45 hover:text-[#F5F5F2]'
+                  ? 'border-white/20 bg-gradient-to-r from-[#7C6CF6] to-[#F39C6B] text-white shadow-[0_4px_14px_rgba(124,108,246,0.3)]'
+                  : 'border-white/[0.1] bg-white/[0.04] text-[#B4B2BE] hover:border-white/[0.2] hover:bg-white/[0.08] hover:text-[#F8F7F4]'
               }`}
             >
               {item.label}

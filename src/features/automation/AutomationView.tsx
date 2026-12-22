@@ -13,6 +13,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { Badge, Button, Card, CardDescription, CardHeader, CardTitle, Input, Modal, StarBorder, useToast } from '@/components/ui';
+import GradientText from '@/components/ui/GradientText';
 import { cn } from '@/lib/cn';
 
 interface WorkflowItem {
@@ -150,8 +151,15 @@ export function AutomationView() {
         <div>
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 rounded-full bg-[#78B89A]" />
-            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
-              Systems Engineering
+            <h2 className="text-2xl font-bold text-[#F5F5F2] font-display tracking-tight">
+              <GradientText
+                colors={['#7C5CFF', '#B497CF', '#38BDF8', '#F5F5F2']}
+                variant="flow"
+                animationSpeed={14}
+                followPointer
+              >
+                Systems Engineering
+              </GradientText>
             </h2>
             <Badge variant="success">{flows.filter((f) => f.active).length} Active</Badge>
           </div>

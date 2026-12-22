@@ -2,12 +2,17 @@ import { useEffect, useMemo, useRef, useState, type DragEvent } from 'react';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
+  BarChart2,
   CheckCircle2,
   CheckSquare,
   FileText,
+  Layers,
+  ListTodo,
   Loader2,
+  MoreHorizontal,
   Plus,
   Search,
+  Sparkles,
   Trash2,
   UploadCloud,
 } from 'lucide-react';
@@ -23,6 +28,7 @@ import {
   FormattedText,
   useToast,
 } from '@/components/ui';
+import GradientText from '@/components/ui/GradientText';
 import { cn } from '@/lib/cn';
 import type { DocumentStage, WorkspaceDocument } from './types';
 import {
@@ -171,8 +177,15 @@ export function DocumentsView() {
         <div>
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 rounded-full bg-[#86B9D5]" />
-            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
-              Document Command Center
+            <h2 className="text-2xl font-bold text-[#F5F5F2] font-display tracking-tight">
+              <GradientText
+                colors={['#7C5CFF', '#B497CF', '#38BDF8', '#F5F5F2']}
+                variant="flow"
+                animationSpeed={14}
+                followPointer
+              >
+                Document Command Center
+              </GradientText>
             </h2>
             <Badge variant="cyan">Local Intel</Badge>
           </div>
@@ -192,12 +205,25 @@ export function DocumentsView() {
           onDragLeave={() => setIsDragging(false)}
           onDrop={handleDrop}
           className={cn(
-            'border border-dashed rounded-xl p-6 text-center transition-colors',
+            'relative overflow-hidden border border-dashed rounded-xl p-6 text-center transition-colors',
             isDragging
-              ? 'border-[#86B9D5] bg-[#86B9D5]/10'
-              : 'border-[#747982]/35 bg-[#0A0A0A]/60 hover:border-[#747982]/60',
+              ? 'border-[#7C6CF6] bg-[#7C6CF6]/10'
+              : 'border-white/[0.14] bg-black/25 hover:border-white/[0.24]',
           )}
         >
+          <img
+            src="/images/document-upload-left.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute left-4 top-1/2 hidden h-28 w-auto -translate-y-1/2 select-none opacity-80 md:block"
+          />
+          <img
+            src="/images/document-upload-right.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute right-4 top-1/2 hidden h-28 w-auto -translate-y-1/2 select-none opacity-80 md:block"
+          />
+
           <input
             ref={fileInputRef}
             type="file"
@@ -210,36 +236,38 @@ export function DocumentsView() {
             }}
           />
 
-          <div className="mx-auto h-10 w-10 rounded-lg bg-[#86B9D5]/12 border border-[#86B9D5]/35 flex items-center justify-center text-[#86B9D5] mb-3">
-            {stage === 'validating' || stage === 'extracting' || stage === 'analyzing' ? (
-              <Loader2 className="h-5 w-5 animate-spin" />
-            ) : (
-              <UploadCloud className="h-5 w-5" />
-            )}
-          </div>
+          <div className="relative z-10">
+            <div className="mx-auto h-10 w-10 rounded-xl bg-white/[0.06] border border-white/[0.14] flex items-center justify-center text-[#F39C6B] mb-3">
+              {stage === 'validating' || stage === 'extracting' || stage === 'analyzing' ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : (
+                <UploadCloud className="h-5 w-5" />
+              )}
+            </div>
 
-          <p className="text-sm font-semibold text-[#F5F5F2]">
-            {stage === 'validating'
-              ? 'Validating file type & size...'
-              : stage === 'extracting'
-                ? 'Extracting document text...'
-                : stage === 'analyzing'
-                  ? 'Synthesizing executive summary & action items...'
-                  : 'Drop a document here, or select from device'}
-          </p>
-          <p className="text-xs text-[#A5A7AC] mt-1">
-            Supported formats:{' '}
-            <span className="font-mono text-[#F5F5F2]">.txt, .md, .csv, .json</span> (max 2 MB).
-          </p>
+            <p className="text-sm font-semibold text-[#F8F7F4]">
+              {stage === 'validating'
+                ? 'Validating file type & size...'
+                : stage === 'extracting'
+                  ? 'Extracting document text...'
+                  : stage === 'analyzing'
+                    ? 'Synthesizing executive summary & action items...'
+                    : 'Drop a document here, or select from device'}
+            </p>
+            <p className="text-xs text-[#B4B2BE] mt-1">
+              Supported formats:{' '}
+              <span className="font-mono text-[#F8F7F4]">.txt, .md, .csv, .json</span> (max 2 MB).
+            </p>
 
-          <div className="mt-4 flex justify-center">
-            <Button
-              size="sm"
-              variant="secondary"
-              onClick={() => fileInputRef.current?.click()}
-            >
-              Browse Files
-            </Button>
+            <div className="mt-4 flex justify-center">
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={() => fileInputRef.current?.click()}
+              >
+                Browse Files
+              </Button>
+            </div>
           </div>
         </div>
 
@@ -277,81 +305,98 @@ export function DocumentsView() {
       ) : (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
           {/* Document Library */}
-          <Card padding="sm" className="xl:col-span-3 space-y-2">
-            <div className="px-2 pt-1 flex items-center justify-between">
-              <p className="text-[10px] font-mono uppercase tracking-wider text-[#A5A7AC]">
-                Library ({filteredDocuments.length})
-              </p>
-            </div>
-            <div className="relative px-1">
-              <Search className="h-3.5 w-3.5 text-[#747982] absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Filter library..."
-                aria-label="Filter documents"
-                className="w-full rounded-lg border border-[#747982]/25 bg-[#0A0A0A] pl-8 pr-2.5 py-1.5 text-xs text-[#F5F5F2] placeholder:text-[#747982] focus:outline-none focus:border-[#86B9D5]"
-              />
+          <Card padding="sm" className="xl:col-span-3 flex flex-col justify-between space-y-3 min-h-[460px]">
+            <div className="space-y-2.5">
+              <div className="px-2 pt-1 flex items-center justify-between">
+                <p className="inline-flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.18em] text-[#B4B2BE]">
+                  <Layers className="h-3.5 w-3.5 text-[#B4B2BE]" />
+                  Library ({filteredDocuments.length})
+                </p>
+                <MoreHorizontal className="h-3.5 w-3.5 text-[#6E6C7C]" aria-hidden="true" />
+              </div>
+              <div className="relative px-1">
+                <Search className="h-3.5 w-3.5 text-[#9896A6] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Filter library..."
+                  aria-label="Filter documents"
+                  className="w-full rounded-xl border border-white/[0.1] bg-black/25 pl-8 pr-2.5 py-1.5 text-xs text-[#F8F7F4] placeholder:text-[#6E6C7C] focus:outline-none focus:border-[#7C6CF6]"
+                />
+              </div>
+
+              <div className="space-y-1.5 max-h-[260px] overflow-y-auto px-1">
+                {filteredDocuments.map((doc) => {
+                  const isSelected = selectedDoc?.id === doc.id;
+                  return (
+                    <div
+                      key={doc.id}
+                      className={cn(
+                        'relative flex items-center gap-2.5 px-3 py-2.5 rounded-xl border transition-colors',
+                        isSelected
+                          ? 'bg-white/[0.08] border-white/[0.18]'
+                          : 'bg-transparent border-transparent hover:bg-white/[0.04]',
+                      )}
+                    >
+                      <FileText className="h-4 w-4 shrink-0 text-[#B4B2BE]" />
+                      <button
+                        type="button"
+                        onClick={() => setSelectedId(doc.id)}
+                        className="flex-1 min-w-0 text-left cursor-pointer"
+                      >
+                        <p className="text-xs font-semibold truncate text-[#F8F7F4]">
+                          {doc.name}
+                        </p>
+                        <p className="text-[10px] font-mono mt-0.5 text-[#9896A6]">
+                          {formatBytes(doc.sizeBytes)} · {doc.uploadedAt}
+                        </p>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteDoc(doc.id)}
+                        aria-label={`Remove ${doc.name}`}
+                        className="p-1 text-[#6E6C7C] hover:text-[#FDA4AF] cursor-pointer"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="space-y-1 max-h-[440px] overflow-y-auto">
-              {filteredDocuments.map((doc) => {
-                const isSelected = selectedDoc?.id === doc.id;
-                return (
-                  <div
-                    key={doc.id}
-                    className={cn(
-                      'relative flex items-center gap-2 px-2.5 py-2 rounded-lg border transition-colors',
-                      isSelected
-                        ? 'bg-[#0E0E0E] border-[#E8DFC8]/55'
-                        : 'bg-transparent border-transparent hover:bg-[#0E0E0E]/60',
-                    )}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setSelectedId(doc.id)}
-                      className="flex-1 min-w-0 text-left cursor-pointer"
-                    >
-                      <p className="text-xs font-medium truncate text-[#F5F5F2]">
-                        {doc.name}
-                      </p>
-                      <p className="text-[10px] font-mono mt-0.5 text-[#A5A7AC]">
-                        {formatBytes(doc.sizeBytes)} · {doc.uploadedAt}
-                      </p>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteDoc(doc.id)}
-                      aria-label={`Remove ${doc.name}`}
-                      className="p-1 text-[#747982] hover:text-[#D77C78] cursor-pointer"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                );
-              })}
+            <div className="flex justify-center pb-2 pt-4">
+              <img
+                src="/images/document-library.png"
+                alt=""
+                aria-hidden="true"
+                className="pointer-events-none h-24 w-auto select-none opacity-80"
+              />
             </div>
           </Card>
 
           {/* Document Preview */}
           {selectedDoc && (
             <Card padding="lg" className="xl:col-span-4 flex flex-col max-h-[540px]">
-              <CardHeader className="pb-3 border-b border-[#747982]/20">
-                <div className="min-w-0">
-                  <CardTitle className="truncate">{selectedDoc.name}</CardTitle>
-                  <CardDescription>
-                    {selectedDoc.analysis.wordCount} words · {selectedDoc.analysis.lineCount} lines
-                  </CardDescription>
+              <CardHeader className="pb-3 border-b border-white/[0.08]">
+                <div className="flex items-start gap-2.5 min-w-0">
+                  <FileText className="h-4 w-4 shrink-0 text-[#B4B2BE] mt-0.5" />
+                  <div className="min-w-0">
+                    <CardTitle className="truncate">{selectedDoc.name}</CardTitle>
+                    <CardDescription>
+                      {selectedDoc.analysis.wordCount} words · {selectedDoc.analysis.lineCount} lines
+                    </CardDescription>
+                  </div>
                 </div>
                 <Badge variant="default">{selectedDoc.extension}</Badge>
               </CardHeader>
               {selectedDoc.extension === '.md' || selectedDoc.extension === '.txt' ? (
-                <div className="flex-1 overflow-y-auto bg-[#07080A] border border-white/[0.085] rounded p-4">
+                <div className="flex-1 overflow-y-auto bg-black/25 border border-white/[0.08] rounded-xl p-4">
                   <FormattedText content={selectedDoc.rawText} size="xs" />
                 </div>
               ) : (
-                <pre className="flex-1 overflow-y-auto whitespace-pre-wrap font-mono text-xs text-[#9EA3AE] leading-relaxed bg-[#07080A] border border-white/[0.085] rounded p-3.5">
+                <pre className="flex-1 overflow-y-auto whitespace-pre-wrap font-mono text-xs text-[#B4B2BE] leading-relaxed bg-black/25 border border-white/[0.08] rounded-xl p-3.5">
                   {selectedDoc.rawText}
                 </pre>
               )}
@@ -361,36 +406,41 @@ export function DocumentsView() {
           {/* Intelligence Panel */}
           {selectedDoc && (
             <Card padding="lg" className="xl:col-span-5 space-y-5">
-              <CardHeader className="pb-3 border-b border-[#747982]/20 mb-0">
-                <div>
-                  <CardTitle>Extracted Intelligence</CardTitle>
-                  <CardDescription>
-                    Executive summary, key findings & executable tasks.
-                  </CardDescription>
+              <CardHeader className="pb-3 border-b border-white/[0.08] mb-0">
+                <div className="flex items-start gap-2.5">
+                  <Sparkles className="h-4 w-4 shrink-0 text-[#F39C6B] mt-0.5" />
+                  <div>
+                    <CardTitle>Extracted Intelligence</CardTitle>
+                    <CardDescription>
+                      Executive summary, key findings & executable tasks.
+                    </CardDescription>
+                  </div>
                 </div>
                 <Badge variant="success">Indexed</Badge>
               </CardHeader>
 
               <div>
-                <h4 className="text-[11px] font-semibold text-[#86B9D5] uppercase tracking-wider font-mono mb-2">
+                <h4 className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#B4B2BE] uppercase tracking-wider font-mono mb-2">
+                  <FileText className="h-3.5 w-3.5 text-[#9896A6]" />
                   Executive Summary
                 </h4>
-                <p className="text-sm text-[#D8CCB9] leading-relaxed bg-[#0E0E0E] border border-[#747982]/25 rounded-lg p-3.5">
+                <p className="text-xs sm:text-sm text-[#F8F7F4]/90 leading-relaxed bg-black/25 border border-white/[0.08] rounded-xl p-3.5">
                   {selectedDoc.analysis.summary}
                 </p>
               </div>
 
               <div>
-                <h4 className="text-[11px] font-semibold text-[#A5A7AC] uppercase tracking-wider font-mono mb-2">
+                <h4 className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#B4B2BE] uppercase tracking-wider font-mono mb-2">
+                  <BarChart2 className="h-3.5 w-3.5 text-[#9896A6]" />
                   Key Findings
                 </h4>
                 <ul className="space-y-2">
                   {selectedDoc.analysis.keyPoints.map((point, idx) => (
                     <li
                       key={`${selectedDoc.id}-kp-${idx}`}
-                      className="flex items-start gap-2 text-xs text-[#D8CCB9] leading-relaxed"
+                      className="flex items-start gap-2 text-xs text-[#D1D0DC] leading-relaxed"
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#78B89A] shrink-0 mt-0.5" />
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#34D399] shrink-0 mt-0.5" />
                       <span>{point}</span>
                     </li>
                   ))}
@@ -398,19 +448,20 @@ export function DocumentsView() {
               </div>
 
               <div>
-                <h4 className="text-[11px] font-semibold text-[#A5A7AC] uppercase tracking-wider font-mono mb-2">
+                <h4 className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#B4B2BE] uppercase tracking-wider font-mono mb-2">
+                  <ListTodo className="h-3.5 w-3.5 text-[#9896A6]" />
                   Candidate Action Items
                 </h4>
                 <div className="space-y-2">
                   {selectedDoc.analysis.actionItems.map((action, idx) => (
                     <div
                       key={`${selectedDoc.id}-act-${idx}`}
-                      className="flex items-center justify-between gap-3 p-2.5 rounded-lg bg-[#0E0E0E] border border-[#747982]/25"
+                      className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-black/25 border border-white/[0.08]"
                     >
-                      <span className="text-xs text-[#F5F5F2] flex-1">{action}</span>
+                      <span className="text-xs text-[#F8F7F4] flex-1">{action}</span>
                       <Button
                         size="sm"
-                        variant="telemetry"
+                        variant="secondary"
                         leftIcon={<Plus className="h-3 w-3" />}
                         onClick={() => {
                           addTask({

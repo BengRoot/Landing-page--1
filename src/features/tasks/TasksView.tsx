@@ -22,6 +22,7 @@ import {
   useToast,
   type BadgeVariant,
 } from '@/components/ui';
+import GradientText from '@/components/ui/GradientText';
 import { cn } from '@/lib/cn';
 import { TaskModal } from './components/TaskModal';
 
@@ -171,8 +172,15 @@ export function TasksView() {
         <div>
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 rounded-full bg-[#E8DFC8]" />
-            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
-              Smart Tasks
+            <h2 className="text-2xl font-bold text-[#F5F5F2] font-display tracking-tight">
+              <GradientText
+                colors={['#7C5CFF', '#B497CF', '#38BDF8', '#F5F5F2']}
+                variant="flow"
+                animationSpeed={14}
+                followPointer
+              >
+                Smart Tasks
+              </GradientText>
             </h2>
           </div>
           <p className="text-xs text-[#8E95A2] mt-1">

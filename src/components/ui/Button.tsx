@@ -15,25 +15,25 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#F6F5F1] text-[#07080A] hover:bg-white border border-white/20 font-semibold shadow-[0_1px_0_0_rgba(255,255,255,0.35)_inset]',
+    'bg-gradient-to-r from-[#7C6CF6] via-[#A974E8] to-[#F39C6B] text-white hover:brightness-110 border border-white/20 font-semibold shadow-[0_6px_22px_rgba(124,108,246,0.32),inset_0_1px_0_rgba(255,255,255,0.28)]',
   secondary:
-    'bg-[#141821] text-[#F6F5F1] hover:bg-[#191E2A] border border-white/[0.1] hover:border-white/[0.2]',
+    'bg-white/[0.06] text-[#F8F7F4] hover:bg-white/[0.11] border border-white/[0.12] hover:border-white/[0.22] backdrop-blur-md',
   ghost:
-    'bg-transparent text-[#9EA3AE] hover:text-[#F6F5F1] hover:bg-[#141821] border border-transparent',
+    'bg-transparent text-[#B4B2BE] hover:text-[#F8F7F4] hover:bg-white/[0.07] border border-transparent',
   danger:
-    'bg-[#EF4444]/12 text-[#FCA5A5] hover:bg-[#EF4444]/20 border border-[#EF4444]/30',
+    'bg-[#FB7185]/14 text-[#FDA4AF] hover:bg-[#FB7185]/22 border border-[#FB7185]/30',
   telemetry:
-    'bg-[#38BDF8]/12 text-[#7DD3FC] hover:bg-[#38BDF8]/20 border border-[#38BDF8]/30',
+    'bg-[#F39C6B]/14 text-[#FDBA74] hover:bg-[#F39C6B]/22 border border-[#F39C6B]/30',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'h-8 px-3 text-xs gap-1.5 rounded',
-  md: 'h-9 px-4 text-xs sm:text-sm gap-2 rounded',
-  lg: 'h-10 px-5 text-sm gap-2 rounded',
+  sm: 'h-8 px-3.5 text-xs gap-1.5 rounded-xl',
+  md: 'h-9 px-4 text-xs sm:text-sm gap-2 rounded-xl',
+  lg: 'h-10 px-5 text-sm gap-2 rounded-xl',
 };
 
 /**
- * Precision interactive button with 4px architectural corners and tactile press feedback.
+ * Luminous dusk interactive button with gradient primary CTA and glass secondary states.
  */
 export function Button({
   variant = 'primary',
@@ -52,7 +52,7 @@ export function Button({
       type={type}
       disabled={disabled || isLoading}
       className={cn(
-        'inline-flex select-none cursor-pointer items-center justify-center font-medium tracking-tight transition-all duration-150 active:scale-[0.985] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C5CFF] disabled:pointer-events-none disabled:opacity-45',
+        'inline-flex select-none cursor-pointer items-center justify-center font-medium tracking-tight transition-all duration-150 active:scale-[0.985] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#7C6CF6] disabled:pointer-events-none disabled:opacity-45',
         variantClasses[variant],
         sizeClasses[size],
         className,

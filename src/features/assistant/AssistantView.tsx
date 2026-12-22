@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import { Badge, Button, Card, FormattedText, Skeleton, useToast } from '@/components/ui';
+import GradientText from '@/components/ui/GradientText';
 import { cn } from '@/lib/cn';
 import { createId } from '@/lib/createId';
 import { generateAssistantReply } from '@/services/aiClient';
@@ -261,8 +262,15 @@ export function AssistantView() {
         <div>
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 rounded-full bg-[#86B9D5] shadow-[0_0_10px_#86B9D5]" />
-            <h2 className="text-xl font-bold text-[#F5F5F2] font-display tracking-tight">
-              Intelligence Cockpit
+            <h2 className="text-2xl font-bold text-[#F5F5F2] font-display tracking-tight">
+              <GradientText
+                colors={['#7C5CFF', '#B497CF', '#38BDF8', '#F5F5F2']}
+                variant="flow"
+                animationSpeed={14}
+                followPointer
+              >
+                Intelligence Cockpit
+              </GradientText>
             </h2>
             <Badge variant="cyan">Context Linked</Badge>
           </div>

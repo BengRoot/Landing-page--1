@@ -31,6 +31,7 @@ import {
   EmptyState,
   useToast,
 } from '@/components/ui';
+import GradientText from '@/components/ui/GradientText';
 import { cn } from '@/lib/cn';
 import { CountUp } from './components/CountUp';
 import {
@@ -53,10 +54,10 @@ const STREAM_FILTERS: { id: StreamFilter; label: string }[] = [
 ];
 
 const PRIORITY_COLORS: Record<string, string> = {
-  Urgent: '#EF4444',
-  High: '#F59E0B',
-  Medium: '#7C5CFF',
-  Low: '#38BDF8',
+  Urgent: '#F39C6B',
+  High: '#A974E8',
+  Medium: '#7C6CF6',
+  Low: 'rgba(255,255,255,0.22)',
 };
 
 /**
@@ -127,8 +128,15 @@ export function AnalyticsView() {
         <div>
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 rounded-full bg-[#7C5CFF]" />
-            <h2 className="text-xl font-bold text-[#F6F5F1] font-display tracking-tight">
-              Racing Telemetry
+            <h2 className="text-2xl font-bold text-[#F6F5F1] font-display tracking-tight">
+              <GradientText
+                colors={['#7C5CFF', '#B497CF', '#38BDF8', '#F6F5F1']}
+                variant="flow"
+                animationSpeed={14}
+                followPointer
+              >
+                Racing Telemetry
+              </GradientText>
             </h2>
             <Badge variant="demo">Live + Historical</Badge>
           </div>
@@ -278,12 +286,12 @@ export function AnalyticsView() {
                 <AreaChart data={series} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
                   <defs>
                     <linearGradient id="cvRacingRed" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#7C5CFF" stopOpacity={0.35} />
-                      <stop offset="95%" stopColor="#7C5CFF" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#F39C6B" stopOpacity={0.4} />
+                      <stop offset="95%" stopColor="#F39C6B" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="cvTelemetryBlue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#38BDF8" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#38BDF8" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#7C6CF6" stopOpacity={0.35} />
+                      <stop offset="95%" stopColor="#7C6CF6" stopOpacity={0} />
                     </linearGradient>
                   </defs>
                   <CartesianGrid stroke="rgba(104,116,130,0.14)" vertical={false} />

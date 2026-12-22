@@ -64,7 +64,7 @@ export function Modal({
             exit={{ opacity: 0, scale: 0.98, y: 6 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className={cn(
-              'relative z-10 w-full bg-[#0F1116] border border-white/[0.12] rounded p-6 shadow-[0_24px_64px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.04)]',
+              'relative z-10 w-full bg-[#14131D]/90 backdrop-blur-2xl border border-white/[0.14] rounded-2xl p-6 shadow-[0_28px_72px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.12)]',
               widthClasses[maxWidth],
             )}
           >
