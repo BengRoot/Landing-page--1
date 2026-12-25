@@ -78,9 +78,9 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
               setPeek(null);
               onToggleCollapse();
             }}
-            aria-label="Expand Vellum navigation drawer"
+            aria-label="Expand Nexa navigation drawer"
             aria-expanded={false}
-            title="Vellum OS · Expand sidebar"
+            title="Nexa OS · Expand sidebar"
             className="flex cursor-pointer items-center justify-center rounded p-1.5 transition-colors hover:bg-[#141821]"
           >
             <VellumLogo showWordmark={false} size="sm" />
@@ -90,7 +90,7 @@ export function Sidebar({ collapsed, onToggleCollapse }: SidebarProps) {
             <div className="flex min-w-0 items-center gap-2.5">
               <VellumLogo showWordmark={false} size="sm" />
               <span className="truncate font-display text-xs font-bold uppercase tracking-[0.16em] text-[#F6F5F1]">
-                Vellum
+                Nexa
               </span>
             </div>
             <button

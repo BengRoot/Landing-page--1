@@ -165,7 +165,7 @@ export function AssistantEntryCard() {
           </div>
           <div>
             <h3 className="text-sm font-semibold tracking-tight text-[#F6F5F1]">
-              Vellum Intelligence Command
+              Nexa Intelligence Command
             </h3>
             <p className="text-[11px] text-[#9EA3AE]">
               Query active tasks, generate executive briefs, or launch the full cockpit.
@@ -208,7 +208,7 @@ export function AssistantEntryCard() {
               if (error) setError('');
             }}
             placeholder="Issue an AI command: priorities, plans, or client updates…"
-            aria-label="Prompt for Vellum Assistant"
+            aria-label="Prompt for Nexa Assistant"
             aria-invalid={Boolean(error)}
             className="h-10 min-w-0 flex-1 rounded border border-white/[0.1] bg-[#07080A] px-3.5 text-sm text-[#F6F5F1] outline-none transition-all placeholder:text-[#5C626E] hover:border-white/[0.2] focus:border-[#7C5CFF] focus:ring-1 focus:ring-[#7C5CFF]/35"
           />
@@ -262,7 +262,7 @@ export function AssistantEntryCard() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            aria-label="Vellum Assistant thread"
+            aria-label="Nexa Assistant thread"
             className="overflow-hidden"
           >
             <div className="mt-5 flex max-h-[420px] flex-col overflow-hidden rounded border border-white/[0.1] bg-[#07080A]">

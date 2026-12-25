@@ -110,10 +110,10 @@ export function AnalyticsView() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `vellum-telemetry-${range}.csv`;
+    a.download = `nexa-telemetry-${range}.csv`;
     a.click();
     URL.revokeObjectURL(url);
-    pushToast({ title: 'Telemetry exported', description: `vellum-telemetry-${range}.csv`, tone: 'success' });
+    pushToast({ title: 'Telemetry exported', description: `nexa-telemetry-${range}.csv`, tone: 'success' });
   };
 
   return (
@@ -281,9 +281,10 @@ export function AnalyticsView() {
               <Badge variant="cyan">Telemetry</Badge>
             </CardHeader>
 
-            <div className="h-72 w-full">
+            <div className="relative h-72 w-full overflow-hidden rounded bg-[radial-gradient(ellipse_at_75%_15%,rgba(124,92,255,0.13),transparent_45%),linear-gradient(180deg,rgba(255,255,255,0.025),transparent_55%)]">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-30 [background-image:linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] [background-size:32px_32px]" />
               <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={series} margin={{ top: 8, right: 12, left: -16, bottom: 0 }}>
+                <AreaChart data={series} margin={{ top: 12, right: 12, left: -16, bottom: 2 }}>
                   <defs>
                     <linearGradient id="cvRacingRed" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#F39C6B" stopOpacity={0.4} />
@@ -294,7 +295,7 @@ export function AnalyticsView() {
                       <stop offset="95%" stopColor="#7C6CF6" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid stroke="rgba(104,116,130,0.14)" vertical={false} />
+                  <CartesianGrid stroke="rgba(160,170,190,0.13)" strokeDasharray="3 6" vertical={false} />
                   <XAxis
                     dataKey="label"
                     stroke="#A5A7AC"
@@ -323,9 +324,15 @@ export function AnalyticsView() {
                       dataKey="drafts"
                       name="AI Drafts"
                       stroke="#E8DFC8"
-                      strokeWidth={2}
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                      activeDot={{ r: 5, stroke: '#E8DFC8', strokeWidth: 2, fill: '#111114' }}
                       fillOpacity={1}
                       fill="url(#cvRacingRed)"
+                      isAnimationActive
+                      animationBegin={100}
+                      animationDuration={1500}
+                      animationEasing="ease-out"
                     />
                   )}
                   {(stream === 'all' || stream === 'documents') && (
@@ -333,10 +340,16 @@ export function AnalyticsView() {
                       type="monotone"
                       dataKey="documents"
                       name="Docs Analyzed"
-                      stroke="#86B9D5"
-                      strokeWidth={2}
+                      stroke="#8B7BFF"
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
+                      activeDot={{ r: 5, stroke: '#B3AAFF', strokeWidth: 2, fill: '#111114' }}
                       fillOpacity={1}
                       fill="url(#cvTelemetryBlue)"
+                      isAnimationActive
+                      animationBegin={260}
+                      animationDuration={1700}
+                      animationEasing="ease-out"
                     />
                   )}
                   {(stream === 'all' || stream === 'tasks') && (
@@ -344,9 +357,15 @@ export function AnalyticsView() {
                       type="monotone"
                       dataKey="tasksDone"
                       name="Tasks Done"
-                      stroke="#78B89A"
-                      strokeWidth={2}
+                      stroke="#55D6B0"
+                      strokeWidth={2.5}
+                      strokeLinecap="round"
                       fillOpacity={0}
+                      activeDot={{ r: 5, stroke: '#55D6B0', strokeWidth: 2, fill: '#111114' }}
+                      isAnimationActive
+                      animationBegin={420}
+                      animationDuration={1900}
+                      animationEasing="ease-out"
                     />
                   )}
                 </AreaChart>
@@ -366,13 +385,13 @@ export function AnalyticsView() {
               <Badge variant="success">Live State</Badge>
             </CardHeader>
 
-            <div className="h-72 w-full">
+            <div className="relative h-72 w-full overflow-hidden rounded bg-[radial-gradient(ellipse_at_50%_100%,rgba(243,156,107,0.08),transparent_60%)]">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart
                   data={priorityData}
                   margin={{ top: 8, right: 12, left: -16, bottom: 0 }}
                 >
-                  <CartesianGrid stroke="rgba(104,116,130,0.14)" vertical={false} />
+                  <CartesianGrid stroke="rgba(160,170,190,0.13)" strokeDasharray="3 6" vertical={false} />
                   <XAxis
                     dataKey="name"
                     stroke="#A5A7AC"
@@ -397,7 +416,16 @@ export function AnalyticsView() {
                       color: '#F5F5F2',
                     }}
                   />
-                  <Bar dataKey="count" name="Tasks" radius={[6, 6, 0, 0]}>
+                  <Bar
+                    dataKey="count"
+                    name="Tasks"
+                    radius={[8, 8, 2, 2]}
+                    maxBarSize={44}
+                    isAnimationActive
+                    animationBegin={180}
+                    animationDuration={1250}
+                    animationEasing="ease-out"
+                  >
                     {priorityData.map((entry) => (
                       <Cell
                         key={entry.name}

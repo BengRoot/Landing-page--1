@@ -226,7 +226,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
                   setActiveIndex(0);
                 }}
                 onKeyDown={handleInputKeyDown}
-                placeholder="Search modules, tasks, or ask Vellum AI..."
+                placeholder="Search modules, tasks, or ask Nexa AI..."
                 className="w-full bg-transparent text-sm text-[#F6F5F1] placeholder:text-[#5C626E] focus:outline-none"
               />
               <kbd className="font-mono text-[10px] text-[#9EA3AE] bg-[#07080A] border border-white/[0.1] px-1.5 py-0.5 rounded">
