@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Activity, Bot, CheckSquare, FileUp, PenLine, Zap } from 'lucide-react';
 import { useWorkspace } from '@/app/useWorkspace';
 import { Button } from '@/components/ui';
-import GradientText from '@/components/ui/GradientText';
+import FoldText from '@/components/ui/FoldText';
 
 function getInitialHeaderMeta() {
   const now = new Date();
@@ -63,15 +63,22 @@ export function WelcomeHeader() {
 
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0 flex-1">
-          <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-[#F6F5F1] sm:text-5xl lg:text-[48px] lg:leading-[1.08]">
-            <GradientText
-              colors={['#7C5CFF', '#B497CF', '#38BDF8', '#F6F5F1']}
-              variant="flow"
-              animationSpeed={14}
-              followPointer
-            >
-              Precision Command For Intelligent Work.
-            </GradientText>
+          <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-[#F8F7F4] sm:text-4xl lg:text-[42px] lg:leading-[1.08]">
+            <FoldText
+              text="Precision Command For Intelligent Work."
+              splitBy="char"
+              hinge="top"
+              foldStyle="paper"
+              duration={0.65}
+              stagger={0.025}
+              ease="power3.out"
+              creaseShading={0.55}
+              trigger="mount"
+              hoverRefold
+              fontSize="clamp(1.85rem, 3.2vw, 2.75rem)"
+              fontWeight={700}
+              color="#F8F7F4"
+            />
           </h2>
           <p className="mt-2 max-w-2xl text-sm text-[#9EA3AE]">
             Orchestrate active deliverables, AI drafting, and document intelligence from one high-contrast cockpit.

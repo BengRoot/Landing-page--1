@@ -85,7 +85,7 @@ const COMPANY_SERVICES: ServiceListItem[] = [
 ];
 
 /**
- * Luxury performance marketing experience for Vellum with full-hero CursorGrid and AnimatedList.
+ * Luxury performance marketing experience for Nexa with full-hero CursorGrid and AnimatedList.
  */
 export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
   const shouldReduceMotion = useReducedMotion();
@@ -130,7 +130,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
                   <div className="flex items-center gap-3">
                     <span className="h-[2px] w-8 bg-[#7C5CFF]" />
                     <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#9EA3AE]">
-                      About Vellum // AI Operations Studio
+                      About Nexa // AI Operations Studio
                     </span>
                   </div>
 
@@ -139,7 +139,7 @@ export function MarketingPage({ onLaunchApp }: MarketingPageProps) {
                   </h1>
 
                   <p className="text-base text-[#9EA3AE] max-w-xl leading-relaxed">
-                    Vellum is an AI-native productivity studio built for startups,
+                    Nexa is an AI-native productivity studio built for startups,
                     freelancers, and boutique agencies. We unify content generation,
                     document analysis, task orchestration, and operational analytics
                     into a single calm command center.

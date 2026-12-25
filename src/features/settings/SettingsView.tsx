@@ -33,7 +33,7 @@ export function SettingsView() {
   const [activeTab, setActiveTab] = useState<SettingsTab>('profile');
 
   const [displayName, setDisplayName] = useState('Alex Studio');
-  const [email, setEmail] = useState('alex@vellum.work');
+  const [email, setEmail] = useState('alex@nexa.work');
   const [roleTitle, setRoleTitle] = useState('Principal Systems Architect');
   const [notifyAlerts, setNotifyAlerts] = useState(true);
   const [notifyDigest, setNotifyDigest] = useState(true);

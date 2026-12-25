@@ -65,7 +65,7 @@ export function ProfileMenu() {
                   <p className="text-xs font-semibold text-[#F6F5F1]">Alex Studio</p>
                   <Badge variant="demo">Demo</Badge>
                 </div>
-                <p className="text-[11px] font-mono text-[#9EA3AE] mt-0.5">Vellum Studio Workspace</p>
+                <p className="text-[11px] font-mono text-[#9EA3AE] mt-0.5">Nexa Studio Workspace</p>
               </div>
 
               <div className="p-1.5 space-y-0.5">
@@ -152,7 +152,7 @@ export function ProfileMenu() {
         open={shortcutsOpen}
         onClose={() => setShortcutsOpen(false)}
         title="Keyboard Shortcuts"
-        description="Operate Vellum without leaving your keyboard."
+        description="Operate Nexa without leaving your keyboard."
         maxWidth="sm"
       >
         <div className="space-y-2 text-xs">

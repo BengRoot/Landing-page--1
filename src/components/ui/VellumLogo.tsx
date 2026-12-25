@@ -32,7 +32,7 @@ export function VellumLogo({ showWordmark = true, size = 'md', className }: Vell
           strokeWidth="1.5"
         />
         <path
-          d="M9 9.5L15.2 22.5H16.8L23 9.5H20.1L16 18.4L11.9 9.5H9Z"
+          d="M8.5 22.5V9.5H11.3L20.7 18.1V9.5H23.5V22.5H20.7L11.3 13.9V22.5H8.5Z"
           fill="#F5F5F2"
         />
         <rect x="21" y="20" width="3.5" height="3.5" rx="0.75" fill="#E8DFC8" />
